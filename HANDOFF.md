@@ -12,7 +12,7 @@
 | 维护文档与媒体 | [中文](README.md) · [English](README.en.md) · [媒体](docs/media) | 可见标签、截图、操作顺序与当前版本保持一致 |
 | 发布 | [构建工具](tools/build.py) · [更新记录](CHANGELOG.md) | 分支为 `main`，两站使用同一提交与同一带版本号的标签 |
 
-GitHub 仓库为 [TTflysky/liquid-glass](https://github.com/TTflysky/liquid-glass)，Gitee 仓库为 [tang-changxu/liquid-glass](https://gitee.com/tang-changxu/liquid-glass)。这是独立的网页组件和 Skill。运行时不需要账号、数据库、应用后端或第三方 CDN。
+GitHub 仓库为 [TTflysky/liquid-glass](https://github.com/TTflysky/liquid-glass)，Gitee 仓库为 [tang-changxu/liquid-glass](https://gitee.com/tang-changxu/liquid-glass)。[在线调试台](https://ttflysky.github.io/liquid-glass/) 由 GitHub Pages 从 `main` 的 `/docs` 发布，入口文件为 `docs/index.html`。Gitee 的 Raw HTML 可能被拦截，分享时使用在线入口或发行版 ZIP。项目包含独立的网页组件和 Skill。运行时不需要账号、数据库、应用后端或第三方 CDN。
 
 ## 用户最常走的路径
 

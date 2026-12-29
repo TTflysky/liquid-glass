@@ -3,7 +3,8 @@
 <p align="center"><strong>拖动玻璃看光线变化，调好材质，一键复制 CSS。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.0.0/liquid-glass-studio.zip"><strong>下载离线调试台</strong></a>　·　
+  <a href="https://ttflysky.github.io/liquid-glass/"><strong>打开在线调试台</strong></a>　·　
+  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.0.0/liquid-glass-studio.zip">离线版</a>　·　
   <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.0.0/liquid-glass-skill.zip">下载 Skill</a>　·　
   <a href="https://gitee.com/tang-changxu/liquid-glass/releases">Gitee 发布页</a>　·　
   <a href="README.en.md">English</a>
@@ -12,7 +13,7 @@
 ![拖动计时面板穿过暖粉、青蓝和深紫区域，四角映色随位置改变](docs/media/drag.webp)
 
 <p align="center">
-  <a href="docs/media/demo.mp4">18 秒完整演示</a>　·　
+  <a href="https://ttflysky.github.io/liquid-glass/media/demo.mp4">18 秒完整演示</a>　·　
   <a href="docs/media/spectrum.png">桌面操作台</a>　·　
   <a href="docs/media/mobile.png">手机布局</a>　·　
   <a href="HANDOFF.md">开发交接</a>
@@ -22,9 +23,9 @@
 
 ## 第一次使用
 
-1. **打开。** 解压 `liquid-glass-studio.zip`，双击 `liquid-glass.html`。已经下载源码的话，直接打开 [assets/demo.html](assets/demo.html)。不需要安装 Node、启动服务器或配置密钥。
+1. **打开。** 直接用[在线调试台](https://ttflysky.github.io/liquid-glass/)，或解压 `liquid-glass-studio.zip`，双击 `liquid-glass.html`。已经下载源码的话，直接打开 [assets/demo.html](assets/demo.html)。不需要安装 Node、启动服务器或配置密钥。
 2. **调材质。** 选「彩光」和「厚切水晶」，打开「色散」。拖动计时面板，观察参数区底部的四个取色块。把「分光距离」从 0 拉到 4 px，对比边缘。
-3. **复制。** 点右上角 **「复制方案」**。一次复制得到纯 CSS，包含 36 项材质值、色调和当前取色快照。无需再复制 HTML、环境 JS 或配方。
+3. **复制。** 点右上角 **「复制方案」**。一次复制得到[纯 CSS 方案](docs/example.css)，包含 36 项材质值、色调和当前取色快照。无需再复制 HTML、环境 JS 或配方。
 4. **交给 Skill。** 在目标项目中写下需求，再粘贴刚复制的 CSS。例如
 
 > $liquid-glass 把下面的方案用在设置面板和底部确认按钮上。保留原来的点击行为和布局，按钮保持胶囊形。

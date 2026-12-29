@@ -330,7 +330,10 @@ def encode():
         "-an",
         flags=("-framerate", "24"),
     )
-    shutil.copy2(temp / "copied.css", dest.parent / "example.css")
+    (dest.parent / "example.css").write_bytes(
+        (temp / "copied.css").read_text(encoding="utf8").rstrip().encode("utf-8")
+        + b"\n"
+    )
 
 
 if __name__ == "__main__":

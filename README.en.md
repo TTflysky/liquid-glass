@@ -3,6 +3,7 @@
 <p align="center"><strong>Drag across a color boundary. Tune the rim. Copy a single CSS plan.</strong></p>
 
 <p align="center">
+  <a href="https://ttflysky.github.io/liquid-glass/"><strong>Launch studio</strong></a> ·
   <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.0.0/liquid-glass-studio.zip">Offline studio</a> ·
   <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.0.0/liquid-glass-skill.zip">Codex skill</a> ·
   <a href="https://gitee.com/tang-changxu/liquid-glass/releases">Gitee releases</a> ·
@@ -13,14 +14,14 @@
 
 A small CSS material studio with 36 parameters, four presets and a companion skill. The studio runs offline in a browser. The controls are in Chinese. This guide includes the labels you will see.
 
-[18-second walkthrough](docs/media/demo.mp4) · [Desktop screenshot](docs/media/studio.png) · [Mobile layout](docs/media/mobile.png) · [Maintainer handoff in Chinese](HANDOFF.md)
+[18-second walkthrough](https://ttflysky.github.io/liquid-glass/media/demo.mp4) · [Desktop screenshot](docs/media/studio.png) · [Mobile layout](docs/media/mobile.png) · [Maintainer handoff in Chinese](HANDOFF.md)
 
 ## Try it
 
-1. Unzip `liquid-glass-studio.zip` and open `liquid-glass.html`. From a clone, open `assets/demo.html`. No build step or API key is required.
+1. [Open the studio](https://ttflysky.github.io/liquid-glass/) or unzip `liquid-glass-studio.zip` and open `liquid-glass.html`. From a clone, open `assets/demo.html`. No build step or API key is required.
 2. Choose **彩光** (spectrum), **厚切水晶** (thick crystal) and **色散** (dispersion). Drag the timer over the blue ribbon. Four swatches below the sliders follow its corners.
 3. Vary **分光距离** (channel separation) between 0 and 4 px. Compare the rim with the text, which stays sharp.
-4. Click **复制方案** (copy plan). Paste the resulting CSS into your project conversation with a short instruction.
+4. Click **复制方案** (copy plan). Paste the [resulting CSS](docs/example.css) into your project conversation with a short instruction.
 
 > $liquid-glass Apply the following material to the settings panel and confirm button. Keep the layout, button shape and click handlers intact.
 
