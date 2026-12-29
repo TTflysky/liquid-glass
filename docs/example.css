@@ -1,0 +1,49 @@
+/* $liquid-glass | v1 | data-lg-tone="skin" | preset=soft */
+/* © TTflysky · 个人学习与贡献许可 · 商用需授权 */
+.my-glass[data-lg] {
+  --lg-cut: 4.5px;
+  --lg-softness: 2.8px;
+  --lg-band: 4px;
+  --lg-inner: 0.27;
+  --lg-depth: 0.25;
+  --lg-falloff: 37%;
+  --lg-dispersion: 0.46;
+  --lg-split: 2.5px;
+  --lg-hue: 213deg;
+  --lg-prism-angle: 24deg;
+  --lg-bend: 0.19;
+  --lg-ambient: 0.54;
+  --lg-sample: 14px;
+  --lg-alpha: 0.18;
+  --lg-blur: 14px;
+  --lg-saturation: 1.16;
+  --lg-contrast: 1.04;
+  --lg-guard: 1;
+  --lg-dye: 255 228 209;
+  --lg-ink: #432216;
+  --lg-dir: 136deg;
+  --lg-power: 0.88;
+  --lg-rim: 1.3px;
+  --lg-back: 0.63;
+  --lg-fill: 0.1;
+  --lg-edge-light: 255 250 232;
+  --lg-glow: 255 228 184;
+  --lg-shadow: 0.2;
+  --lg-lift: 10px;
+  --lg-diffuse: 23px;
+  --lg-contact: 0.17;
+  --lg-edge-shadow: 108 44 26;
+  --lg-press: 0.035;
+  --lg-spot: 0.42;
+  --lg-spot-size: 58px;
+  /* 四角映色与文字衬底快照，动态取色时由当前背景更新 */
+  --lg-env-tl: 251 228 202;
+  --lg-env-tr: 238 168 125;
+  --lg-env-br: 254 236 208;
+  --lg-env-bl: 239 171 128;
+  --lg-guard-color: 255 255 255;
+  --lg-guard-alpha: 0.000;
+}
+.my-glass[data-lg="panel"] {
+  --lg-radius: 30px;
+}

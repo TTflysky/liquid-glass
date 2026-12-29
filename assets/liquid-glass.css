@@ -1,0 +1,372 @@
+/* Liquid Glass · © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 See LICENSE. */
+/* Liquid Glass · 2.0. CSS only. Layout, text and native semantics belong to the host. */
+:where([data-lg-tone="dark"]) {
+  --_lg-sheet: 15 34 49;
+  --_lg-ink: #f7fcff;
+  --_lg-solid: #173445;
+  --_lg-halo: #a4ecff;
+  --_lg-light: 243 254 255;
+  --_lg-glow: 170 230 255;
+  --_lg-shade: 4 13 29;
+  --_lg-alpha: .32;
+  --_lg-inner: .44;
+  --_lg-depth: .34;
+  --_lg-soft: 1.7px;
+  --_lg-shadow: .26;
+  --_lg-fill: .16;
+  --_lg-contact: .22;
+  --_lg-power: .92;
+  --_lg-falloff: 43%;
+  --_lg-back: .78;
+}
+:where([data-lg-tone="light"]) {
+  --_lg-sheet: 242 250 255;
+  --_lg-ink: #112b43;
+  --_lg-solid: #f3f8fc;
+  --_lg-halo: #0056a2;
+  --_lg-light: 252 255 255;
+  --_lg-glow: 226 249 255;
+  --_lg-shade: 30 64 98;
+  --_lg-alpha: .22;
+  --_lg-inner: .29;
+  --_lg-depth: .24;
+  --_lg-soft: 2.5px;
+  --_lg-shadow: .17;
+  --_lg-fill: .09;
+  --_lg-contact: .16;
+  --_lg-power: .87;
+  --_lg-falloff: 38%;
+  --_lg-back: .60;
+}
+:where([data-lg-tone="skin"]) {
+  --_lg-sheet: 255 228 209;
+  --_lg-ink: #432216;
+  --_lg-solid: #fff0e8;
+  --_lg-halo: #762c06;
+  --_lg-light: 255 250 232;
+  --_lg-glow: 255 228 184;
+  --_lg-shade: 108 44 26;
+  --_lg-alpha: .18;
+  --_lg-inner: .27;
+  --_lg-depth: .25;
+  --_lg-soft: 2.8px;
+  --_lg-shadow: .20;
+  --_lg-fill: .1;
+  --_lg-contact: .17;
+  --_lg-power: .88;
+  --_lg-falloff: 37%;
+  --_lg-back: .63;
+}
+
+:where([data-lg]) {
+  --lg-dye: var(--_lg-sheet,15 34 49);
+  --lg-alpha: var(--_lg-alpha,.32);
+  --lg-sheet: rgb(var(--lg-dye) / var(--lg-alpha));
+  --lg-ink: var(--_lg-ink,#f7fcff);
+  --lg-solid: var(--_lg-solid,#173445);
+  --lg-halo: var(--_lg-halo,#a4ecff);
+  --lg-edge-light: var(--_lg-light,243 254 255);
+  --lg-glow: var(--_lg-glow,170 230 255);
+  --lg-edge-shadow: var(--_lg-shade,4 13 29);
+  --lg-radius: 9999px;
+  --lg-blur: 10px;
+  --lg-saturation: 1.16;
+  --lg-contrast: 1.04;
+  --lg-cut: 3.4px;
+  --lg-softness: var(--_lg-soft,1.7px);
+  --lg-band: 4px;
+  --lg-inner: var(--_lg-inner,.44);
+  --lg-depth: var(--_lg-depth,.34);
+  --lg-falloff: var(--_lg-falloff,43%);
+  --lg-dir: 136deg;
+  --lg-power: var(--_lg-power,.92);
+  --lg-rim: 1.3px;
+  --lg-back: var(--_lg-back,.78);
+  --lg-fill: var(--_lg-fill,.16);
+  --lg-shadow: var(--_lg-shadow,.26);
+  --lg-contact: var(--_lg-contact,.22);
+  --lg-lift: 10px;
+  --lg-diffuse: 23px;
+  --lg-press: .035;
+  --lg-spot: .42;
+  --lg-spot-size: 58px;
+  --_lg-dx: .695;
+  --_lg-dy: .719;
+}
+:where([data-lg="panel"]) {
+  --lg-radius: 30px;
+  --lg-cut: 4.5px;
+  --lg-blur: 14px;
+}
+@supports (width:calc(sin(90deg) * 1px)) {
+  :where([data-lg]) {
+    --_lg-dx: sin(var(--lg-dir));
+    --_lg-dy: calc(-1 * cos(var(--lg-dir)));
+  }
+}
+
+[data-lg] {
+  --_lg-rx: calc(var(--_lg-dx) * var(--lg-rim));
+  --_lg-ry: calc(var(--_lg-dy) * var(--lg-rim));
+  --_lg-sx: calc(var(--_lg-dx) * var(--lg-lift));
+  --_lg-sy: calc(var(--_lg-dy) * var(--lg-lift));
+  --_lg-lit: calc(var(--lg-fill) * var(--lg-power));
+  --_lg-surface:
+    linear-gradient(var(--lg-dir),
+      rgb(var(--lg-edge-light) / var(--_lg-lit)), transparent 42% 70%,
+      rgb(var(--lg-glow) / calc(var(--_lg-lit) * .48))),
+    radial-gradient(ellipse 66% 79% at
+      calc(50% - var(--_lg-dx) * 58%) calc(50% - var(--_lg-dy) * 70%),
+      rgb(var(--lg-edge-light) / calc(var(--_lg-lit) * 1.5)), transparent 78%);
+  position: relative;
+  isolation: isolate;
+  color: var(--lg-ink);
+  border-radius: var(--lg-radius);
+  background-color: var(--lg-tint,var(--lg-sheet));
+  background-image: var(--_lg-surface);
+  box-shadow:
+    0 1px 2px rgb(var(--lg-edge-shadow) / var(--lg-contact)),
+    calc(var(--_lg-sx) * .28) calc(var(--_lg-sy) * .46)
+      calc(3px + var(--lg-diffuse) * .21) -1px rgb(var(--lg-edge-shadow) / calc(var(--lg-contact) * .68)),
+    var(--_lg-sx) var(--_lg-sy) var(--lg-diffuse)
+      rgb(var(--lg-edge-shadow) / var(--lg-shadow));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturation)) contrast(var(--lg-contrast));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturation)) contrast(var(--lg-contrast));
+}
+
+/* Optional prism below the neutral rim. No filter touches content or moves text. */
+:where([data-lg]) {
+  --lg-ambient: .54;
+  --lg-guard: 1;
+  --lg-sample: 14px;
+  --lg-bend: .19;
+  --lg-dispersion: .46;
+  --lg-split: 2.5px;
+  --lg-hue: 213deg;
+  --lg-prism-angle: 24deg;
+}
+:where([data-lg]) > .lg-prism {
+  --_lg-red: calc(var(--lg-hue) + 162deg);
+  --_lg-heading: calc(var(--lg-dir) + var(--lg-prism-angle));
+  --_lg-w: var(--lg-split);
+  --_lg-ax: .46;
+  --_lg-ay: .89;
+  --_lg-px: calc(var(--_lg-ax) * var(--_lg-w));
+  --_lg-py: calc(var(--_lg-ay) * var(--_lg-w));
+  --_lg-tint: calc(var(--lg-ambient) * .73);
+  --_lg-veil:rgb(var(--lg-guard-color,0 0 0) / calc(var(--lg-guard,1) * var(--lg-guard-alpha,0)));
+  --_lg-paint:
+    linear-gradient(var(--_lg-veil),var(--_lg-veil)),
+    radial-gradient(ellipse 87% 94% at -5% -6%,rgb(var(--lg-env-tl,var(--lg-dye)) / var(--_lg-tint)),transparent 98%),
+    radial-gradient(ellipse 87% 94% at 105% -6%,rgb(var(--lg-env-tr,var(--lg-dye)) / var(--_lg-tint)),transparent 98%),
+    radial-gradient(ellipse 87% 94% at 105% 106%,rgb(var(--lg-env-br,var(--lg-dye)) / var(--_lg-tint)),transparent 98%),
+    radial-gradient(ellipse 87% 94% at -5% 106%,rgb(var(--lg-env-bl,var(--lg-dye)) / var(--_lg-tint)),transparent 98%);
+  background-image: var(--_lg-paint);
+  position:absolute;
+  display:block;
+  inset:0;
+  border-radius:inherit;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-1;
+}
+@supports (width:calc(sin(90deg) * 1px)) {
+  [data-lg] > .lg-prism {
+    --_lg-ax: sin(var(--_lg-heading));
+    --_lg-ay: calc(-1 * cos(var(--_lg-heading)));
+  }
+}
+[data-lg] > .lg-prism::before,
+[data-lg] > .lg-prism::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  opacity:calc(var(--lg-power) * var(--lg-dispersion));
+}
+[data-lg] > .lg-prism::before {
+  box-shadow:
+    inset var(--_lg-px) var(--_lg-py) calc(var(--_lg-w) * .74)
+      hsl(var(--lg-hue) 98% 63% / .95),
+    inset calc(-1 * var(--_lg-px)) calc(-1 * var(--_lg-py)) calc(var(--_lg-w) * .74)
+      hsl(var(--_lg-red) 99% 58% / .98),
+    inset calc(var(--_lg-px) * 1.92) calc(var(--_lg-py) * 1.92) calc(var(--_lg-w) * .85)
+      calc(var(--_lg-w) * -.25) hsl(var(--_lg-red) 100% 69% / .84),
+    inset calc(var(--_lg-px) * -1.9) calc(var(--_lg-py) * -1.9) calc(var(--_lg-w) * .9)
+      calc(var(--_lg-w) * -.25) hsl(var(--lg-hue) 96% 67% / .8);
+  -webkit-mask-image: linear-gradient(var(--lg-dir),#000,transparent 43% 56%,#000);
+  mask-image: linear-gradient(var(--lg-dir),#000,transparent 43% 56%,#000);
+}
+[data-lg] > .lg-prism::after {
+  box-shadow:
+    inset var(--_lg-py) calc(-1 * var(--_lg-px)) calc(var(--_lg-w) * .84)
+      hsl(calc(var(--lg-hue) - 38deg) 98% 62% / .77),
+    inset calc(-1 * var(--_lg-py)) var(--_lg-px) calc(var(--_lg-w) * .84)
+      hsl(calc(var(--lg-hue) + 84deg) 98% 73% / .95);
+  -webkit-mask-image: linear-gradient(calc(var(--lg-dir) + 90deg),#000,transparent 31% 69%,#000);
+  mask-image: linear-gradient(calc(var(--lg-dir) + 90deg),#000,transparent 31% 69%,#000);
+}
+
+/* Optional RGB background sampling. Only the decorative rim recombines channels.
+   The source is a single shared, local low-resolution texture, never foreground text. */
+[data-lg] > .lg-prism > .lg-lens {
+  --_lg-a:var(--_lg-cap,0px);
+  --_lg-span:calc(100% - 2 * var(--_lg-a));
+  --_lg-band:min(21px,calc(var(--lg-cut) * 1.1 + var(--lg-band) + 3px));
+  --_lg-stop:calc(var(--_lg-a) - var(--_lg-band));
+  --_lg-fade:#000 0%,#000b 26%,transparent 100%;
+  --_lg-box:var(--_lg-a) var(--_lg-a) no-repeat;
+  --_lg-radial:transparent var(--_lg-stop),#000b calc(var(--_lg-a) - var(--_lg-band) * .26),#000 var(--_lg-a);
+  --_lg-mask-set:
+    linear-gradient(to bottom,var(--_lg-fade)) center top/var(--_lg-span) var(--_lg-band) no-repeat,
+    linear-gradient(to top,var(--_lg-fade)) center bottom/var(--_lg-span) var(--_lg-band) no-repeat,
+    linear-gradient(to right,var(--_lg-fade)) left center/var(--_lg-band) var(--_lg-span) no-repeat,
+    linear-gradient(to left,var(--_lg-fade)) right center/var(--_lg-band) var(--_lg-span) no-repeat,
+    radial-gradient(circle at right bottom,var(--_lg-radial)) left top/var(--_lg-box),
+    radial-gradient(circle at left bottom,var(--_lg-radial)) right top/var(--_lg-box),
+    radial-gradient(circle at left top,var(--_lg-radial)) right bottom/var(--_lg-box),
+    radial-gradient(circle at right top,var(--_lg-radial)) left bottom/var(--_lg-box);
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  isolation:isolate;
+  border-radius:inherit;
+  overflow:hidden;
+  opacity:calc(var(--lg-ambient) * .9 + var(--lg-dispersion) * .32);
+  -webkit-mask:var(--_lg-mask-set);
+  mask:var(--_lg-mask-set);
+  background:#000;
+}
+.lg-prism > .lg-lens::before,
+.lg-prism > .lg-lens > span,
+.lg-prism > .lg-lens::after {
+  content:"";
+  position:absolute;
+  inset:-12px;
+  background-image:var(--_lg-map);
+  background-position:calc(var(--_lg-bg-x) + 12px) calc(var(--_lg-bg-y) + 12px);
+  background-size:var(--_lg-bg-w) var(--_lg-bg-h);
+  background-repeat:no-repeat;
+  background-blend-mode:multiply;
+  mix-blend-mode:screen;
+  transform:translate(calc(var(--_lg-ax) * var(--_lg-channel) * var(--lg-split) * var(--lg-dispersion)),
+    calc(var(--_lg-ay) * var(--_lg-channel) * var(--lg-split) * var(--lg-dispersion)))
+    scale(calc(1 + var(--lg-bend)));
+}
+.lg-prism > .lg-lens::before { --_lg-channel:1; background-color:red; }
+.lg-prism > .lg-lens > span { --_lg-channel:0; background-color:lime; }
+.lg-prism > .lg-lens::after { --_lg-channel:-1; background-color:blue; }
+
+/* The host never clips focus or blurs text. Only the optical sheet clips its children. */
+:where([data-lg]) > .lg-optics {
+  display: block;
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: var(--lg-power);
+  pointer-events: none;
+  box-shadow:
+    inset calc(var(--_lg-rx) * 1.75) calc(var(--_lg-ry) * 1.75)
+      calc(var(--lg-rim) * .9) calc(var(--lg-rim) * -.67) rgb(var(--lg-edge-light) / .98),
+    inset calc(var(--_lg-rx) * -1.75) calc(var(--_lg-ry) * -1.75)
+      calc(var(--lg-rim) * .95) calc(var(--lg-rim) * -.7) rgb(var(--lg-glow) / var(--lg-back)),
+    inset 0 0 calc(var(--lg-rim) * 2) rgb(var(--lg-edge-shadow) / .40),
+    inset calc(var(--_lg-rx) * -4) calc(var(--_lg-ry) * -4)
+      calc(var(--lg-rim) * 4) calc(var(--lg-rim) * -2) rgb(var(--lg-glow) / calc(var(--lg-back) * .40));
+}
+[data-lg] > .lg-optics::before,
+[data-lg] > .lg-optics::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)) {
+  [data-lg] > .lg-optics::before {
+    padding: var(--lg-rim);
+    background: linear-gradient(var(--lg-dir),
+      rgb(var(--lg-edge-light)) 2%, rgb(var(--lg-edge-light) / .65) 17%,
+      transparent 36% 63%, rgb(var(--lg-glow) / calc(var(--lg-back) * .58)) 83%,
+      rgb(var(--lg-edge-light) / var(--lg-back)));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+}
+
+/* A feathered concave bevel. No border, no full-perimeter white shadow.
+   Blur the directional lobes before clipping to the outer contour. */
+[data-lg] > .lg-optics::after {
+  --_lg-in: clamp(0px,var(--lg-cut),25%);
+  --_lg-vx: calc(var(--_lg-dx) * var(--lg-band));
+  --_lg-vy: calc(var(--_lg-dy) * var(--lg-band));
+  --_lg-blend: calc(var(--lg-band) * .88);
+  --_lg-mask: linear-gradient(var(--lg-dir),#000 3%,
+    transparent var(--lg-falloff),transparent calc(100% - var(--lg-falloff)),#000 97%);
+  inset: var(--_lg-in);
+  border-radius: max(0px,calc(var(--lg-radius) - var(--lg-cut)));
+  box-shadow:
+    inset var(--_lg-vx) var(--_lg-vy) var(--_lg-blend)
+      calc(var(--lg-band) * -.26) rgb(var(--lg-edge-shadow) / var(--lg-depth)),
+    inset calc(-1 * var(--_lg-vx)) calc(-1 * var(--_lg-vy)) var(--_lg-blend)
+      calc(var(--lg-band) * -.16) rgb(var(--lg-glow) / var(--lg-inner)),
+    calc(var(--_lg-vx) * .42) calc(var(--_lg-vy) * .42) var(--_lg-blend)
+      calc(var(--lg-band) * -.15) rgb(var(--lg-edge-shadow) / calc(var(--lg-depth) * .8)),
+    calc(var(--_lg-vx) * -.6) calc(var(--_lg-vy) * -.6) var(--_lg-blend)
+      calc(var(--lg-band) * -.16) rgb(var(--lg-edge-light) / calc(var(--lg-inner) * .9));
+  filter: blur(calc(max(.55px,var(--lg-softness)) + max(0px,var(--lg-cut) - 4px) * .13));
+}
+/* A default border-box mask would cut the blur into another hard inner line.
+   Engines without no-clip keep the two directional shadows, without a mask. */
+@supports (mask-clip:no-clip) {
+  [data-lg] > .lg-optics::after {
+    mask-image: var(--_lg-mask);
+    mask-clip: no-clip;
+    mask-size: calc(100% + var(--lg-cut) * 2 + 4px) calc(100% + var(--lg-cut) * 2 + 4px);
+    mask-position: center;
+    mask-repeat: no-repeat;
+  }
+}
+
+:where([data-lg-press]) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 190ms cubic-bezier(.16,.88,.26,1.08);
+}
+:where([data-lg-press]):focus-visible {
+  outline: 3px solid var(--lg-halo); outline-offset: 4px;
+}
+:where([data-lg-press]):is(:disabled,[aria-disabled="true"]) { opacity: .56; }
+:where([data-lg-press]):not(:disabled,[aria-disabled="true"]):is(:active,[data-lg-down]) {
+  transform: scale(calc(1 - var(--lg-press)));
+  transition-duration: 75ms;
+  box-shadow: inset 0 2px 5px rgb(var(--lg-edge-shadow) / var(--lg-contact)),
+    0 2px 4px rgb(var(--lg-edge-shadow) / var(--lg-shadow));
+}
+:where([data-lg-press]):not(:disabled,[aria-disabled="true"]):is(:active,[data-lg-down]) > .lg-optics {
+  background-image: radial-gradient(ellipse var(--lg-spot-size) calc(var(--lg-spot-size) * .76)
+    at var(--lg-x,50%) var(--lg-y,50%),rgb(var(--lg-edge-light) / var(--lg-spot)),transparent);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  [data-lg] { background-color: var(--lg-solid); }
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-lg-press], [data-lg-press]:is(:active,[data-lg-down]) { transition:none; transform:none !important; }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors:active) {
+  [data-lg], [data-lg-press]:not(:disabled,[aria-disabled="true"]):is(:active,[data-lg-down]) {
+    background: var(--lg-solid); color: var(--_lg-ink,#f7fcff);
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+    box-shadow:none; border-color:currentColor; outline:1px solid currentColor;
+  }
+  [data-lg] > .lg-optics, [data-lg] > .lg-prism { display:none; }
+  [data-lg-press]:is(:active,[data-lg-down]) { text-decoration:underline; }
+  [data-lg-press]:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+}

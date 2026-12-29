@@ -1,0 +1,1959 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="TTflysky / tang-changxu">
+  <meta name="description" content="36 个参数调出液态玻璃，一键复制 CSS 方案给 $liquid-glass。">
+  <!-- © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 https://github.com/TTflysky/liquid-glass/blob/main/LICENSE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>液态玻璃 · CSS 材质调试台</title>
+  <link rel="icon" href="data:,">
+  <style id="src-liquid-glass.css">/* Liquid Glass · © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 See LICENSE. */
+/* Liquid Glass · 2.0. CSS only. Layout, text and native semantics belong to the host. */
+:where([data-lg-tone="dark"]) {
+  --_lg-sheet: 15 34 49;
+  --_lg-ink: #f7fcff;
+  --_lg-solid: #173445;
+  --_lg-halo: #a4ecff;
+  --_lg-light: 243 254 255;
+  --_lg-glow: 170 230 255;
+  --_lg-shade: 4 13 29;
+  --_lg-alpha: .32;
+  --_lg-inner: .44;
+  --_lg-depth: .34;
+  --_lg-soft: 1.7px;
+  --_lg-shadow: .26;
+  --_lg-fill: .16;
+  --_lg-contact: .22;
+  --_lg-power: .92;
+  --_lg-falloff: 43%;
+  --_lg-back: .78;
+}
+:where([data-lg-tone="light"]) {
+  --_lg-sheet: 242 250 255;
+  --_lg-ink: #112b43;
+  --_lg-solid: #f3f8fc;
+  --_lg-halo: #0056a2;
+  --_lg-light: 252 255 255;
+  --_lg-glow: 226 249 255;
+  --_lg-shade: 30 64 98;
+  --_lg-alpha: .22;
+  --_lg-inner: .29;
+  --_lg-depth: .24;
+  --_lg-soft: 2.5px;
+  --_lg-shadow: .17;
+  --_lg-fill: .09;
+  --_lg-contact: .16;
+  --_lg-power: .87;
+  --_lg-falloff: 38%;
+  --_lg-back: .60;
+}
+:where([data-lg-tone="skin"]) {
+  --_lg-sheet: 255 228 209;
+  --_lg-ink: #432216;
+  --_lg-solid: #fff0e8;
+  --_lg-halo: #762c06;
+  --_lg-light: 255 250 232;
+  --_lg-glow: 255 228 184;
+  --_lg-shade: 108 44 26;
+  --_lg-alpha: .18;
+  --_lg-inner: .27;
+  --_lg-depth: .25;
+  --_lg-soft: 2.8px;
+  --_lg-shadow: .20;
+  --_lg-fill: .1;
+  --_lg-contact: .17;
+  --_lg-power: .88;
+  --_lg-falloff: 37%;
+  --_lg-back: .63;
+}
+
+:where([data-lg]) {
+  --lg-dye: var(--_lg-sheet,15 34 49);
+  --lg-alpha: var(--_lg-alpha,.32);
+  --lg-sheet: rgb(var(--lg-dye) / var(--lg-alpha));
+  --lg-ink: var(--_lg-ink,#f7fcff);
+  --lg-solid: var(--_lg-solid,#173445);
+  --lg-halo: var(--_lg-halo,#a4ecff);
+  --lg-edge-light: var(--_lg-light,243 254 255);
+  --lg-glow: var(--_lg-glow,170 230 255);
+  --lg-edge-shadow: var(--_lg-shade,4 13 29);
+  --lg-radius: 9999px;
+  --lg-blur: 10px;
+  --lg-saturation: 1.16;
+  --lg-contrast: 1.04;
+  --lg-cut: 3.4px;
+  --lg-softness: var(--_lg-soft,1.7px);
+  --lg-band: 4px;
+  --lg-inner: var(--_lg-inner,.44);
+  --lg-depth: var(--_lg-depth,.34);
+  --lg-falloff: var(--_lg-falloff,43%);
+  --lg-dir: 136deg;
+  --lg-power: var(--_lg-power,.92);
+  --lg-rim: 1.3px;
+  --lg-back: var(--_lg-back,.78);
+  --lg-fill: var(--_lg-fill,.16);
+  --lg-shadow: var(--_lg-shadow,.26);
+  --lg-contact: var(--_lg-contact,.22);
+  --lg-lift: 10px;
+  --lg-diffuse: 23px;
+  --lg-press: .035;
+  --lg-spot: .42;
+  --lg-spot-size: 58px;
+  --_lg-dx: .695;
+  --_lg-dy: .719;
+}
+:where([data-lg="panel"]) {
+  --lg-radius: 30px;
+  --lg-cut: 4.5px;
+  --lg-blur: 14px;
+}
+@supports (width:calc(sin(90deg) * 1px)) {
+  :where([data-lg]) {
+    --_lg-dx: sin(var(--lg-dir));
+    --_lg-dy: calc(-1 * cos(var(--lg-dir)));
+  }
+}
+
+[data-lg] {
+  --_lg-rx: calc(var(--_lg-dx) * var(--lg-rim));
+  --_lg-ry: calc(var(--_lg-dy) * var(--lg-rim));
+  --_lg-sx: calc(var(--_lg-dx) * var(--lg-lift));
+  --_lg-sy: calc(var(--_lg-dy) * var(--lg-lift));
+  --_lg-lit: calc(var(--lg-fill) * var(--lg-power));
+  --_lg-surface:
+    linear-gradient(var(--lg-dir),
+      rgb(var(--lg-edge-light) / var(--_lg-lit)), transparent 42% 70%,
+      rgb(var(--lg-glow) / calc(var(--_lg-lit) * .48))),
+    radial-gradient(ellipse 66% 79% at
+      calc(50% - var(--_lg-dx) * 58%) calc(50% - var(--_lg-dy) * 70%),
+      rgb(var(--lg-edge-light) / calc(var(--_lg-lit) * 1.5)), transparent 78%);
+  position: relative;
+  isolation: isolate;
+  color: var(--lg-ink);
+  border-radius: var(--lg-radius);
+  background-color: var(--lg-tint,var(--lg-sheet));
+  background-image: var(--_lg-surface);
+  box-shadow:
+    0 1px 2px rgb(var(--lg-edge-shadow) / var(--lg-contact)),
+    calc(var(--_lg-sx) * .28) calc(var(--_lg-sy) * .46)
+      calc(3px + var(--lg-diffuse) * .21) -1px rgb(var(--lg-edge-shadow) / calc(var(--lg-contact) * .68)),
+    var(--_lg-sx) var(--_lg-sy) var(--lg-diffuse)
+      rgb(var(--lg-edge-shadow) / var(--lg-shadow));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturation)) contrast(var(--lg-contrast));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturation)) contrast(var(--lg-contrast));
+}
+
+/* Optional prism below the neutral rim. No filter touches content or moves text. */
+:where([data-lg]) {
+  --lg-ambient: .54;
+  --lg-guard: 1;
+  --lg-sample: 14px;
+  --lg-bend: .19;
+  --lg-dispersion: .46;
+  --lg-split: 2.5px;
+  --lg-hue: 213deg;
+  --lg-prism-angle: 24deg;
+}
+:where([data-lg]) > .lg-prism {
+  --_lg-red: calc(var(--lg-hue) + 162deg);
+  --_lg-heading: calc(var(--lg-dir) + var(--lg-prism-angle));
+  --_lg-w: var(--lg-split);
+  --_lg-ax: .46;
+  --_lg-ay: .89;
+  --_lg-px: calc(var(--_lg-ax) * var(--_lg-w));
+  --_lg-py: calc(var(--_lg-ay) * var(--_lg-w));
+  --_lg-tint: calc(var(--lg-ambient) * .73);
+  --_lg-veil:rgb(var(--lg-guard-color,0 0 0) / calc(var(--lg-guard,1) * var(--lg-guard-alpha,0)));
+  --_lg-paint:
+    linear-gradient(var(--_lg-veil),var(--_lg-veil)),
+    radial-gradient(ellipse 87% 94% at -5% -6%,rgb(var(--lg-env-tl,var(--lg-dye)) / var(--_lg-tint)),transparent 98%),
+    radial-gradient(ellipse 87% 94% at 105% -6%,rgb(var(--lg-env-tr,var(--lg-dye)) / var(--_lg-tint)),transparent 98%),
+    radial-gradient(ellipse 87% 94% at 105% 106%,rgb(var(--lg-env-br,var(--lg-dye)) / var(--_lg-tint)),transparent 98%),
+    radial-gradient(ellipse 87% 94% at -5% 106%,rgb(var(--lg-env-bl,var(--lg-dye)) / var(--_lg-tint)),transparent 98%);
+  background-image: var(--_lg-paint);
+  position:absolute;
+  display:block;
+  inset:0;
+  border-radius:inherit;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-1;
+}
+@supports (width:calc(sin(90deg) * 1px)) {
+  [data-lg] > .lg-prism {
+    --_lg-ax: sin(var(--_lg-heading));
+    --_lg-ay: calc(-1 * cos(var(--_lg-heading)));
+  }
+}
+[data-lg] > .lg-prism::before,
+[data-lg] > .lg-prism::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  opacity:calc(var(--lg-power) * var(--lg-dispersion));
+}
+[data-lg] > .lg-prism::before {
+  box-shadow:
+    inset var(--_lg-px) var(--_lg-py) calc(var(--_lg-w) * .74)
+      hsl(var(--lg-hue) 98% 63% / .95),
+    inset calc(-1 * var(--_lg-px)) calc(-1 * var(--_lg-py)) calc(var(--_lg-w) * .74)
+      hsl(var(--_lg-red) 99% 58% / .98),
+    inset calc(var(--_lg-px) * 1.92) calc(var(--_lg-py) * 1.92) calc(var(--_lg-w) * .85)
+      calc(var(--_lg-w) * -.25) hsl(var(--_lg-red) 100% 69% / .84),
+    inset calc(var(--_lg-px) * -1.9) calc(var(--_lg-py) * -1.9) calc(var(--_lg-w) * .9)
+      calc(var(--_lg-w) * -.25) hsl(var(--lg-hue) 96% 67% / .8);
+  -webkit-mask-image: linear-gradient(var(--lg-dir),#000,transparent 43% 56%,#000);
+  mask-image: linear-gradient(var(--lg-dir),#000,transparent 43% 56%,#000);
+}
+[data-lg] > .lg-prism::after {
+  box-shadow:
+    inset var(--_lg-py) calc(-1 * var(--_lg-px)) calc(var(--_lg-w) * .84)
+      hsl(calc(var(--lg-hue) - 38deg) 98% 62% / .77),
+    inset calc(-1 * var(--_lg-py)) var(--_lg-px) calc(var(--_lg-w) * .84)
+      hsl(calc(var(--lg-hue) + 84deg) 98% 73% / .95);
+  -webkit-mask-image: linear-gradient(calc(var(--lg-dir) + 90deg),#000,transparent 31% 69%,#000);
+  mask-image: linear-gradient(calc(var(--lg-dir) + 90deg),#000,transparent 31% 69%,#000);
+}
+
+/* Optional RGB background sampling. Only the decorative rim recombines channels.
+   The source is a single shared, local low-resolution texture, never foreground text. */
+[data-lg] > .lg-prism > .lg-lens {
+  --_lg-a:var(--_lg-cap,0px);
+  --_lg-span:calc(100% - 2 * var(--_lg-a));
+  --_lg-band:min(21px,calc(var(--lg-cut) * 1.1 + var(--lg-band) + 3px));
+  --_lg-stop:calc(var(--_lg-a) - var(--_lg-band));
+  --_lg-fade:#000 0%,#000b 26%,transparent 100%;
+  --_lg-box:var(--_lg-a) var(--_lg-a) no-repeat;
+  --_lg-radial:transparent var(--_lg-stop),#000b calc(var(--_lg-a) - var(--_lg-band) * .26),#000 var(--_lg-a);
+  --_lg-mask-set:
+    linear-gradient(to bottom,var(--_lg-fade)) center top/var(--_lg-span) var(--_lg-band) no-repeat,
+    linear-gradient(to top,var(--_lg-fade)) center bottom/var(--_lg-span) var(--_lg-band) no-repeat,
+    linear-gradient(to right,var(--_lg-fade)) left center/var(--_lg-band) var(--_lg-span) no-repeat,
+    linear-gradient(to left,var(--_lg-fade)) right center/var(--_lg-band) var(--_lg-span) no-repeat,
+    radial-gradient(circle at right bottom,var(--_lg-radial)) left top/var(--_lg-box),
+    radial-gradient(circle at left bottom,var(--_lg-radial)) right top/var(--_lg-box),
+    radial-gradient(circle at left top,var(--_lg-radial)) right bottom/var(--_lg-box),
+    radial-gradient(circle at right top,var(--_lg-radial)) left bottom/var(--_lg-box);
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  isolation:isolate;
+  border-radius:inherit;
+  overflow:hidden;
+  opacity:calc(var(--lg-ambient) * .9 + var(--lg-dispersion) * .32);
+  -webkit-mask:var(--_lg-mask-set);
+  mask:var(--_lg-mask-set);
+  background:#000;
+}
+.lg-prism > .lg-lens::before,
+.lg-prism > .lg-lens > span,
+.lg-prism > .lg-lens::after {
+  content:"";
+  position:absolute;
+  inset:-12px;
+  background-image:var(--_lg-map);
+  background-position:calc(var(--_lg-bg-x) + 12px) calc(var(--_lg-bg-y) + 12px);
+  background-size:var(--_lg-bg-w) var(--_lg-bg-h);
+  background-repeat:no-repeat;
+  background-blend-mode:multiply;
+  mix-blend-mode:screen;
+  transform:translate(calc(var(--_lg-ax) * var(--_lg-channel) * var(--lg-split) * var(--lg-dispersion)),
+    calc(var(--_lg-ay) * var(--_lg-channel) * var(--lg-split) * var(--lg-dispersion)))
+    scale(calc(1 + var(--lg-bend)));
+}
+.lg-prism > .lg-lens::before { --_lg-channel:1; background-color:red; }
+.lg-prism > .lg-lens > span { --_lg-channel:0; background-color:lime; }
+.lg-prism > .lg-lens::after { --_lg-channel:-1; background-color:blue; }
+
+/* The host never clips focus or blurs text. Only the optical sheet clips its children. */
+:where([data-lg]) > .lg-optics {
+  display: block;
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: var(--lg-power);
+  pointer-events: none;
+  box-shadow:
+    inset calc(var(--_lg-rx) * 1.75) calc(var(--_lg-ry) * 1.75)
+      calc(var(--lg-rim) * .9) calc(var(--lg-rim) * -.67) rgb(var(--lg-edge-light) / .98),
+    inset calc(var(--_lg-rx) * -1.75) calc(var(--_lg-ry) * -1.75)
+      calc(var(--lg-rim) * .95) calc(var(--lg-rim) * -.7) rgb(var(--lg-glow) / var(--lg-back)),
+    inset 0 0 calc(var(--lg-rim) * 2) rgb(var(--lg-edge-shadow) / .40),
+    inset calc(var(--_lg-rx) * -4) calc(var(--_lg-ry) * -4)
+      calc(var(--lg-rim) * 4) calc(var(--lg-rim) * -2) rgb(var(--lg-glow) / calc(var(--lg-back) * .40));
+}
+[data-lg] > .lg-optics::before,
+[data-lg] > .lg-optics::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)) {
+  [data-lg] > .lg-optics::before {
+    padding: var(--lg-rim);
+    background: linear-gradient(var(--lg-dir),
+      rgb(var(--lg-edge-light)) 2%, rgb(var(--lg-edge-light) / .65) 17%,
+      transparent 36% 63%, rgb(var(--lg-glow) / calc(var(--lg-back) * .58)) 83%,
+      rgb(var(--lg-edge-light) / var(--lg-back)));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+}
+
+/* A feathered concave bevel. No border, no full-perimeter white shadow.
+   Blur the directional lobes before clipping to the outer contour. */
+[data-lg] > .lg-optics::after {
+  --_lg-in: clamp(0px,var(--lg-cut),25%);
+  --_lg-vx: calc(var(--_lg-dx) * var(--lg-band));
+  --_lg-vy: calc(var(--_lg-dy) * var(--lg-band));
+  --_lg-blend: calc(var(--lg-band) * .88);
+  --_lg-mask: linear-gradient(var(--lg-dir),#000 3%,
+    transparent var(--lg-falloff),transparent calc(100% - var(--lg-falloff)),#000 97%);
+  inset: var(--_lg-in);
+  border-radius: max(0px,calc(var(--lg-radius) - var(--lg-cut)));
+  box-shadow:
+    inset var(--_lg-vx) var(--_lg-vy) var(--_lg-blend)
+      calc(var(--lg-band) * -.26) rgb(var(--lg-edge-shadow) / var(--lg-depth)),
+    inset calc(-1 * var(--_lg-vx)) calc(-1 * var(--_lg-vy)) var(--_lg-blend)
+      calc(var(--lg-band) * -.16) rgb(var(--lg-glow) / var(--lg-inner)),
+    calc(var(--_lg-vx) * .42) calc(var(--_lg-vy) * .42) var(--_lg-blend)
+      calc(var(--lg-band) * -.15) rgb(var(--lg-edge-shadow) / calc(var(--lg-depth) * .8)),
+    calc(var(--_lg-vx) * -.6) calc(var(--_lg-vy) * -.6) var(--_lg-blend)
+      calc(var(--lg-band) * -.16) rgb(var(--lg-edge-light) / calc(var(--lg-inner) * .9));
+  filter: blur(calc(max(.55px,var(--lg-softness)) + max(0px,var(--lg-cut) - 4px) * .13));
+}
+/* A default border-box mask would cut the blur into another hard inner line.
+   Engines without no-clip keep the two directional shadows, without a mask. */
+@supports (mask-clip:no-clip) {
+  [data-lg] > .lg-optics::after {
+    mask-image: var(--_lg-mask);
+    mask-clip: no-clip;
+    mask-size: calc(100% + var(--lg-cut) * 2 + 4px) calc(100% + var(--lg-cut) * 2 + 4px);
+    mask-position: center;
+    mask-repeat: no-repeat;
+  }
+}
+
+:where([data-lg-press]) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 190ms cubic-bezier(.16,.88,.26,1.08);
+}
+:where([data-lg-press]):focus-visible {
+  outline: 3px solid var(--lg-halo); outline-offset: 4px;
+}
+:where([data-lg-press]):is(:disabled,[aria-disabled="true"]) { opacity: .56; }
+:where([data-lg-press]):not(:disabled,[aria-disabled="true"]):is(:active,[data-lg-down]) {
+  transform: scale(calc(1 - var(--lg-press)));
+  transition-duration: 75ms;
+  box-shadow: inset 0 2px 5px rgb(var(--lg-edge-shadow) / var(--lg-contact)),
+    0 2px 4px rgb(var(--lg-edge-shadow) / var(--lg-shadow));
+}
+:where([data-lg-press]):not(:disabled,[aria-disabled="true"]):is(:active,[data-lg-down]) > .lg-optics {
+  background-image: radial-gradient(ellipse var(--lg-spot-size) calc(var(--lg-spot-size) * .76)
+    at var(--lg-x,50%) var(--lg-y,50%),rgb(var(--lg-edge-light) / var(--lg-spot)),transparent);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  [data-lg] { background-color: var(--lg-solid); }
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-lg-press], [data-lg-press]:is(:active,[data-lg-down]) { transition:none; transform:none !important; }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors:active) {
+  [data-lg], [data-lg-press]:not(:disabled,[aria-disabled="true"]):is(:active,[data-lg-down]) {
+    background: var(--lg-solid); color: var(--_lg-ink,#f7fcff);
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+    box-shadow:none; border-color:currentColor; outline:1px solid currentColor;
+  }
+  [data-lg] > .lg-optics, [data-lg] > .lg-prism { display:none; }
+  [data-lg-press]:is(:active,[data-lg-down]) { text-decoration:underline; }
+  [data-lg-press]:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+}
+</style>
+  <style id="src-demo.css">/* Liquid Glass · © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 See LICENSE. */
+* { box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  --base:#121214; --raised:#1c1c20; --control:#28282d;
+  --line:#343439; --fg:#f3f2f1; --sub:#bab9bf; --muted:#a4a4ab;
+  --accent:#ffbe97; --on-accent:#331b10; --track:#414147;
+  --gutter:clamp(16px,3vw,54px); --panel-gap:18px; --r:22px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  font: 15px/1.5 "Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  color:var(--fg); background:var(--base); accent-color:var(--accent);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  scrollbar-color:#48484f var(--base); scrollbar-width:thin;
+}
+body { max-width:1620px; margin:0 auto; padding:0 var(--gutter) 28px; }
+::selection { background:#ffc29c; color:#321e10; }
+[hidden] { display:none !important; }
+:where(button,a,input,select,textarea) { font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; }
+:where(button,a,select,input[type="color"]) { touch-action:manipulation; cursor:pointer; }
+:where(button,a) { display:inline-flex; align-items:center; justify-content:center; gap:7px; flex-shrink:0; user-select:none; white-space:nowrap; }
+:where(button) { background:none; border:0; padding:0; }
+:where(button,a,select) { border-radius:10px; }
+:where(button:not([data-lg]),a,select) { transition:color .16s, background-color .16s, transform .18s var(--ease); }
+:where(button:disabled) { opacity:.34; cursor:default; }
+:where(button:not([data-lg]):not(:disabled):active,a:active) { transform:scale(.95); }
+:where(button,a,input,select,textarea):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+:where(h1,h2,p) { margin:0; }
+svg { display:block; width:1.25em; height:1.25em; flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linejoin:round; stroke-linecap:round; pointer-events:none; }
+i[data-icon] { display:inline-flex; align-items:center; justify-content:center; }
+.toolbar,.brand,.actions,.top,.assist,.assist>div,.scenes,.export-actions,.resources,.preset-select { display:flex; align-items:center; }
+.toolbar { min-height:clamp(74px,9.5vh,105px); justify-content:space-between; gap:12px; }
+.brand { gap:15px; }
+.logo { width:33px; height:34px; position:relative; isolation:isolate; }
+.logo::before,.logo::after {
+  content:""; position:absolute; width:24px; height:25px; border-radius:9px;
+  transform:rotate(24deg); top:2px; left:2px;
+  background:linear-gradient(138deg,#ffe8ca 3%,#ffae87 52%,#cc7256);
+  box-shadow:inset .6px .9px 1px #fff6e8e6,inset -.5px -.5px 1px #ffcfad;
+}
+.logo::after { left:9px; top:7px; background:linear-gradient(161deg,#fff2d686,#ffb69c36 56%,#ffcfab6b); backdrop-filter:blur(3px); }
+h1 { line-height:1.22; white-space:nowrap; font-size:1.38rem; letter-spacing:.015em; font-weight:650; }
+.subtitle { font-size:.91rem; line-height:1.2; border-left:1px solid #434349; color:var(--muted); padding-left:15px; }
+.actions { gap:5px; }
+.divider { width:1px; background:var(--line); height:20px; margin:0 6px; }
+.icon,.quiet,.primary { min-height:40px; padding:0 12px; font-size:.91rem; font-weight:500; }
+.icon,.quiet { color:var(--sub); }
+.icon { padding:0; width:40px; font-size:1rem; }
+.primary { min-height:42px; color:var(--on-accent); background:var(--accent); font-weight:650; padding-inline:17px; border-radius:12px; }
+#copy-plan { margin-left:9px; }
+#copy-plan span { min-width:4em; text-align:center; }
+#copy-plan[data-done] { background:#c9ebd7; color:#152c24; }
+#manual-css { position:fixed; left:0; top:0; width:1px; height:1px; padding:0; opacity:0; pointer-events:none; }
+#copy-plan svg,#export svg { width:20px; height:20px; }
+.work { display:grid; grid-template-columns:minmax(0,1fr) clamp(346px,28vw,412px); gap:var(--panel-gap); min-height:min(920px,calc(100svh - clamp(74px,9.5vh,105px) - 28px)); }
+.preview { min-width:0; display:flex; flex-direction:column; gap:12px; }
+.scene {
+  --ctrl-fill:#fff9f0b8; --ctrl-ink:#332019; --ctrl-active:#fffaf2; --ctrl-line:#fff6e86b;
+  position:relative; isolation:isolate; overflow:hidden; min-height:490px; flex:1;
+  display:grid; place-items:center; border-radius:var(--r);
+  background:#f5c3a5; container-type:inline-size;
+}
+.scene[data-lg-tone="dark"] { --ctrl-ink:#ecf4ff; --ctrl-fill:#181f37aa; --ctrl-active:#434d65e6; --ctrl-line:#dbe7ff33; background:#233359; }
+.scene[data-lg-tone="light"] { --ctrl-ink:#152d44; --ctrl-fill:#f2f8ffb8; --ctrl-active:#fff; --ctrl-line:#ffffff73; background:#cce0f6; }
+.projection { position:absolute; inset:0; display:grid; place-items:center; isolation:isolate; transform-origin:0 0; }
+.scene[data-detail] .projection { transform:translate(var(--zoom-x),var(--zoom-y)) scale(2); }
+.field,.silk,.ribbon,.tide { position:absolute; pointer-events:none; }
+.field { z-index:-1; inset:0; filter:brightness(var(--brightness,1)); overflow:hidden; }
+.scene[data-scene="skin"],[data-bg="skin"] span {
+  --sky:#f7d6bc; --light:#fff4da; --pearl:#ffe1c2; --body:#eea77a; --low:#c46e51; --deep:#934235;
+  --bloom:#fff1d4; --line-color:#ffddbd; --edge:#fff5dc; --ridge:#d98260;
+}
+.scene[data-scene="light"],[data-bg="light"] span {
+  --sky:#d9eafb; --light:#fffcf9; --pearl:#e7ecff; --body:#a0bfed; --low:#648bcb; --deep:#53659c;
+  --bloom:#fcf8ff; --line-color:#d1e8ff; --edge:#fff; --ridge:#99baea;
+}
+.scene[data-scene="dark"],[data-bg="dark"] span {
+  --sky:#263056; --light:#8483ca; --pearl:#436fa9; --body:#203552; --low:#13213c; --deep:#070c20;
+  --bloom:#6f78bf; --line-color:#446a9a; --edge:#8ccddb; --ridge:#13465e;
+}
+.scene[data-scene="prism"],[data-bg="prism"] span {
+  --sky:#5362c0; --light:#ffc78b; --pearl:#e49aff; --body:#6d53da; --low:#304dca; --deep:#162247;
+  --bloom:#c69cfb; --line-color:#92f4ef; --edge:#e8fff4; --ridge:#2152a8;
+}
+.silk {
+  inset:-8% -25%; transform:translateX(var(--drift,0%));
+  background:
+    radial-gradient(ellipse 42% 54% at 84% 32%,var(--light) 1%,transparent 84%),
+    radial-gradient(ellipse 44% 76% at 15% 60%,var(--low),transparent 80%),
+    linear-gradient(154deg,var(--bloom) 13%,var(--pearl) 31%,var(--body) 53%,var(--sky) 74%);
+}
+.ribbon {
+  width:99%; height:127%; left:-17%; top:-56%;
+  transform:rotate(-34deg); border-radius:43%;
+  background:radial-gradient(ellipse 74% 61% at 51% 47%,var(--light) 25%,var(--sky) 53%,var(--body) 72%,var(--ridge) 78%,var(--light) 89%);
+  box-shadow:0 1px 2px var(--edge),0 14px 30px color-mix(in srgb,var(--deep) 36%, transparent),
+    0 42px 75px -26px var(--low);
+}
+.tide {
+  width:106%; height:109%; left:13%; top:48%; transform:rotate(-29deg); border-radius:49%;
+  background:
+    radial-gradient(ellipse 26% 46% at 55% 0%,var(--light),transparent 85%),
+    radial-gradient(ellipse 41% 46% at 52% 23%,var(--pearl),transparent 77%),
+    linear-gradient(180deg,var(--pearl),var(--body) 12%,var(--low) 33%,var(--deep) 46%,var(--body) 75%);
+}
+/* A soft radial edge also scales cleanly on oversized rotated layers. */
+.wash { position:absolute; inset:0; border-radius:inherit; }
+.ribbon .wash {
+  background-image:radial-gradient(ellipse 50% 50% at center,transparent 92%,
+    color-mix(in srgb,var(--pearl) 30%,transparent) 97%,
+    color-mix(in srgb,var(--pearl) 69%,transparent) 100%);
+}
+.tide .wash {
+  background-image:radial-gradient(ellipse 50% 50% at center,transparent 90%,
+    color-mix(in srgb,var(--line-color) 18%,transparent) 95%,
+    color-mix(in srgb,var(--line-color) 82%,transparent) 99.3%,var(--edge) 100%);
+}
+.tide .veil { position:absolute; inset:13% -1% -14% -3%; transform:rotate(8deg); }
+.veil .caustic {
+  position:absolute; inset:-12%;
+  background:radial-gradient(ellipse 40.323% 40.323% at center,
+    var(--edge) 90%,color-mix(in srgb,var(--edge) 74%,transparent) 98%,
+    color-mix(in srgb,var(--edge) 55%,transparent) 101%,color-mix(in srgb,var(--edge) 18%,transparent) 108%,transparent 117%);
+}
+.veil .fold {
+  position:absolute; inset:0; border-radius:50%;
+  background:radial-gradient(ellipse 55% 70% at 34% 70%,var(--light),transparent 95%),
+    linear-gradient(175deg,var(--ridge),var(--deep) 24%,var(--body) 51%);
+}
+.scene[data-scene="prism"] .ribbon {
+  background:
+    radial-gradient(ellipse 39% 58% at 42% 91%,#ff927e,transparent 73%),
+    radial-gradient(ellipse 41% 50% at 69% 49%,#eee6ff,transparent 80%),
+    linear-gradient(158deg,#5366e1 20%,#b88fed 53%,#e992d8 78%,#674dc3 85%,#20357f 90%,#799dfa 96%,#f2e5ff 99%);
+}
+.scene[data-scene="prism"] .tide {
+  background:radial-gradient(ellipse 28% 40% at 28% 17%,#8b6bfa 6%,transparent 81%),
+    radial-gradient(ellipse 31% 63% at 76% 14%,#5381ef,transparent 72%),
+    linear-gradient(170deg,#effcff 0%,#04b4ca 17%,#3277be 30%,#294bbf);
+}
+.scene[data-scene="prism"] .fold {
+  background:radial-gradient(ellipse 48% 68% at 19% 45%,#f8acdd,transparent 92%),
+    linear-gradient(179deg,#049aae,#123876 12%,#262f7e 23%,#6962d6 51%);
+}
+.scenes [data-bg="prism"] span { background:linear-gradient(145deg,#ff8a79,#9947da 36%,#99f7ff 51%,#0751a7 77%,#6758dc); }
+.scene:is([data-scene="plain"],[data-scene="photo"]) .silk { display:none; }
+.scene[data-scene="plain"] .field { background:var(--plain); }
+.scene[data-scene="photo"] .field { background:var(--photo) var(--pan,50%) center/cover no-repeat; }
+.viewer-tools { position:absolute; inset:20px 20px auto; display:flex; justify-content:space-between; z-index:3; }
+.segmented {
+  background:var(--ctrl-fill); color:var(--ctrl-ink); border-radius:13px; display:flex;
+  padding:4px; gap:2px; box-shadow:inset 0 0 0 1px var(--ctrl-line),0 2px 9px #1c071007;
+  backdrop-filter:blur(14px);
+}
+.segmented button { height:32px; min-width:50px; padding-inline:12px; font-size:.865rem; font-weight:530; border-radius:9px; }
+.segmented button[aria-pressed="true"] { background:var(--ctrl-active); box-shadow:0 1px 4px #3324191a; font-weight:650; }
+.segmented button:focus-visible { outline:2px solid currentColor; outline-offset:-2px; }
+.view-actions button { min-width:34px; padding-inline:9px; gap:4px; font-variant-numeric:tabular-nums; }
+.view-actions svg { width:17px; height:17px; }
+.samples { width:min(402px,77cqi); display:flex; flex-direction:column; align-items:center; gap:25px; margin-block:85px 60px; }
+.samples { transform:translate(var(--move-x,0),var(--move-y,0)); }
+.glass-panel { width:100%; padding:29px 33px 34px; cursor:grab; touch-action:none; user-select:none; }
+.glass-panel:focus-visible { outline:2px solid var(--lg-halo); outline-offset:5px; }
+.glass-panel[data-drag] { cursor:grabbing; }
+.scene[data-detail] .glass-panel { cursor:zoom-out; }
+.scene:not([data-view="glass"]) .lg-prism { display:none; }
+.sample-colors { display:flex; align-items:center; justify-content:flex-end; gap:5px; font-size:.86rem; color:var(--sub); }
+.sample-colors span:first-child { margin-right:auto; }
+.sample-colors span:not(:first-child) { height:18px; flex:0 1 35px; border-radius:6px; box-shadow:inset 0 0 0 1px #ffffff21; }
+.topline,.topline>span,.glass-actions { display:flex; align-items:center; }
+.topline { justify-content:space-between; font-weight:600; font-size:16px; line-height:1.25; }
+.topline>span { gap:8px; }
+.topline svg { width:21px; height:21px; }
+#duration { font-size:14px; font-weight:500; }
+#clock {
+  line-height:1.1; margin:17px auto 24px; font-size:clamp(60px,19cqi,106px);
+  font-family:"Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-weight:350; letter-spacing:-.04em; font-variant-numeric:tabular-nums; text-align:center;
+}
+.meter { display:flex; justify-content:space-between; align-items:flex-end; height:18px; margin-inline:2%; }
+.meter span { width:2px; height:7px; border-radius:3px; background:currentColor; opacity:.43; }
+.meter span:nth-child(5n+1) { height:14px; opacity:.78; }
+.meter span:first-child { height:18px; }
+.meter span.lit { opacity:1; height:18px; }
+.glass-actions { gap:14px; justify-content:center; }
+.glass-actions button { height:60px; font-size:1.08rem; font-weight:600; }
+.glass-actions .circle { width:60px; font-size:1.31rem; font-weight:500; }
+.glass-actions .circle svg { width:22px; height:22px; }
+#play { width:174px; gap:10px; }
+#play svg { width:19px; height:19px; fill:currentColor; stroke-width:1.3; }
+.scene[data-detail] .glass-actions { visibility:hidden; }
+body.expanded { max-width:none; }
+body.expanded .work { grid-template-columns:1fr; }
+body.expanded .inspector { display:none; }
+body.expanded .scene { min-height:calc(100svh - 205px); }
+
+/* The old continuous inset is isolated to this comparison. */
+@media not all and (forced-colors:active) {
+  .scene[data-view="legacy"] [data-lg] {
+    background-image:
+      radial-gradient(ellipse 68% 65% at 13% -12%,rgb(242 255 252 / .22),transparent 86%),
+      radial-gradient(ellipse 51% 39% at 81% 119%,rgb(var(--v1-glow) / .31),transparent 89%),
+      linear-gradient(136deg,#ffffff10,transparent 50%,#ffffff0b);
+    background-color:var(--v1-sheet);
+    box-shadow:inset 0 0 2.5px .3px #03141da3,0 1px 2px rgb(3 20 29 / var(--v1-shadow)),0 7px 15px rgb(3 20 29 / var(--v1-shadow));
+    backdrop-filter:blur(var(--lg-blur)) saturate(1.24) contrast(1.07);
+  }
+  .scene[data-view="legacy"] { --v1-glow:255 255 255; --v1-sheet:rgb(247 252 255 / .44); --v1-shadow:.14; }
+  .scene[data-view="legacy"][data-lg-tone="dark"] { --v1-glow:167 235 255; --v1-sheet:rgb(17 38 51 / .37); --v1-shadow:.24; }
+  .scene[data-view="legacy"] .lg-optics {
+    box-shadow:inset 1.9px 2px 1.25px -1.15px #f2fffcfa,inset -1.8px -2.1px 1.45px -1.26px #f2fffce0,
+      inset 5px 4.8px 2.6px -4.7px #f2fffc9e,inset -4.8px -4.7px 2.2px -4.5px rgb(var(--v1-glow) / .67),inset 0 -3px 5px rgb(var(--v1-glow) / .1);
+  }
+  @supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)) {
+    .scene[data-view="legacy"] .lg-optics::before {
+      padding:1.35px;
+      background:radial-gradient(ellipse 32% 69% at 24% -16%,#fffe,transparent 73%),
+        radial-gradient(ellipse 35% 75% at 76% 115%,rgb(var(--v1-glow) / .94),transparent 80%),
+        linear-gradient(136deg,#fffe,transparent 25% 74%,#fffd);
+    }
+  }
+  .scene[data-view="legacy"] .lg-optics::after {
+    mask:none; filter:none;
+    background:radial-gradient(ellipse 46% 32% at 22% -9%,#ffffff48,transparent 80%),radial-gradient(ellipse 26% 28% at 83% 106%,rgb(var(--v1-glow) / .25),transparent 90%);
+    box-shadow:inset 0 0 2.1px .4px rgb(242 255 252 / .32),inset 1px 1.5px 2px -1px #ffffff48,0 .4px 1.9px rgb(3 20 29 / .42);
+  }
+  .scene[data-view="flat"] [data-lg] { background:var(--lg-sheet); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .scene[data-view="flat"] .lg-optics { display:none; }
+}
+.scenes,.inspector { border-radius:var(--r); background:var(--raised); box-shadow:inset 0 0 0 1px #ffffff0a; }
+.scenes { flex-wrap:wrap; padding:12px 17px; border-radius:17px; gap:clamp(4px,.65vw,12px); }
+.caption { font-size:.9rem; margin:0 8px 0 3px; color:var(--sub); }
+.scenes button[data-bg] { padding:6px 12px 6px 7px; min-height:42px; border-radius:11px; font-size:.9rem; font-weight:500; color:var(--sub); gap:9px; }
+.scenes [data-bg] span,.scenes [data-bg] i {
+  border-radius:7px; width:34px; height:28px;
+  background:linear-gradient(140deg,var(--light) 5%,var(--body) 42%,var(--pearl) 50%,var(--low) 74%,var(--deep));
+  box-shadow:inset 0 0 0 1px #ffffff1f;
+}
+.scenes [data-bg="plain"] span { background:var(--plain,#e2ae8f); }
+.scenes [data-bg="photo"] i { background:var(--control); }
+.scenes button[data-bg][aria-pressed="true"] { color:var(--fg); background:#343439; box-shadow:inset 0 0 0 1px #ffffff24; }
+#scene-tools { margin-left:auto; }
+#scene-tools[aria-expanded="true"] { background:#343439; color:var(--accent); }
+#scene-panel { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; padding:0 14px; color:var(--sub); font-size:.88rem; }
+#scene-panel label { display:flex; gap:10px; align-items:center; }
+#scene-panel label:has(input[type="range"]) { flex:1; white-space:nowrap; }
+#scene-panel input[type="range"] { flex:1; min-width:66px; }
+#scene-panel output { width:48px; font-variant-numeric:tabular-nums; text-align:right; }
+#palette { padding:4px 6px; border:none; background:var(--control); }
+#plain { width:36px; height:34px; }
+#bg-reset { font-size:.85rem; }
+.inspector { padding:0 clamp(19px,1.8vw,30px); min-width:0; }
+#edit-panel,#export-panel { height:100%; display:flex; flex-direction:column; }
+.top { min-height:clamp(75px,9.4svh,91px); justify-content:space-between; gap:10px; }
+h2 { font-size:1.15rem; font-weight:620; letter-spacing:.02em; }
+.preset-select { position:relative; }
+.preset-select i { position:absolute; pointer-events:none; font-size:.89rem; }
+.preset-select i:first-child { left:11px; color:var(--accent); }
+.preset-select i:last-child { right:10px; font-size:.84rem; color:var(--sub); }
+#material { appearance:none; min-height:38px; padding:6px 31px 6px 35px; font-size:.9rem; background:var(--control); border:1px solid #ffffff10; }
+#tabs,#formats { display:flex; gap:2px; border-radius:12px; background:#121215; padding:4px; }
+#tabs button,#formats button { flex:1; font-size:.9rem; line-height:1; min-height:35px; color:var(--sub); font-weight:500; border-radius:9px; }
+#tabs [aria-selected="true"],#formats [aria-pressed="true"] { font-weight:620; background:#37373d; color:var(--fg); box-shadow:0 1px 3px #08080b35, inset 0 1px #ffffff0c; }
+#controls { flex:1; display:flex; padding:clamp(16px,2.8svh,38px) 0 clamp(12px,2.6svh,34px); }
+[role="tabpanel"] { flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:clamp(5px,1.3svh,19px); }
+.control { display:grid; grid-template-columns:1fr auto; align-items:center; gap:1px 8px; }
+.control label { display:flex; align-items:center; gap:7px; color:#e3e2e4; font-size:.94rem; font-weight:500; }
+.control label.modified::after { content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+.entry { display:flex; align-items:center; gap:4px; border-radius:8px; height:30px; padding:0 9px; background:var(--control); font-size:.88rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+.entry:focus-within { box-shadow:0 0 0 1px var(--accent); }
+.entry input { background:none; color:var(--fg); border:0; width:40px; font-variant-numeric:tabular-nums; padding:0; text-align:right; outline:none; appearance:textfield; }
+.entry input::-webkit-inner-spin-button,.entry input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+.entry span { min-width:15px; font-size:.8rem; }
+.control input[type="range"] { grid-column:1/-1; }
+input[type="range"] {
+  appearance:none; display:block; border:0; background:transparent;
+  width:100%; padding:0; margin:0; height:27px; cursor:pointer; border-radius:8px; touch-action:pan-y;
+  --rail:linear-gradient(to right, var(--accent) 0 var(--percent,0%),var(--track) var(--percent,0%) 100%);
+}
+input[type="range"]::-webkit-slider-runnable-track { background:var(--rail); height:4px; border-radius:4px; }
+input[type="range"]::-moz-range-track { background:var(--rail); height:4px; border-radius:4px; }
+input[type="range"]::-webkit-slider-thumb { appearance:none; width:15px; height:15px; border-radius:50%; border:1px solid #fff9; background:#fff4e9; box-shadow:0 1px 4px #0006; margin-top:-5.5px; transition:transform 150ms var(--ease); }
+input[type="range"]::-moz-range-thumb { width:15px; height:15px; border-radius:50%; border:none; background:#fff4e9; box-shadow:0 1px 4px #0006; }
+input[type="range"]:active::-webkit-slider-thumb { transform:scale(1.22); }
+.palette { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.palette .control { position:relative; display:flex; flex-direction:column; gap:9px; align-items:flex-start; }
+.swatch { display:flex; align-items:center; color:var(--sub); font-size:.84rem; gap:8px; padding:6px 9px; background:var(--control); border-radius:9px; width:100%; }
+.swatch input[type="text"] { width:100%; min-width:0; border:none; background:none; text-transform:uppercase; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+input[type="color"] { appearance:none; flex:none; background:none; border:none; border-radius:6px; padding:0; width:25px; height:25px; }
+input[type="color"]::-webkit-color-swatch-wrapper { padding:0; }
+input[type="color"]::-webkit-color-swatch { border:1px solid #ffffff35; border-radius:6px; }
+input[type="color"]::-moz-color-swatch { border:1px solid #ffffff35; border-radius:6px; }
+.palette:has(.control:only-child) { grid-template-columns:1fr; }
+#group-press { justify-content:flex-start; gap:clamp(15px,3vh,30px); }
+.assist { border-top:1px solid var(--line); padding:17px 0 21px; justify-content:space-between; gap:12px; }
+.assist>div { align-items:flex-start; gap:8px; font-size:.835rem; color:var(--muted); line-height:1.67; }
+.assist i { margin-top:3px; }
+#hint { min-height:3.34em; text-wrap:pretty; }
+#group-reset { font-size:.84rem; padding:0 6px; margin-right:-6px; color:var(--accent); }
+#close-export { padding-inline:8px; }
+#instructions { margin:20px 0 14px; color:var(--sub); font-size:.91rem; line-height:1.7; }
+#preset { flex:1; width:100%; min-height:280px; padding:14px; resize:vertical; border-radius:13px; border:1px solid #38383f; background:#121215; color:#f4d7c8; font:13px/1.72 Consolas,monospace; tab-size:2; scrollbar-width:thin; scrollbar-color:#4b4b51 transparent; }
+.export-actions { margin-top:18px; gap:6px; }
+#copy-state { font-size:.84rem; color:var(--accent); min-height:2.4em; padding-top:7px; }
+.resources { gap:9px 18px; flex-wrap:wrap; border-top:1px solid var(--line); padding:19px 0; }
+.resources a { color:var(--sub); font-size:.88rem; text-decoration:none; }
+#notice { position:fixed; z-index:8; left:50%; bottom:max(20px,env(safe-area-inset-bottom)); transform:translateX(-50%); background:#fcf2ea; color:#33251e; font-size:.92rem; width:max-content; max-width:92vw; padding:11px 18px; border-radius:13px; box-shadow:0 5px 22px #0003; pointer-events:none; }
+#notice:empty { display:none; }
+
+@media (hover:hover) {
+  :is(.quiet,.icon):not(:disabled):hover,.scenes button[data-bg][aria-pressed="false"]:hover { color:var(--fg); background:#ffffff0b; }
+  .primary:hover { background:#ffd0b1; }
+  #tabs button:hover,#formats button:hover,.resources a:hover { color:var(--fg); }
+  .segmented button[aria-pressed="false"]:hover { background:#ffffff2b; }
+  input[type="range"]:hover::-webkit-slider-thumb { transform:scale(1.14); }
+}
+@media (min-width:900px) and (max-height:800px) {
+  .toolbar { min-height:66px; }
+  .work { min-height:calc(100svh - 86px); }
+  body { padding-bottom:20px; }
+  .top { min-height:66px; }
+  #controls { padding-block:13px; }
+  [role="tabpanel"] { gap:7px; }
+  .assist { padding:12px 0 15px; }
+  .scene { min-height:462px; }
+  .samples { margin-block:76px 46px; }
+}
+@media (max-width:1170px) {
+  :root { --gutter:20px; --panel-gap:14px; }
+  .caption { display:none; }
+  .scenes { gap:4px; padding:10px; }
+  .scenes button[data-bg] { padding:6px 9px; gap:6px; }
+  .scenes [data-bg] span,.scenes [data-bg] i { width:26px; height:24px; }
+}
+@media (min-width:900px) and (max-width:990px) {
+  .scenes { justify-content:space-between; }
+  .scenes button[data-bg] { padding:6px; }
+  .scenes [data-bg] span,.scenes [data-bg] i { width:21px; height:21px; }
+  #scene-tools { margin:0; width:34px; }
+}
+@media (max-width:899px) {
+  :root { --gutter:clamp(12px,3vw,22px); --panel-gap:12px; --r:18px; }
+  .toolbar { min-height:68px; }
+  .work { grid-template-columns:minmax(0,1fr); min-height:auto; }
+  .scene { height:clamp(325px,43svh,435px); flex:none; min-height:0; }
+  body.expanded .scene { min-height:calc(100svh - 175px); }
+  .preview { gap:7px; background:var(--base); }
+  .samples { margin-block:57px 14px; gap:16px; width:min(344px,75cqi); }
+  .viewer-tools { inset:12px 12px auto; }
+  .glass-panel { padding:23px 26px; }
+  #clock { font-size:clamp(53px,min(16cqi,10svh),82px); margin:10px auto 14px; }
+  .meter { height:13px; }
+  .meter span { height:5px; width:1.6px; }
+  .meter span:nth-child(5n+1) { height:10px; }
+  .meter span.lit { height:13px; }
+  .glass-actions button { height:48px; font-size:.97rem; }
+  .glass-actions .circle { width:48px; font-size:1.1rem; }
+  #play { width:142px; }
+  .scenes { gap:7px; padding:7px 10px; }
+  #scene-panel { gap:6px 14px; padding:0 5px; }
+  .inspector { padding:0 clamp(16px,4vw,27px); }
+  .top { min-height:65px; }
+  #tabs button,#formats button { min-height:38px; }
+  #controls { padding:17px 0 11px; }
+  [role="tabpanel"] { gap:10px; }
+  input[type="range"] { height:33px; }
+  input[type="range"]::-webkit-slider-thumb { height:18px; width:18px; margin-top:-7px; }
+  .assist { padding:15px 0 19px; }
+  #preset { min-height:310px; }
+  .entry { height:31px; }
+  .subtitle { display:none; }
+  .caption { display:block; }
+}
+@media (max-width:899px) and (min-height:675px) {
+  .preview:not(:has(#scene-panel:not([hidden]))) { position:sticky; top:0; z-index:4; padding-block:6px; }
+  html { scroll-padding-top:calc(clamp(325px,43svh,435px) + 85px); }
+  body.expanded .preview { position:static; }
+}
+@media (max-width:630px) {
+  .brand { gap:9px; }
+  h1 { font-size:1.14rem; }
+  .logo { transform:scale(.85); margin-left:-3px; }
+  .toolbar { min-height:55px; gap:5px; }
+  .actions { gap:2px; }
+  .actions .icon,.actions .quiet { width:36px; min-height:38px; padding:0; }
+  .actions .quiet span,.actions .divider,.caption { display:none; }
+  #copy-plan { padding:0 10px; font-size:.845rem; margin-left:4px; gap:5px; min-height:38px; }
+  #copy-plan svg,#export svg { width:17px; height:17px; }
+  .scenes { justify-content:space-between; gap:2px; padding:4px 5px; }
+  .scenes button[data-bg] { flex:1; gap:5px; padding:5px; min-height:40px; font-size:.82rem; }
+  .scenes [data-bg] span,.scenes [data-bg] i { width:18px; height:19px; border-radius:5px; }
+  #scene-tools { width:35px; min-height:38px; margin-left:0; }
+  #scene-panel label:has(input[type="range"]) { flex-basis:42%; }
+  .viewer-tools { inset:10px 10px auto; }
+  .segmented { padding:3px; border-radius:12px; }
+  .segmented button { min-width:39px; padding:0 9px; font-size:.8rem; }
+  .view-actions button { min-width:31px; padding:0 7px; }
+  .topline { font-size:14px; }
+  .topline svg { width:18px; height:18px; }
+  #duration { font-size:.81rem; }
+  .samples { width:min(312px,79cqi); gap:15px; }
+  .glass-panel { padding:22px 23px 23px; }
+  .glass-actions { gap:11px; }
+  #clock { margin:11px auto 13px; font-size:clamp(53px,min(17.5cqi,9svh),78px); }
+  .glass-actions .circle { width:48px; }
+  .glass-actions .circle svg { width:19px; height:19px; }
+  #copy { padding-inline:12px; }
+  .export-actions { gap:3px; }
+  .export-actions .quiet { padding-inline:8px; }
+}
+@media (min-width:631px) and (max-width:710px) {
+  #export span { display:none; }
+}
+@media (max-width:439px) {
+  .brand .logo { display:none; }
+  h1 { font-size:clamp(16px,4.7vw,1.14rem); white-space:nowrap; }
+}
+@media (max-width:350px) {
+  #copy-plan i { display:none; }
+}
+@media (max-width:370px) {
+  :root { --gutter:9px; }
+  .logo { display:none; }
+  .actions .icon,.actions .quiet { width:33px; }
+  #copy-plan { padding:0 9px; }
+  .scenes [data-bg] span,.scenes [data-bg] i { width:14px; height:15px; }
+  .scenes button[data-bg] { gap:4px; padding-inline:3px; }
+  .glass-panel { padding:20px 22px; }
+  .glass-actions { gap:8px; }
+  #play { width:122px; }
+  #material { font-size:.82rem; }
+}
+@media (max-width:899px) and (max-height:690px) {
+  .scene { height:303px; }
+  .glass-panel { padding-block:17px 19px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+  :where(button:not([data-lg]):not(:disabled):active,a:active) { transform:none; }
+  input[type="range"]::-webkit-slider-thumb { transition:none; transform:none !important; }
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  .scene[data-view] [data-lg] { background:var(--lg-solid);color:var(--_lg-ink);box-shadow:none; -webkit-backdrop-filter:none;backdrop-filter:none; }
+  .segmented { background:var(--ctrl-active); backdrop-filter:none; }
+  [aria-selected="true"],button[aria-pressed="true"],.primary { outline:2px solid currentColor; outline-offset:-2px; }
+  .glass-panel { border:1px solid currentColor; }
+}
+@media (forced-colors:active) {
+  button,select,input,textarea,.inspector { border:1px solid ButtonText; }
+  input[type="range"] { appearance:auto; }
+  .field { display:none; }
+}
+
+@media(min-width:900px) and (max-height:840px) {
+  :is(#group-spectrum,#group-face) { gap:3px; }
+  :is(#group-spectrum,#group-face) input[type="range"] { height:24px; }
+  :is(#group-spectrum,#group-face) .entry { height:27px; }
+  .sample-colors { margin-top:4px; }
+}
+@media(min-width:900px) and (max-height:717px) {
+  .toolbar { min-height:60px; }
+  .work { min-height:calc(100svh - 74px); }
+  body { padding-bottom:14px; }
+  .top { min-height:58px; }
+  #controls { padding-block:10px; }
+  :is(#group-spectrum,#group-face) input[type="range"] { height:22px; }
+  :is(#group-spectrum,#group-face) .entry { height:25px; }
+  :is(#group-spectrum,#group-face) { gap:2px; }
+  .assist { padding:9px 0; }
+}
+@media(min-width:900px) and (max-width:980px) {
+  .scenes button[data-bg] { gap:4px; padding:4px; font-size:.84rem; }
+}
+@media(max-width:500px) {
+  .scenes button[data-bg] { flex-direction:column; gap:4px; line-height:1.14; min-height:49px; padding:5px 3px; }
+  .scenes [data-bg] span,.scenes [data-bg] i { width:28px; height:20px; }
+  .scenes [data-bg="photo"] i { background:none; box-shadow:none; }
+  .scenes [data-bg="photo"] svg { width:19px; height:19px; }
+}
+
+.pointer { color:var(--accent); width:18px; height:18px; display:inline-grid; place-items:center; transform:rotate(var(--direction)); }
+.pointer svg { width:17px; height:17px; }
+#hue { --rail:linear-gradient(90deg,#fa676d,#ffdc77,#65e396,#6fe2ff,#7a79ff,#ef72ff,#fa676d); }
+#hue::-webkit-slider-thumb { box-shadow:0 0 0 1px #0006,0 1px 5px #16131980; }
+#formats button { font-size:.86rem; }
+@media(max-width:370px) { #formats button { font-size:.78rem; } }
+</style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span><h1>液态玻璃</h1>
+      <span class="subtitle">CSS 材质调试台</span>
+    </div>
+    <div class="actions">
+      <button class="icon" id="undo" title="撤销 Ctrl + Z" aria-label="撤销" disabled><i data-icon="undo"></i></button>
+      <button class="icon" id="redo" title="重做 Ctrl + Shift + Z" aria-label="重做" disabled><i data-icon="redo"></i></button>
+      <span class="divider"></span>
+      <button id="reset" class="quiet" title="重置当前底色的材质参数" aria-label="重置当前材质"><i data-icon="reset"></i><span>重置</span></button>
+      <button id="export" class="quiet" aria-controls="export-panel" aria-expanded="false" aria-label="高级导出与配方导入" title="高级导出与配方导入"><i data-icon="code"></i><span>高级导出</span></button>
+      <button id="copy-plan" class="primary" title="复制调好的 CSS，粘贴给 $liquid-glass 使用"><i data-icon="copy"></i><span>复制方案</span></button>
+    </div>
+  </header>
+  <main class="work">
+    <section class="preview" aria-label="玻璃预览">
+      <div class="scene" data-lg-tone="skin" data-scene="skin" data-view="glass">
+        <div class="viewer-tools">
+          <div class="segmented compare" role="group" aria-label="对比模式">
+            <button data-view="glass" aria-pressed="true">新版</button>
+            <button data-view="legacy" aria-pressed="false" title="原来的白色内弧">原版</button>
+            <button id="compare" data-view="flat" aria-pressed="false" title="隐藏光学效果">平面</button>
+          </div>
+          <div class="segmented view-actions">
+            <button id="center" aria-label="居中" title="居中" hidden><i data-icon="center"></i></button>
+            <button id="detail" aria-label="放大左上角" aria-pressed="false" title="放大左上角"><i data-icon="zoom"></i><span>2×</span></button>
+            <button id="expand" aria-label="放大预览区" aria-pressed="false" title="放大预览区"><i data-icon="expand"></i></button>
+          </div>
+        </div>
+        <div class="projection">
+          <div class="field" aria-hidden="true">
+            <div class="silk"><div class="ribbon"><div class="wash"></div></div><div class="tide"><div class="wash"></div><div class="veil"><div class="caustic"></div><div class="fold"></div></div></div></div>
+          </div>
+          <div class="samples">
+            <div class="glass-panel" data-lg="panel" tabindex="0" role="group" aria-label="计时器预览，可拖动或用方向键移动，按 Home 居中" title="拖动改变受光环境，双击居中">
+              <span class="lg-prism" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"></span>
+              <div class="topline">
+                <span><i data-icon="timer"></i><span id="state">专注时间</span></span>
+                <span id="duration">25 分钟</span>
+              </div>
+              <div id="clock" role="timer" aria-label="剩余时间">25:00</div>
+              <div class="meter" aria-hidden="true"></div>
+            </div>
+            <div class="glass-actions">
+              <button class="circle" data-lg="pill" data-lg-press id="restart" aria-label="重置计时" title="重置计时">
+                <span class="lg-prism" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"></span><i data-icon="reset"></i>
+              </button>
+              <button id="play" data-lg="pill" data-lg-press>
+                <span class="lg-prism" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"></span><i data-icon="play"></i><span>开始专注</span>
+              </button>
+              <button data-lg="pill" data-lg-press class="circle" id="plus" aria-label="增加五分钟" title="增加五分钟">
+                <span class="lg-prism" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"></span><span>+5</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="tone" class="scenes" role="group" aria-label="预览背景">
+        <span class="caption">背景</span>
+        <button data-bg="skin" aria-pressed="true"><span></span>肤色</button>
+        <button data-bg="light" aria-pressed="false"><span></span>浅色</button>
+        <button data-bg="dark" aria-pressed="false"><span></span>深色</button>
+        <button data-bg="prism" aria-pressed="false"><span></span>彩光</button>
+        <button data-bg="plain" aria-pressed="false"><span></span>纯色</button>
+        <button data-bg="photo" aria-pressed="false" title="选择本地背景图片，仅在本页预览"><i data-icon="photo"></i>图片</button>
+        <input type="file" id="photo" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+        <button class="icon" id="scene-tools" aria-label="调整背景" aria-expanded="false" aria-controls="scene-panel" title="调整背景"><i data-icon="tune"></i></button>
+      </div>
+      <div id="scene-panel" hidden>
+        <label id="drift-row">移动背景<input type="range" id="drift" min="-100" max="100" value="0"><output for="drift">0%</output></label>
+        <label id="brightness-row">亮度<input type="range" id="brightness" min="55" max="135" value="100"><output for="brightness">100%</output></label>
+        <label id="plain-row" hidden>背景色<input type="color" id="plain" value="#e2ae8f"><span></span></label>
+        <label id="palette-row" hidden>环境<select id="palette" aria-label="材质环境色"><option value="skin">暖肤色</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+        <button class="quiet" id="bg-reset">还原背景</button>
+      </div>
+    </section>
+    <aside class="inspector" aria-label="材质设置">
+      <div id="edit-panel">
+        <div class="top">
+          <h2>材质参数</h2>
+          <div class="preset-select">
+            <i data-icon="layers"></i>
+            <select id="material" aria-label="材质预设">
+              <option value="soft">柔光玻璃</option>
+              <option value="clear">轻薄清透</option>
+              <option value="crystal">厚切水晶</option>
+              <option value="frost">柔雾磨砂</option>
+              <option value="custom" disabled hidden>自定义</option>
+            </select>
+            <i data-icon="chevron"></i>
+          </div>
+        </div>
+        <div id="tabs" role="tablist" aria-label="材质参数分组"></div>
+        <div id="controls"></div>
+        <div class="assist">
+          <div><i data-icon="info"></i><p id="hint"></p></div>
+          <button class="quiet" id="group-reset">重置本组</button>
+        </div>
+      </div>
+      <div id="export-panel" hidden>
+        <div class="top">
+          <h2>高级导出</h2>
+          <button id="close-export" class="quiet"><i data-icon="back"></i>返回调参</button>
+        </div>
+        <div id="formats" role="group" aria-label="导出内容">
+          <button data-format="css" aria-pressed="true">CSS 参数</button>
+          <button data-format="html" aria-pressed="false">HTML</button>
+          <button data-format="js" aria-pressed="false">环境 JS</button>
+          <button data-format="json" aria-pressed="false">配方</button>
+        </div>
+        <p id="instructions"></p>
+        <textarea id="preset" aria-label="当前 CSS 参数" readonly wrap="off" spellcheck="false"></textarea>
+        <div class="export-actions">
+          <button class="primary" id="copy"><i data-icon="copy"></i><span>复制 CSS</span></button>
+          <button class="quiet" id="save"><i data-icon="download"></i>下载</button>
+          <button id="load" class="quiet" hidden>导入配方</button>
+          <input type="file" id="import" accept="application/json,.json" hidden>
+        </div>
+        <p id="copy-state" role="status"></p>
+        <div class="resources">
+          <a download="liquid-glass.css" data-local="liquid-glass.css" href="#">基础样式 <i data-icon="download"></i></a>
+          <a download="environment-light.js" data-local="environment-light.js" href="#">环境取色脚本 <i data-icon="download"></i></a>
+          <a download="press-light.js" data-local="press-light.js" href="#">跟手高光脚本 <i data-icon="download"></i></a>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <div role="status" id="notice"></div>
+<script id="src-press-light.js">/* Liquid Glass · © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 See LICENSE. */
+/* Optional delegated press lighting. No network, dependencies or business actions. */
+function bindLiquidGlass(root) {
+  const held = new Map();
+  const view = root.ownerDocument?.defaultView || window;
+  const doc = view.document;
+  const reduce = view.matchMedia('(prefers-reduced-motion: reduce)');
+  const options = {capture:true, passive:true};
+  const place = item => {
+    item.frame=0;
+    const {element, box, x, y}=item;
+    const pct=v=>Math.min(100,Math.max(0,Math.round(v*100)))+'%';
+    element.style.setProperty('--lg-x',pct((x-box.left)/Math.max(1,box.width)));
+    element.style.setProperty('--lg-y',pct((y-box.top)/Math.max(1,box.height)));
+  };
+  const finish = event => {
+    const item=held.get(event.pointerId);
+    if (!item) return;
+    held.delete(event.pointerId);
+    if (item.frame) view.cancelAnimationFrame(item.frame);
+    item.element.removeAttribute('data-lg-down');
+    item.element.style.removeProperty('--lg-x');
+    item.element.style.removeProperty('--lg-y');
+  };
+  const releaseAll=()=>{ for(const pointerId of held.keys()) finish({pointerId}); };
+  const onBlur=event=>{if(event.target===view)releaseAll();};
+  const press = event => {
+    const element=event.target.closest?.('[data-lg-press]');
+    if (!element || !root.contains(element) || event.button!==0 || event.isPrimary===false ||
+        element.matches(':disabled,[aria-disabled="true"],[inert]')) return;
+    releaseAll();
+    const x=event.clientX, y=event.clientY;
+    const item={element,box:element.getBoundingClientRect(),x,y,x0:x,y0:y,frame:0};
+    held.set(event.pointerId,item);
+    element.setAttribute('data-lg-down','');
+    if (!reduce.matches) place(item);
+  };
+  const move = event => {
+    const item=held.get(event.pointerId);
+    if (!item) return;
+    const x=event.clientX, y=event.clientY;
+    if ((event.pointerType==='touch' && Math.hypot(x-item.x0,y-item.y0)>14) ||
+        x<item.box.left || x>item.box.right || y<item.box.top || y>item.box.bottom) {
+      finish(event);
+      return;
+    }
+    if (reduce.matches) return;
+    item.x=x; item.y=y;
+    if (!item.frame) item.frame=view.requestAnimationFrame(()=>place(item));
+  };
+  const listeners=[
+    [root,'pointerdown',press], [view,'pointermove',move], [view,'pointerup',finish],
+    [view,'pointercancel',finish], [view,'blur',onBlur], [view,'pagehide',releaseAll],
+    [doc,'visibilitychange',releaseAll], [doc,'scroll',releaseAll]
+  ];
+  for(const [target,name,listener] of listeners) target.addEventListener(name,listener,options);
+  return ()=> {
+    releaseAll();
+    for (const [target,name,listener] of listeners) target.removeEventListener(name,listener,options);
+  };
+}
+</script>
+<script id="src-environment-light.js">/* Liquid Glass · © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 See LICENSE. */
+/* Read an explicit, already loaded same-origin image or canvas once.
+   update() only samples the small in-memory grid. No page capture or network access. */
+function createLiquidEnvironment(source) {
+  const width=source.naturalWidth || source.videoWidth || source.width;
+  const height=source.naturalHeight || source.videoHeight || source.height;
+  if(!(width>0&&height>0)) throw new TypeError('A decoded image or canvas is required.');
+  const scale=Math.min(1,752/Math.max(width,height));
+  const canvas=document.createElement('canvas');
+  const w=canvas.width=Math.max(1,Math.round(width*scale));
+  const h=canvas.height=Math.max(1,Math.round(height*scale));
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(source,0,0,w,h);
+  const texture='url("'+canvas.toDataURL('image/png')+'")';
+  const grid=ctx.getImageData(0,0,w,h).data;
+  const clamp=(n,max)=>Math.max(0,Math.min(max,n));
+  function sample(x,y,rx,ry,brightness) {
+    let r=0,g=0,b=0,n=0;
+    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+      const px=clamp(Math.round(x+dx*rx/2),w-1);
+      const py=clamp(Math.round(y+dy*ry/2),h-1);
+      const i=4*(py*w+px);
+      const weight=grid[i+3]*(5-Math.abs(dx)-Math.abs(dy));
+      r+=grid[i]*weight;g+=grid[i+1]*weight;b+=grid[i+2]*weight;n+=weight;
+    }
+    return n?[r,g,b].map(c=>Math.round(clamp(c*brightness/n,255))).join(' '):null;
+  }
+  function update(element,area,options={}) {
+    const box=options.box||element.getBoundingClientRect();
+    if(!area.width||!area.height||!box.width||!box.height)return [];
+    const {cover=false, positionX=.5,positionY=.5,brightness=1}=options;
+    const k=Math.max(area.width/width,area.height/height);
+    const iw=cover?width*k:area.width, ih=cover?height*k:area.height;
+    const ox=area.left+(area.width-iw)*positionX, oy=area.top+(area.height-ih)*positionY;
+    const reach=options.reach??(parseFloat(getComputedStyle(element).getPropertyValue('--lg-sample'))||0);
+    const dx=box.width*.39+reach*.68,dy=box.height*.39+reach*.68;
+    const cx=box.left+box.width/2,cy=box.top+box.height/2;
+    const rx=(5+reach*.64)*w/iw, ry=(5+reach*.64)*h/ih;
+    const points=[[cx-dx,cy-dy],[cx+dx,cy-dy],[cx+dx,cy+dy],[cx-dx,cy+dy]];
+    const colors=points.map(([x,y])=>sample((x-ox)*w/iw-.5,(y-oy)*h/ih-.5,rx,ry,brightness));
+    const centers=[[0,0],[-.22,0],[.22,0],[-.32,-.28],[.32,-.28]].map(([x,y])=>
+      sample((cx+x*box.width-ox)*w/iw-.5,(cy+y*box.height-oy)*h/ih-.5,
+        Math.max(rx,box.width*.08*w/iw),Math.max(ry,box.height*.14*h/ih),brightness));
+    const lens=options.lens!==false && element.querySelector(':scope > .lg-prism');
+    const zoom=options.zoom||1;
+    const cap=options.radius??parseFloat(getComputedStyle(element).getPropertyValue('--lg-radius'));
+    setLiquidEnvironment(element,colors,lens?{
+      map:texture, brightness, x:(ox-box.left)/zoom, y:(oy-box.top)/zoom,
+      w:iw/zoom, h:ih/zoom, cap:Math.min(cap||0,Math.min(box.width,box.height)/(2*zoom))
+    }:null);
+    protectLiquidText(element,centers.concat(colors),options.material);
+    return colors;
+  }
+  return {update};
+}
+function setLiquidEnvironment(element,colors=[],texture=null) {
+  ['tl','tr','br','bl'].forEach((key,i)=>{
+    const prop='--lg-env-'+key;
+    const value=colors[i];
+    if(!value)element.style.removeProperty(prop);
+    else if(element.style.getPropertyValue(prop)!==value)element.style.setProperty(prop,value);
+  });
+  const host=element.querySelector(':scope > .lg-prism');
+  if(!host)return;
+  let layer=host.querySelector(':scope > .lg-lens');
+  if(!texture||!CSS.supports('mix-blend-mode:screen')||
+     !(CSS.supports('mask-image:linear-gradient(black,transparent)')||CSS.supports('-webkit-mask-image:linear-gradient(black,transparent)'))) {
+    layer?.remove();return;
+  }
+  if(!layer) {
+    layer=document.createElement('span');
+    layer.className='lg-lens';layer.append(document.createElement('span'));host.append(layer);
+  }
+  const old=layer._lgTexture;
+  if(old?.map!==texture.map)layer.style.setProperty('--_lg-map',texture.map);
+  for(const key of ['x','y','w','h','cap']) {
+    if(old?.[key]!==texture[key]) {
+      layer.style.setProperty('--_lg-'+(key==='cap'?key:'bg-'+key),texture[key].toFixed(2)+'px');
+    }
+  }
+  if(old?.brightness!==texture.brightness)layer.style.filter=texture.brightness===1?'none':'brightness('+texture.brightness+')';
+  layer._lgTexture=texture;
+}
+
+/* Estimate a neutral backing for the requested foreground. This is a visual aid,
+   not a guarantee of contrast on a changing photo. */
+function protectLiquidText(element,colors,material) {
+  const rgb=v=>v.trim().split(/\s+/).map(Number);
+  const fromHex=s=>s.slice(1).match(/../g).map(c=>parseInt(c,16));
+  let ink,dye,opacity,contrast,saturation;
+  if(material) {
+    ink=fromHex(material.ink);dye=fromHex(material.dye);
+    opacity=material.alpha/100;contrast=material.contrast/100;saturation=material.sat/100;
+  } else {
+    const st=getComputedStyle(element);
+    const opt=key=>st.getPropertyValue('--lg-'+key).trim();
+    ink=st.color.match(/[\d.]+/g)?.map(Number).slice(0,3);
+    dye=rgb(opt('dye'));
+    opacity=parseFloat(opt('alpha')); contrast=parseFloat(opt('contrast'));saturation=parseFloat(opt('saturation'));
+  }
+  const valid=colors.filter(Boolean);
+  if(!valid.length||!ink||ink.length!==3||dye.length!==3||![...ink,...dye,opacity,contrast,saturation].every(Number.isFinite)) {
+    element.style.removeProperty('--lg-guard-color');element.style.removeProperty('--lg-guard-alpha');return;
+  }
+  const weights=[.2126,.7152,.0722];
+  const luma=c=>c[0]*weights[0]+c[1]*weights[1]+c[2]*weights[2];
+  const linear=c=>c<=10.31475?c/3294.6:((c+14.025)/269.025)**2.4;
+  const relative=c=>luma(c.map(linear));
+  const lightInk=relative(ink)>.179;
+  const fg=relative(ink)+.05;
+  const under=valid.map((s,index)=>{
+    const channels=rgb(s),gray=luma(channels);
+    const alpha=index<5?opacity:Math.min(.92,opacity+.04);
+    return channels.map((c,i)=>{
+      const filtered=127.5+(gray+(c-gray)*saturation-127.5)*contrast;
+      return Math.max(0,Math.min(255,filtered))*(1-alpha)+dye[i]*alpha;
+    });
+  });
+  // The last four samples can lie beyond the edge. Keep their weight lower.
+  const extreme=lightInk?Math.max:Math.min;
+  const face=under.slice(0,5);
+  const mid=extreme(...face.map(relative));
+  const limit=extreme(...under.map(relative));
+  const target=.8*mid+.2*limit;
+  const worst=under.reduce((a,b)=>Math.abs(relative(a)-target)<Math.abs(relative(b)-target)?a:b);
+  const backing=lightInk?0:255;
+  const ratio=v=> {
+    const surface=relative(worst.map(c=>c+(backing-c)*v))+.05;
+    return lightInk?fg/surface:surface/fg;
+  };
+  let amount=0;
+  if(ratio(0)<4.8) {
+    let lo=0,hi=.72;
+    for(let j=0;j<7;j++){
+      const mid=(lo+hi)/2;
+      if(ratio(mid)<4.8)lo=mid;else hi=mid;
+    }
+    amount=hi;
+  }
+  element.style.setProperty('--lg-guard-color',lightInk?'0 0 0':'255 255 255');
+  element.style.setProperty('--lg-guard-alpha',amount.toFixed(3));
+}
+
+/* Optional adapter for an object-fit:cover <img> inside a glass component root.
+   Use update() after an application-controlled move. Call destroy() on unmount. */
+function bindLiquidEnvironment(root,image,options={}) {
+  if(!root || !image)throw new TypeError('Pass a component root and its background image.');
+  const view=root.ownerDocument?.defaultView || window;
+  let env=null,frame=0,disposed=false;
+  const targets=()=>Array.from(root.querySelectorAll(options.selector||'[data-lg]'));
+  const tracked=new Set();
+  const clear=el=>{
+    setLiquidEnvironment(el);
+    el.style.removeProperty('--lg-guard-color');
+    el.style.removeProperty('--lg-guard-alpha');
+  };
+  function paint() {
+    frame=0;
+    if(disposed||!env)return;
+    const rect=image.getBoundingClientRect(), list=targets();
+    const items=list.map(el=>({el,box:el.getBoundingClientRect()}));
+    for(const old of tracked)if(!list.includes(old)){clear(old);observer?.unobserve(old);tracked.delete(old);}
+    for(const {el,box} of items) {
+      if(!tracked.has(el)){tracked.add(el);observer?.observe(el);}
+      env.update(el,rect,{cover:true,...options,box});
+    }
+  }
+  function update() { if(!disposed&&!frame)frame=view.requestAnimationFrame(paint); }
+  function refresh() {
+    if(disposed)return;
+    try { env=createLiquidEnvironment(image);update(); }
+    catch(error) {
+      env=null;tracked.forEach(clear);
+      if(typeof options.onError==='function')options.onError(error);
+    }
+  }
+  const observer=view.ResizeObserver?new view.ResizeObserver(update):null;
+  if(root.nodeType===1)observer?.observe(root);
+  observer?.observe(image);
+  view.addEventListener('resize',update,{passive:true});
+  view.addEventListener('scroll',update,{passive:true,capture:true});
+  image.addEventListener('load',refresh);
+  image.addEventListener('error',refresh);
+  if(image.complete)refresh();
+  return {
+    update,refresh,
+    destroy() {
+      disposed=true;env=null;
+      if(frame)view.cancelAnimationFrame(frame);
+      image.removeEventListener('load',refresh);
+      image.removeEventListener('error',refresh);
+      view.removeEventListener('resize',update);
+      view.removeEventListener('scroll',update,true);
+      observer?.disconnect();
+      tracked.forEach(clear);tracked.clear();
+    }
+  };
+}
+</script>
+<script id="src-demo.js">/* Liquid Glass · © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 See LICENSE. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const all = (q, root=document) => Array.from(root.querySelectorAll(q));
+  const scene = document.querySelector('.scene');
+  const samples = all('[data-lg]',scene);
+  const panel = samples[0];
+  const svgPaths = {
+    undo:'M4 10h10a5 5 0 0 1 0 10h-4 M4 10l5.5-5.5 M4 10l5.5 5.5',
+    redo:'M20 10H10a5 5 0 0 0 0 10h4 M20 10l-5.5-5.5 M20 10l-5.5 5.5',
+    reset:'M3 5v5h5 M3.4 10A9 9 0 1 1 4 16',
+    code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+    zoom:'M16 16l5 5 M9.75 17a7.25 7.25 0 1 1 0-14.5 7.25 7.25 0 0 1 0 14.5 M9.75 6.6v6.3m-3.15-3.15h6.3',
+    smaller:'M16 16l5 5 M9.75 17a7.25 7.25 0 1 1 0-14.5 7.25 7.25 0 0 1 0 14.5 M6.6 9.75h6.3',
+    expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+    collapse:'M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5',
+    direction:'M12 3l6.8 17-6.8-3.8L5.2 20z',
+    center:'M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+    timer:'M9.5 2h5m-2.5 0v3m6.3 2.1L20 5.4 M12 5a8.3 8.3 0 1 1 0 16.6A8.3 8.3 0 0 1 12 5 M12 13.3l3.4-3.5',
+    play:'M6.4 4.7a1.5 1.5 0 0 1 2.2-1.3l11.2 7.3a1.54 1.54 0 0 1 0 2.6L8.6 20.6a1.5 1.5 0 0 1-2.2-1.3z',
+    pause:'M6 4h3v16H6zM15 4h3v16h-3z',
+    photo:'M6 4h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V7q0-3 3-3z M3 17l5-5 4 4 4-5 5 5M14.5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0',
+    tune:'M3 7h3m5 0h10M3 17h10m5 0h3 M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+    layers:'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5',
+    chevron:'M6 9l6 6 6-6',
+    info:'M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 1 0 0-19 M12 11v5m0-9v.5',
+    back:'M20 12H4m7-7-7 7 7 7',
+    copy:'M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2z M15 4V3H5Q3 3 3 5v10h1',
+    download:'M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3'
+  };
+  function icon(node,key) {
+    node.setAttribute('aria-hidden','true');
+    node.innerHTML='<svg viewBox="0 0 24 24"><path d="'+svgPaths[key]+'"/></svg>';
+  }
+  all('i[data-icon]').forEach(node=>icon(node,node.dataset.icon));
+  let timer;
+  function message(text) {
+    $('notice').textContent=text;
+    clearTimeout(timer);
+    timer=setTimeout(()=>$('notice').textContent='',2600);
+  }
+  const groups=[
+    ['arc','内弧','退距控制弧光位置，羽化控制它向两侧散开的程度。'],
+    ['spectrum','色散','拖动面板，观察四个角怎样映出周围的颜色。'],
+    ['face','表面','低浓度保留背景细节。圆角只改变面板，按钮保持胶囊形。'],
+    ['light','光照','光源转动时，高光、内弧和投影会一起转动。'],
+    ['shade','阴影','接触阴影贴着外沿，离地投影决定悬浮感。'],
+    ['press','按压','按住预览里的播放键，移动指针查看跟手高光。']
+  ];
+  // id, label, token, units, min, max, step, help
+  const spec={
+    arc:[
+      ['cut','内弧退距','cut','px',0,12,.1,'从玻璃外沿向内量。退距越大，光带会略微变柔。'],
+      ['soft','内弧羽化','softness','px',.6,8,.1,'把光带向两边晕开，肤色底建议从 2.8 px 开始。'],
+      ['band','光带宽度','band','px',.5,12,.1,'增加弧光面积，模拟更厚的弯曲截面。'],
+      ['inner','内弧亮度','inner','%',0,100,1,'只调受光和透光部分。暖底宜用较弱的亮部。'],
+      ['depth','内弧暗部','depth','%',0,100,1,'调整弧面背光处的深浅，避免整圈泛白。'],
+      ['falloff','弧光延伸','falloff','%',10,50,1,'数值越小，反光越集中在相对的两个角。']
+    ],
+    spectrum:[
+      ['dispersion','色散强度','dispersion','%',0,100,1,'只对弧面加冷暖分色，中心文字和图标保持原色。'],
+      ['split','分光距离','split','px',0,8,.1,'调宽冷暖光的间隔。小按钮建议使用 1 到 3 px。'],
+      ['hue','光谱色相','hue','°',0,360,1,'调整冷暖分色的基准色相。'],
+      ['prismAngle','分光偏角','prism-angle','°',-180,180,1,'让色散沿主光方向偏转，改变彩边出现的位置。'],
+      ['bend','边缘折射','bend','%',0,65,1,'从不同位置取样背景，仅放大圆角边缘的景物，文字不参与。'],
+      ['ambient','环境映色','ambient','%',0,100,1,'每个控件从周围独立取色，调高后四角映色更明显。'],
+      ['sample','取色外扩','sample','px',0,72,1,'增加向控件外部的取样距离。纯色背景各处取色相同。']
+    ],
+    face:[
+      ['radius','面板圆角','radius','px',0,100,1,'外角和内弧共用同一个圆心。'],
+      ['alpha','染色浓度','alpha','%',0,100,1,'调低可以透出更多背景。文字始终独立渲染。'],
+      ['fog','背景模糊','blur','px',0,40,.5,'只模糊玻璃背后的景物，数值越高雾感越重。'],
+      ['sat','饱和度','saturation','%',0,220,1,'改变透过玻璃的背景色彩浓度。'],
+      ['contrast','对比度','contrast','%',60,160,1,'压低透过玻璃的明暗差，可以减轻文字背后的干扰。'],
+      ['guard','文字衬底','guard','%',0,100,1,'根据文字和背景的明暗，自动在文字下方补一层底色。调到 0 可关闭。'],
+      ['dye','玻璃染色','dye','rgb'],['ink','文字颜色','ink','hex']
+    ],
+    light:[
+      ['angle','光源方向','dir','°',0,360,1,'角度沿光线传播方向。135° 从左上照向右下。'],
+      ['power','高光强度','power','%',0,100,1,'同时调节外沿、内弧和面光，投影保持独立。'],
+      ['rim','外缘宽度','rim','px',0,4,.1,'控制最外侧的切边。浅色底可从 1 px 左右开始。'],
+      ['back','反向透光','back','%',0,100,1,'控制背光面的边缘亮度，弱于主光时层次更清晰。'],
+      ['fill','表面反光','fill','%',0,60,1,'调整正面的柔和反射，减少漂白感可优先降低它。'],
+      ['edgeLight','高光色','edge-light','rgb'],['glow','透射色','glow','rgb']
+    ],
+    shade:[
+      ['shadow','投影浓度','shadow','%',0,70,1,'控制离开玻璃表面的投影，不改变内弧。'],
+      ['lift','离地距离','lift','px',0,40,.5,'沿光线方向挪动投影，玻璃越高，阴影离得越远。'],
+      ['diffuse','投影柔度','diffuse','px',0,65,1,'增大投影的扩散范围，软化阴影边界。'],
+      ['contact','接触阴影','contact','%',0,60,1,'控制紧贴外沿的暗部，帮助浅色背景识别边界。'],
+      ['shadeColor','环境暗色','edge-shadow','rgb']
+    ],
+    press:[
+      ['press','按压缩小','press','%',0,12,.1,'设置按住按钮时的缩小比例。系统减少动效时不缩放。'],
+      ['spot','触点亮度','spot','%',0,100,1,'调节跟手光斑。整体高光强度也会影响亮度。'],
+      ['spotSize','光斑半径','spot-size','px',8,150,1,'改变触点附近柔光覆盖的范围。']
+    ]
+  };
+  const fields=Object.entries(spec).flatMap(([group,items])=>items.map(([id,label,token,unit,min,max,step,help])=>({
+    group,id,label,token:'--lg-'+token,unit,min,max,step,help,
+    isColor:['rgb','hex'].includes(unit),
+    pct:unit==='%' && token!=='falloff'
+  })));
+  const themes=['skin','light','dark'];
+  const presets=['soft','clear','crystal','frost'];
+  const defaults={};
+  const toRgb=hex=>hex.slice(1).match(/../g).map(c=>parseInt(c,16)).join(' ');
+  const toHex=rgb=>'#'+rgb.trim().split(/\s+/).map(c=>Number(c).toString(16).padStart(2,'0')).join('');
+  const round=n=>Number(n.toFixed(3));
+  const toCss=(f,v)=> f.unit==='rgb'?toRgb(v):f.isColor?v:f.pct?String(round(v/100)):v+(f.unit==='°'?'deg':f.unit);
+  for(const tone of themes) {
+    scene.dataset.lgTone=tone;
+    const read=getComputedStyle(panel);
+    defaults[tone]={};
+    for (const f of fields) {
+      const raw=read.getPropertyValue(f.token).trim();
+      defaults[tone][f.id]=f.unit==='rgb'?toHex(raw):f.isColor?raw:round(parseFloat(raw)*(f.pct?100:1));
+    }
+  }
+  scene.dataset.lgTone='skin';
+  function baseFor(tone,name) {
+    const d=defaults[tone];
+    const configs={
+      soft:{},
+      clear:{cut:2.5,band:2.8,fog:4,alpha:Math.round(d.alpha*.67),rim:1.1,shadow:Math.round(d.shadow*.72),sat:108,contact:11,fill:6,lift:6,dispersion:26,split:1.8},
+      crystal:{cut:6.8,band:6.4,soft:Math.round(d.soft*8)/10,rim:1.9,fog:9,angle:127,inner:d.inner+14,depth:d.depth+9,back:d.back+12,lift:15,diffuse:28,shadow:d.shadow+5,contrast:110,radius:39,dispersion:68,split:3.7,ambient:65},
+      frost:{cut:4.2,band:5,soft:3.6,rim:.9,fog:29,alpha:d.alpha+18,inner:d.inner-6,depth:d.depth-10,sat:103,contrast:92,fill:7,radius:27,power:78,dispersion:24,ambient:35}
+    };
+    return {...d,...configs[name]};
+  }
+  const state={bg:'skin', tone:'skin', material:'soft', changes:{}, drift:0, brightness:100, plain:'#e2ae8f'};
+  let currentTab='arc',format='css',frame=0,photoURL='',last='',sentinel=0;
+  const past=[],future=[];
+  const values=()=>({...baseFor(state.tone,state.material),...state.changes});
+  const serialize=()=>JSON.stringify(state);
+  const undoButtons=()=>{ $('undo').disabled=!past.length;$('redo').disabled=!future.length; };
+  function commit() {
+    const next=serialize();
+    if(last===next)return;
+    if(last)past.push(last);
+    if(past.length>80)past.shift();
+    last=next; future.length=0; undoButtons();
+  }
+  function restore(stack,other) {
+    if(!stack.length)return;
+    other.push(last); last=stack.pop();
+    Object.assign(state,JSON.parse(last));
+    if(state.bg==='photo'&&!photoURL)state.bg=state.tone;
+    setView('glass'); render(true); undoButtons();
+  }
+  $('undo').onclick=()=>restore(past,future);
+  $('redo').onclick=()=>restore(future,past);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape') {
+      if(document.body.classList.contains('expanded'))expand(false);
+      else if(!$('export-panel').hidden)toggleExport(false);
+      else if(scene.hasAttribute('data-detail'))detail(false);
+      else sceneOptions(false);
+    }
+    if(!(e.ctrlKey||e.metaKey)||e.altKey||/^(textarea|select)$/i.test(e.target.tagName)||e.target.matches('input:not([type=range])'))return;
+    const k=e.key.toLowerCase();
+    if(k==='z'||k==='y') { e.preventDefault(); $(k==='y'||e.shiftKey?'redo':'undo').click(); }
+  });
+  function reset(group) {
+    if(group)for(const f of fields) { if(f.group===group)delete state.changes[f.id]; }
+    else {state.changes={};state.material='soft';}
+    changed();
+  }
+  $('reset').onclick=()=>reset();
+  $('group-reset').onclick=()=>reset(currentTab);
+  $('material').onchange=e=>{state.material=e.target.value;state.changes={};changed();};
+  function selectTab(group,focus=false) {
+    currentTab=group;
+    for(const [key,,hint] of groups) {
+      const selected=key===group, tab=$('tab-'+key);
+      tab.setAttribute('aria-selected',String(selected));
+      tab.tabIndex=selected?0:-1;
+      $('group-'+key).hidden=!selected;
+      if(selected) { $('hint').textContent=hint; if(focus)tab.focus(); }
+    }
+  }
+  function rail(el) {
+    el.style.setProperty('--percent',100*(+el.value-Number(el.min))/(+el.max-Number(el.min))+'%');
+  }
+  function edit(f,v) {
+    if(!f.isColor) {
+      const n=Math.min(f.max,Math.max(f.min,Number(v)));
+      if(!Number.isFinite(n))return;
+      v=round(Math.round((n-f.min)/f.step)*f.step+f.min);
+    }
+    if(v===baseFor(state.tone,state.material)[f.id])delete state.changes[f.id];
+    else state.changes[f.id]=v;
+    setView('glass');
+    refreshField(f,v); queuePaint(); if(f.id==='sample'||f.group==='face')queueEnv();
+  }
+  function refreshField(f,v) {
+    f.input.value=v;
+    f.box.value=v;
+    if(!f.isColor) {
+      if(['angle','prismAngle'].includes(f.id))f.caption.style.setProperty('--direction',v+'deg');
+      rail(f.input);
+      f.input.setAttribute('aria-valuetext',v+f.unit);
+    }
+    f.caption.classList.toggle('modified',Object.hasOwn(state.changes,f.id));
+  }
+  for (const [i,[key,title]] of groups.entries()) {
+    const tab=document.createElement('button'), body=document.createElement('div');
+    tab.id='tab-'+key; tab.textContent=title; tab.setAttribute('role','tab'); tab.setAttribute('aria-controls','group-'+key);
+    body.id='group-'+key; body.setAttribute('role','tabpanel');body.setAttribute('aria-labelledby',tab.id);
+    tab.onclick=()=>selectTab(key);
+    tab.onkeydown=e=>{
+      const index={ArrowLeft:(i+groups.length-1)%groups.length,ArrowRight:(i+1)%groups.length,Home:0,End:groups.length-1}[e.key];
+      if(index!==undefined) { e.preventDefault();selectTab(groups[index][0],true); }
+    };
+    $('tabs').append(tab); $('controls').append(body);
+    let palette;
+    for (const f of fields.filter(field=>field.group===key)) {
+      const row=document.createElement('div');
+      row.className='control';
+      const props='min="'+f.min+'" max="'+f.max+'" step="'+f.step+'"';
+      row.innerHTML='<label for="'+f.id+'">'+f.label+'</label>'+(f.isColor?
+        '<div class="swatch"><input type="color" id="'+f.id+'"><input type="text" id="'+f.id+'-value" spellcheck="false" maxlength="7" aria-label="'+f.label+'色值"></div>':
+        '<div class="entry"><input type="number" inputmode="decimal" id="'+f.id+'-value" aria-label="'+f.label+'数值 '+f.unit+'" '+props+'><span>'+f.unit+'</span></div><input type="range" id="'+f.id+'" '+props+'>');
+      if(f.isColor&&!palette) {palette=document.createElement('div');palette.className='palette';body.append(palette);}
+      (f.isColor?palette:body).append(row);
+      f.input=$(f.id); f.box=$(f.id+'-value'); f.caption=row.querySelector('label');
+      if(['angle','prismAngle'].includes(f.id)){
+        const arrow=document.createElement('i');
+        arrow.className='pointer';icon(arrow,'direction');f.caption.append(arrow);
+      }
+      f.input.oninput=()=>edit(f,f.input.value);
+      f.input.onchange=commit;
+      f.box.onfocus=()=>f.box.select();
+      f.box.onkeydown=e=>{
+        if(e.key==='Enter') {e.preventDefault();f.box.blur();}
+        else if(e.key==='Escape') {e.stopPropagation();f.box.value=values()[f.id];f.box.blur();}
+      };
+      f.box.onchange=()=>{
+        const v=f.box.value.trim();
+        if(f.isColor && /^#?[a-f0-9]{6}$/i.test(v))edit(f,'#'+v.replace('#','').toLowerCase());
+        else if(!f.isColor&&v!=='')edit(f,v);
+        else refreshField(f,values()[f.id]);
+        commit();
+      };
+      f.box.onblur=()=>{f.box.value=values()[f.id];};
+      if(f.help)row.onfocusin=row.onpointerenter=()=>{$('hint').textContent=f.help;};
+      f.caption.title='双击恢复该项预设';
+      f.caption.ondblclick=()=>{delete state.changes[f.id];changed();};
+    }
+  }
+  selectTab('arc');
+  function paint() {
+    frame=0;
+    const data=values();
+    for (const f of fields) {
+      const v=toCss(f,data[f.id]);
+      if(f.applied===v)continue;
+      f.applied=v;
+      for(const item of samples) {
+        if (f.id!=='radius'||item===panel)item.style.setProperty(f.token,v);
+      }
+    }
+    $('material').value=Object.keys(state.changes).length?'custom':state.material;
+    if(!$('export-panel').hidden)output();
+  }
+  function queuePaint(){ if(!frame)frame=requestAnimationFrame(paint); }
+  function render(force=false) {
+    scene.dataset.lgTone=state.tone;
+    scene.dataset.scene=state.bg;
+    if(force)rebuildMap(); else queueEnv();
+    scene.style.setProperty('--drift',state.drift*.16+'%');
+    scene.style.setProperty('--pan',(50-state.drift*.5)+'%');
+    scene.style.setProperty('--brightness',String(state.brightness/100));
+    $('tone').style.setProperty('--plain',state.plain);
+    scene.style.setProperty('--plain',state.plain);
+    for(const el of all('[data-bg]'))el.setAttribute('aria-pressed',String(el.dataset.bg===state.bg));
+    $('palette-row').hidden=!['photo','plain'].includes(state.bg);
+    $('plain-row').hidden=state.bg!=='plain';
+    $('drift-row').hidden=state.bg==='plain';
+    $('palette').value=state.tone;
+    $('plain').value=state.plain;
+    $('plain-row').lastElementChild.textContent=state.plain.toUpperCase();
+    for (const k of ['brightness','drift']) {
+      $(k).value=state[k];rail($(k));
+      $(k+'-row').lastElementChild.textContent=state[k]+'%';
+    }
+    if(force) {
+      const data=values();
+      for(const f of fields)refreshField(f,data[f.id]);
+      if(frame)cancelAnimationFrame(frame);
+      paint();
+    }
+  }
+  function changed(){setView('glass');render(true);commit();}
+  function setView(mode) {
+    if(scene.dataset.view===mode)return;
+    scene.dataset.view=mode;
+    for (const b of all('button[data-view]'))b.setAttribute('aria-pressed',String(mode===b.dataset.view));
+  }
+  for(const b of all('button[data-view]'))b.onclick=()=>setView(b.dataset.view);
+  function detail(on) {
+    scene.toggleAttribute('data-detail',on);
+    place(move.x,move.y);
+    $('detail').setAttribute('aria-pressed',String(on));
+    $('detail').title=on?'恢复原比例':'放大左上角';
+    $('detail').setAttribute('aria-label',$('detail').title);
+    icon($('detail').firstElementChild,on?'smaller':'zoom');
+    $('detail').lastElementChild.textContent=on?'1×':'2×';
+  }
+  $('detail').onclick=()=>detail(!scene.hasAttribute('data-detail'));
+  function expand(on) {
+    document.body.classList.toggle('expanded',on);
+    $('expand').setAttribute('aria-pressed',String(on));
+    $('expand').title=on?'收起预览区':'放大预览区';
+    $('expand').setAttribute('aria-label',$('expand').title);
+    icon($('expand').firstElementChild,on?'collapse':'expand');
+  }
+  $('expand').onclick=()=>expand(!document.body.classList.contains('expanded'));
+  function sceneOptions(on) {
+    $('scene-panel').hidden=!on;
+    $('scene-tools').setAttribute('aria-expanded',String(on));
+  }
+  $('scene-tools').onclick=()=>sceneOptions($('scene-panel').hidden);
+  function background(bg) {
+    state.bg=bg;
+    if(themes.includes(bg))state.tone=bg;
+    else if(bg==='prism')state.tone='dark';
+    sceneOptions(bg==='plain'||bg==='photo');
+    render(true);commit();
+  }
+  for(const b of all('[data-bg]'))b.onclick=()=>{
+    if(b.dataset.bg==='photo') {
+      if(photoURL&&state.bg!=='photo')background('photo');
+      else $('photo').click();
+    } else background(b.dataset.bg);
+  };
+  $('palette').onchange=e=>{state.tone=e.target.value;render(true);commit();};
+  for(const k of ['brightness','drift','plain']) {
+    $(k).oninput=()=>{state[k]=k==='plain'?$(k).value:+$(k).value;render();};
+    $(k).onchange=commit;
+  }
+  $('bg-reset').onclick=()=>{Object.assign(state,{drift:0,brightness:100,plain:'#e2ae8f'});render();commit();};
+  $('photo').onchange=async e=>{
+    const file=e.target.files[0];
+    if(!file)return;
+    e.target.value='';
+    if(!/^image\/(png|jpeg|webp|avif)$/.test(file.type)||file.size>25*1024*1024) {
+      message('请选择 25 MB 以内的 JPG、PNG、WebP 或 AVIF 图片');return;
+    }
+    const stamp=++sentinel, url=URL.createObjectURL(file), check=new Image();
+    check.src=url;
+    try {
+      await check.decode();
+      if(stamp!==sentinel) { URL.revokeObjectURL(url);return; }
+      photoMap=createLiquidEnvironment(check);
+      if(photoURL)URL.revokeObjectURL(photoURL);
+      photoURL=url;
+      scene.style.setProperty('--photo','url("'+url+'")');
+      background('photo');
+      message('仅在本页预览，再点「图片」可更换');
+    } catch { URL.revokeObjectURL(url);message('图片无法读取，请换一张。'); }
+  };
+  // Maintain real elapsed time when the browser has throttled timers.
+  let minutes=25, seconds=1500, deadline=0, ticker=0;
+  const ticks=Array.from({length:51},()=>document.createElement('span'));
+  document.querySelector('.meter').append(...ticks);
+  function showTime(){
+    const done=seconds===0;
+    $('clock').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+    $('duration').textContent=minutes+' 分钟';
+    $('state').textContent=done?'专注完成':deadline?'专注中':seconds===minutes*60?'专注时间':'已暂停';
+    const text=done?'重新开始':deadline?'暂停专注':seconds===minutes*60?'开始专注':'继续专注';
+    if($('play').lastElementChild.textContent!==text) {
+      $('play').lastElementChild.textContent=text;
+      icon($('play').querySelector('i'),deadline?'pause':'play');
+    }
+    $('plus').disabled=minutes>=95;
+    const pos=Math.floor((1-seconds/(minutes*60))*(ticks.length-1));
+    ticks.forEach((t,i)=>t.classList.toggle('lit',i<=pos));
+  }
+  function tick(){
+    const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+    if(left===seconds)return;
+    seconds=left;
+    if(seconds===0){clearInterval(ticker);deadline=0;}
+    showTime();
+  }
+  $('play').onclick=()=>{
+    if(deadline) {tick();deadline=0;clearInterval(ticker);}
+    else {
+      if(!seconds)seconds=minutes*60;
+      deadline=Date.now()+seconds*1000;
+      ticker=setInterval(tick,200);
+    }
+    showTime();
+  };
+  $('restart').onclick=()=>{clearInterval(ticker);deadline=0;minutes=25;seconds=minutes*60;showTime();};
+  $('plus').onclick=()=>{if(minutes>=95)return; minutes+=5;seconds+=300;if(deadline)deadline+=300000;showTime();};
+  const release=bindLiquidGlass(scene);
+  window.addEventListener('pagehide',e=>{
+    if(!e.persisted) {release();if(photoURL)URL.revokeObjectURL(photoURL);clearInterval(ticker);}
+  });
+  const field=scene.querySelector('.field'),silk=scene.querySelector('.silk'), block=scene.querySelector('.samples');
+  let gridKey='',envFrame=0,cssMap=null,photoMap=null,lastEnv='',mapToken=0;
+  const move={x:0,y:0};
+  const strip=document.createElement('div');
+  strip.className='sample-colors';
+  strip.innerHTML='<span>面板取色</span>'+['左上','右上','右下','左下'].map(s=>'<span title="'+s+'"></span>').join('');
+  $('group-spectrum').append(strip);
+  function showColors(pixels) {
+    const key=pixels.join('|');
+    if(lastEnv===key)return;
+    lastEnv=key;
+    if(!$("export-panel").hidden&&format==="css")output();
+    all('span',strip).slice(1).forEach((swatch,i)=>{
+      const c=pixels[i];
+      swatch.style.backgroundColor=c?'rgb('+c+')':'transparent';
+      swatch.title=['左上','右上','右下','左下'][i]+(c?'  '+toHex(c).toUpperCase():'');
+    });
+  }
+  function updateEnv() {
+    envFrame=0;
+    const {bg,brightness,drift}=state;
+    const map=bg==='photo'?photoMap:cssMap;
+    const area=(bg==='photo'?field:silk).getBoundingClientRect();
+    const boxes=samples.map(el=>el.getBoundingClientRect());
+    const cfg=values();
+    const zoom=scene.hasAttribute('data-detail')?2:1;
+    const reach=cfg.sample*zoom;
+    let solid=null;
+    if(bg==='plain') {
+      const rgb=toRgb(state.plain).split(' ').map(c=>Math.min(255,Math.round(+c*brightness/100))).join(' ');
+      solid=[rgb,rgb,rgb,rgb];
+    }
+    samples.forEach((item,i)=>{
+      let colors;
+      if(solid||!map) { colors=solid||[];setLiquidEnvironment(item,colors); protectLiquidText(item,colors,cfg); }
+      else colors=map.update(item,area,{box:boxes[i],reach,zoom,material:cfg,radius:i?9999:cfg.radius,brightness:brightness/100,cover:bg==='photo',positionX:.5-drift/200});
+      if(!i)showColors(colors);
+    });
+  }
+  function queueEnv() {
+    if(!envFrame)envFrame=requestAnimationFrame(updateEnv);
+  }
+  // The four CSS gradient layers are our only source. Render their resolved
+  // dimensions into a tiny, inert SVG once per palette/size, never during a drag.
+  async function rebuildMap() {
+    if(!themes.includes(state.bg) && state.bg!=='prism') {mapToken++;gridKey='';queueEnv();return;}
+    const w=silk.offsetWidth,h=silk.offsetHeight;
+    const key=state.bg+'/'+w+'/'+h;
+    if(!w||!h||gridKey===key){queueEnv();return;}
+    gridKey=key;
+    const token=++mapToken;
+    cssMap=null;
+    const q=736/Math.max(w,h),sw=Math.max(1,Math.round(w*q)),sh=Math.max(1,Math.round(h*q));
+    const sized=value=>value.replace(/(-?\d*\.?\d+)px/g,(_,v)=>Number(v)*q+'px');
+    const clone=node=>{
+      const c=document.createElement('div'),st=getComputedStyle(node);
+      c.style.cssText='position:absolute;margin:0;box-sizing:border-box;';
+      const keys=['width','height','background-image','background-color','background-size','background-position'];
+      if(node!==silk)keys.push('left','top','border-radius','box-shadow','transform');
+      else c.style.inset='0';
+      for(const name of keys)c.style.setProperty(name,sized(st.getPropertyValue(name)));
+      for(const child of node.children)c.append(clone(child));
+      return c;
+    };
+    const markup=new XMLSerializer().serializeToString(clone(silk));
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+sw+'" height="'+sh+
+      '" viewBox="0 0 '+sw+' '+sh+'" preserveAspectRatio="none"><foreignObject width="100%" height="100%">'+markup+'</foreignObject></svg>';
+    const img=new Image();
+    try {
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      await img.decode();
+      if(token!==mapToken)return;
+      cssMap=createLiquidEnvironment(img);
+    } catch {
+      if(token!==mapToken)return;
+      cssMap=null;
+      message('浏览器不支持渐变取样，已保留 CSS 透色和色散');
+    }
+    queueEnv();
+  }
+  function place(x,y) {
+    const xmax=Math.max(0,(scene.clientWidth-block.offsetWidth)/2-14);
+    const top=parseFloat(getComputedStyle(block).marginTop);
+    const bottom=parseFloat(getComputedStyle(block).marginBottom);
+    const y0=(scene.clientHeight-block.offsetHeight+top-bottom)/2;
+    const ymax=Math.max(0,scene.clientHeight-y0-block.offsetHeight-14);
+    const ymin=Math.min(0,scene.querySelector('.viewer-tools').offsetTop+scene.querySelector('.viewer-tools').offsetHeight+10-y0);
+    move.x=Math.round(Math.max(-xmax,Math.min(x,xmax)));
+    move.y=Math.round(Math.max(ymin,Math.min(y,ymax)));
+    block.style.setProperty('--move-x',move.x+'px');
+    block.style.setProperty('--move-y',move.y+'px');
+    const detailOn=scene.hasAttribute('data-detail');
+    if(detailOn) {
+      const zoomX=Math.min(scene.clientWidth*.13,130)-2*(block.offsetLeft+move.x);
+      const zoomY=Math.max(76,(scene.clientHeight-panel.offsetHeight*2)/2)-2*(block.offsetTop+move.y);
+      scene.style.setProperty('--zoom-x',Math.min(0,Math.max(-scene.clientWidth,zoomX))+'px');
+      scene.style.setProperty('--zoom-y',Math.min(0,Math.max(-scene.clientHeight,zoomY))+'px');
+    }
+    $('center').hidden=!(move.x||move.y)||detailOn;
+    queueEnv();
+  }
+  const recenter=()=>place(0,0);
+  $('center').onclick=recenter;
+  panel.ondblclick=()=>{if(!scene.hasAttribute('data-detail'))recenter();};
+  panel.onclick=()=>{if(scene.hasAttribute('data-detail'))detail(false);};
+  let drag=null;
+  panel.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!e.isPrimary||scene.hasAttribute('data-detail'))return;
+    drag={id:e.pointerId,x:e.clientX-move.x,y:e.clientY-move.y};
+    panel.setPointerCapture(e.pointerId);panel.setAttribute('data-drag','');
+  });
+  panel.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    place(e.clientX-drag.x,e.clientY-drag.y);
+  });
+  const stopMove=()=>{drag=null;panel.removeAttribute('data-drag');};
+  panel.addEventListener('lostpointercapture',stopMove);
+  panel.addEventListener('pointercancel',stopMove);
+  window.addEventListener('blur',stopMove);
+  panel.addEventListener('keydown',e=>{
+    if(scene.hasAttribute('data-detail'))return;
+    const step=e.shiftKey?40:10;
+    const delta={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
+    if(delta){ e.preventDefault(); place(move.x+delta[0],move.y+delta[1]); }
+    if(e.key==='Home'){e.preventDefault();recenter();}
+  });
+  const resize=()=>{place(move.x,move.y);rebuildMap();};
+  if(window.ResizeObserver) {
+    const observer=new ResizeObserver(resize);
+    observer.observe(scene);observer.observe(block);
+  } else window.addEventListener('resize',resize);
+  const instructions={
+    css:'手动接入时把基础样式与本文件放在一起。使用 $liquid-glass 时，点顶部「复制方案」就够了。',
+    plan:'浏览器没有允许自动复制。下方是调好的 CSS，请复制选区，粘贴给 $liquid-glass 并说明目标控件。',
+    html:'搭配 CSS 参数使用。取消图片注释、换成自己的背景，再接入「环境 JS」，即可动态取色。',
+    js:'先引入 environment-light.js，再在组件挂载后运行此段。图片需为同源或已允许跨域取色。',
+    json:'把这组参数存成配方，之后可重新导入。配方不包含图片和计时数据。'
+  };
+  const htmlSnippet=()=>[
+    '<div class="glass-area" data-lg-tone="'+state.tone+'">',
+    '  <!-- <img class="glass-bg" src="./background.jpg" alt=""> -->',
+    '  <button type="button" class="my-glass" data-lg="pill" data-lg-press>',
+    '    <span class="lg-prism" aria-hidden="true"></span>',
+    '    <span class="lg-optics" aria-hidden="true"></span>',
+    '    开始专注',
+    '  </button>',
+    '  <section class="my-glass" data-lg="panel">',
+    '    <span class="lg-prism" aria-hidden="true"></span>',
+    '    <span class="lg-optics" aria-hidden="true"></span>',
+    '    专注时间',
+    '  </section>',
+    '</div>',
+    '',
+    '<!-- 可选，跟手高光 -->',
+    '<script src="./press-light.js"><'+'/script>',
+    '<script>const unbind = bindLiquidGlass(document);<'+'/script>'
+  ].join('\n');
+  const envSnippet=()=>[
+    '// 加载 environment-light.js 后，在组件内运行。',
+    "const area = document.querySelector('.glass-area');",
+    "const backdrop = area.querySelector('.glass-bg');",
+    'const lighting = backdrop && bindLiquidEnvironment(area, backdrop, {',
+    "  selector: '.my-glass',",
+    '  cover: true, positionX: .5, positionY: .5',
+    '});',
+    '',
+    '// 应用改变控件位置后调用 lighting?.update()。',
+    '// 卸载组件时调用 lighting?.destroy()。'
+  ].join('\n');
+  function cssSnippet(data,planOnly=false) {
+    // The skill supplies layout, optics and runtime helpers. Keep its clipboard
+    // payload to validated CSS values, with no URLs, images or user file names.
+    const lines=planOnly?[]:['@import url("./liquid-glass.css");',''];
+    lines.push('/* $liquid-glass | v1 | data-lg-tone="'+state.tone+'" | preset='+state.material+' */',
+      '/* © TTflysky · 个人学习与贡献许可 · 商用需授权 */',
+      '.my-glass[data-lg] {');
+    for(const f of fields)if(f.id!=='radius')lines.push('  '+f.token+': '+toCss(f,data[f.id])+';');
+    lines.push('  /* 四角映色与文字衬底快照，动态取色时由当前背景更新 */');
+    for(const k of ['env-tl','env-tr','env-br','env-bl','guard-color','guard-alpha']) {
+      const token='--lg-'+k,v=panel.style.getPropertyValue(token);
+      if(v)lines.push('  '+token+': '+v+';');
+    }
+    lines.push('}', '.my-glass[data-lg="panel"] {','  --lg-radius: '+data.radius+'px;','}');
+    if(planOnly)return lines.join('\n');
+    lines.push('button.my-glass { border: 0; padding: .9em 1.6em; font: inherit; }',
+      'section.my-glass { padding: 2em; }',
+      '.glass-area { position: relative; isolation: isolate; }',
+      '.glass-area > .glass-bg { position: absolute; inset: 0; z-index: -1;',
+      '  width: 100%; height: 100%; object-fit: cover; pointer-events: none; }');
+    return lines.join('\n');
+  }
+  function output() {
+    const data=values();
+    const fmt={plan:'CSS',css:'CSS',html:'HTML',js:'JS',json:'配方'}[format];
+    $('preset').value=format==='plan'?cssSnippet(data,true):format==='css'?cssSnippet(data):format==='html'?htmlSnippet():format==='js'?envSnippet():JSON.stringify({version:2,tone:state.tone,material:state.material,values:data},null,2);
+    $('preset').setAttribute('aria-label','当前'+fmt);
+    $('instructions').textContent=instructions[format];
+    $('copy').lastElementChild.textContent='复制 '+fmt;
+    $('load').hidden=format!=='json';
+    $('copy-state').textContent='';
+    for(const b of all('[data-format]'))b.setAttribute('aria-pressed',String(b.dataset.format===(format==='plan'?'css':format)));
+  }
+  function toggleExport(on) {
+    if(on) {expand(false);setView('glass');}
+    $('export').setAttribute('aria-expanded',String(on));
+    $('edit-panel').hidden=on;
+    $('export-panel').hidden=!on;
+    if(on) {format='css';output();}
+    const node=on?$('close-export'):$('tab-'+currentTab);
+    node.focus({preventScroll:true});
+    if(!matchMedia('(min-width:900px)').matches)node.scrollIntoView({block:'nearest'});
+  }
+  $('export').onclick=()=>toggleExport($('export-panel').hidden);
+  $('close-export').onclick=()=>toggleExport(false);
+  for(const b of all('[data-format]'))b.onclick=()=>{format=b.dataset.format;output();};
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text);return true; } catch {}
+    // Some file:// pages still offer selection copying without the Clipboard API.
+    const restore=document.activeElement;
+    const box=document.createElement('textarea');
+    box.id='manual-css';box.readOnly=true;box.value=text;
+    document.body.append(box);
+    try {
+      box.focus({preventScroll:true});box.select();box.setSelectionRange(0,text.length);
+      return document.execCommand('copy');
+    } catch {return false;}
+    finally {box.remove();restore?.focus({preventScroll:true});}
+  }
+  const copyPlan=$('copy-plan');
+  let copyTimer=0;
+  copyPlan.onclick=async()=>{
+    if(frame){cancelAnimationFrame(frame);paint();}
+    if(envFrame){cancelAnimationFrame(envFrame);updateEnv();}
+    const plan=cssSnippet(values(),true);
+    const ok=await copyText(plan);
+    clearTimeout(copyTimer);
+    copyPlan.removeAttribute('data-done');
+    copyPlan.lastElementChild.textContent='复制方案';
+    if(ok) {
+      copyPlan.setAttribute('data-done','');
+      copyPlan.lastElementChild.textContent='已复制';
+      message('方案已复制，粘贴给 $liquid-glass 并说明目标控件');
+      copyTimer=setTimeout(()=>{
+        copyPlan.removeAttribute('data-done');
+        copyPlan.lastElementChild.textContent='复制方案';
+      },1800);
+      return;
+    }
+    toggleExport(true);
+    format='plan';output();
+    $('preset').value=plan;
+    $('preset').focus();$('preset').select();
+    $('copy-state').textContent='已选中方案，请手动复制。';
+  };
+  $('copy').onclick=async()=>{
+    const success=await copyText($('preset').value);
+    if(!success){$('preset').focus();$('preset').select();}
+    $('copy-state').textContent=success?'已复制到剪贴板':'已选中全部内容，请手动复制。';
+  };
+  $('save').onclick=()=>{
+    const url=URL.createObjectURL(new Blob([$('preset').value+'\n'],{type:'text/plain;charset=utf-8'}));
+    const a=document.createElement('a');
+    a.href=url;a.download='my-glass.'+(format==='plan'?'css':format);a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+  };
+  $('load').onclick=()=>$('import').click();
+  $('import').onchange=async e=>{
+    const file=e.target.files[0];e.target.value='';
+    if(!file)return;
+    try {
+      if(file.size>64000)throw Error();
+      const recipe=JSON.parse(await file.text());
+      if(recipe.version!==2||!themes.includes(recipe.tone)||!presets.includes(recipe.material))throw Error();
+      const base=baseFor(recipe.tone,recipe.material), changes={};
+      for(const f of fields) {
+        const v=recipe.values[f.id];
+        if(f.isColor?(typeof v!=='string'||!/^#[a-f0-9]{6}$/i.test(v)):
+          (!Number.isFinite(v)||v<f.min||v>f.max||Math.abs((v-f.min)/f.step-Math.round((v-f.min)/f.step))>.0001))throw Error();
+        if(v!==base[f.id])changes[f.id]=v;
+      }
+      Object.assign(state,{bg:recipe.tone,tone:recipe.tone,material:recipe.material,changes});
+      sceneOptions(false);toggleExport(false);changed();message('已应用配方');
+    } catch { $('copy-state').textContent='配方无效，请选择调试台导出的 JSON 文件。'; }
+  };
+  render(true);commit();showTime();resize();
+})();
+</script>
+<script>
+for (const link of document.querySelectorAll('[data-local]')) {
+  const source=document.getElementById('src-'+link.dataset.local).textContent;
+  link.href=URL.createObjectURL(new Blob([source],{type:'text/plain;charset=utf-8'}));
+}
+</script>
+</body>
+</html>

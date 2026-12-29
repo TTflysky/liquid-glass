@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="TTflysky / tang-changxu">
+  <meta name="description" content="36 个参数调出液态玻璃，一键复制 CSS 方案给 $liquid-glass。">
+  <!-- © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 https://github.com/TTflysky/liquid-glass/blob/main/LICENSE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>液态玻璃 · CSS 材质调试台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="liquid-glass.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="press-light.js"></script>
+  <script defer src="environment-light.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span><h1>液态玻璃</h1>
+      <span class="subtitle">CSS 材质调试台</span>
+    </div>
+    <div class="actions">
+      <button class="icon" id="undo" title="撤销 Ctrl + Z" aria-label="撤销" disabled><i data-icon="undo"></i></button>
+      <button class="icon" id="redo" title="重做 Ctrl + Shift + Z" aria-label="重做" disabled><i data-icon="redo"></i></button>
+      <span class="divider"></span>
+      <button id="reset" class="quiet" title="重置当前底色的材质参数" aria-label="重置当前材质"><i data-icon="reset"></i><span>重置</span></button>
+      <button id="export" class="quiet" aria-controls="export-panel" aria-expanded="false" aria-label="高级导出与配方导入" title="高级导出与配方导入"><i data-icon="code"></i><span>高级导出</span></button>
+      <button id="copy-plan" class="primary" title="复制调好的 CSS，粘贴给 $liquid-glass 使用"><i data-icon="copy"></i><span>复制方案</span></button>
+    </div>
+  </header>
+  <main class="work">
+    <section class="preview" aria-label="玻璃预览">
+      <div class="scene" data-lg-tone="skin" data-scene="skin" data-view="glass">
+        <div class="viewer-tools">
+          <div class="segmented compare" role="group" aria-label="对比模式">
+            <button data-view="glass" aria-pressed="true">新版</button>
+            <button data-view="legacy" aria-pressed="false" title="原来的白色内弧">原版</button>
+            <button id="compare" data-view="flat" aria-pressed="false" title="隐藏光学效果">平面</button>
+          </div>
+          <div class="segmented view-actions">
+            <button id="center" aria-label="居中" title="居中" hidden><i data-icon="center"></i></button>
+            <button id="detail" aria-label="放大左上角" aria-pressed="false" title="放大左上角"><i data-icon="zoom"></i><span>2×</span></button>
+            <button id="expand" aria-label="放大预览区" aria-pressed="false" title="放大预览区"><i data-icon="expand"></i></button>
+          </div>
+        </div>
+        <div class="projection">
+          <div class="field" aria-hidden="true">
+            <div class="silk"><div class="ribbon"><div class="wash"></div></div><div class="tide"><div class="wash"></div><div class="veil"><div class="caustic"></div><div class="fold"></div></div></div></div>
+          </div>
+          <div class="samples">
+            <div class="glass-panel" data-lg="panel" tabindex="0" role="group" aria-label="计时器预览，可拖动或用方向键移动，按 Home 居中" title="拖动改变受光环境，双击居中">
+              <span class="lg-prism" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"></span>
+              <div class="topline">
+                <span><i data-icon="timer"></i><span id="state">专注时间</span></span>
+                <span id="duration">25 分钟</span>
+              </div>
+              <div id="clock" role="timer" aria-label="剩余时间">25:00</div>
+              <div class="meter" aria-hidden="true"></div>
+            </div>
+            <div class="glass-actions">
+              <button class="circle" data-lg="pill" data-lg-press id="restart" aria-label="重置计时" title="重置计时">
+                <span class="lg-prism" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"></span><i data-icon="reset"></i>
+              </button>
+              <button id="play" data-lg="pill" data-lg-press>
+                <span class="lg-prism" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"></span><i data-icon="play"></i><span>开始专注</span>
+              </button>
+              <button data-lg="pill" data-lg-press class="circle" id="plus" aria-label="增加五分钟" title="增加五分钟">
+                <span class="lg-prism" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"></span><span>+5</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="tone" class="scenes" role="group" aria-label="预览背景">
+        <span class="caption">背景</span>
+        <button data-bg="skin" aria-pressed="true"><span></span>肤色</button>
+        <button data-bg="light" aria-pressed="false"><span></span>浅色</button>
+        <button data-bg="dark" aria-pressed="false"><span></span>深色</button>
+        <button data-bg="prism" aria-pressed="false"><span></span>彩光</button>
+        <button data-bg="plain" aria-pressed="false"><span></span>纯色</button>
+        <button data-bg="photo" aria-pressed="false" title="选择本地背景图片，仅在本页预览"><i data-icon="photo"></i>图片</button>
+        <input type="file" id="photo" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+        <button class="icon" id="scene-tools" aria-label="调整背景" aria-expanded="false" aria-controls="scene-panel" title="调整背景"><i data-icon="tune"></i></button>
+      </div>
+      <div id="scene-panel" hidden>
+        <label id="drift-row">移动背景<input type="range" id="drift" min="-100" max="100" value="0"><output for="drift">0%</output></label>
+        <label id="brightness-row">亮度<input type="range" id="brightness" min="55" max="135" value="100"><output for="brightness">100%</output></label>
+        <label id="plain-row" hidden>背景色<input type="color" id="plain" value="#e2ae8f"><span></span></label>
+        <label id="palette-row" hidden>环境<select id="palette" aria-label="材质环境色"><option value="skin">暖肤色</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+        <button class="quiet" id="bg-reset">还原背景</button>
+      </div>
+    </section>
+    <aside class="inspector" aria-label="材质设置">
+      <div id="edit-panel">
+        <div class="top">
+          <h2>材质参数</h2>
+          <div class="preset-select">
+            <i data-icon="layers"></i>
+            <select id="material" aria-label="材质预设">
+              <option value="soft">柔光玻璃</option>
+              <option value="clear">轻薄清透</option>
+              <option value="crystal">厚切水晶</option>
+              <option value="frost">柔雾磨砂</option>
+              <option value="custom" disabled hidden>自定义</option>
+            </select>
+            <i data-icon="chevron"></i>
+          </div>
+        </div>
+        <div id="tabs" role="tablist" aria-label="材质参数分组"></div>
+        <div id="controls"></div>
+        <div class="assist">
+          <div><i data-icon="info"></i><p id="hint"></p></div>
+          <button class="quiet" id="group-reset">重置本组</button>
+        </div>
+      </div>
+      <div id="export-panel" hidden>
+        <div class="top">
+          <h2>高级导出</h2>
+          <button id="close-export" class="quiet"><i data-icon="back"></i>返回调参</button>
+        </div>
+        <div id="formats" role="group" aria-label="导出内容">
+          <button data-format="css" aria-pressed="true">CSS 参数</button>
+          <button data-format="html" aria-pressed="false">HTML</button>
+          <button data-format="js" aria-pressed="false">环境 JS</button>
+          <button data-format="json" aria-pressed="false">配方</button>
+        </div>
+        <p id="instructions"></p>
+        <textarea id="preset" aria-label="当前 CSS 参数" readonly wrap="off" spellcheck="false"></textarea>
+        <div class="export-actions">
+          <button class="primary" id="copy"><i data-icon="copy"></i><span>复制 CSS</span></button>
+          <button class="quiet" id="save"><i data-icon="download"></i>下载</button>
+          <button id="load" class="quiet" hidden>导入配方</button>
+          <input type="file" id="import" accept="application/json,.json" hidden>
+        </div>
+        <p id="copy-state" role="status"></p>
+        <div class="resources">
+          <a download href="liquid-glass.css">基础样式 <i data-icon="download"></i></a>
+          <a download href="environment-light.js">环境取色脚本 <i data-icon="download"></i></a>
+          <a download href="press-light.js">跟手高光脚本 <i data-icon="download"></i></a>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <div role="status" id="notice"></div>
+</body>
+</html>

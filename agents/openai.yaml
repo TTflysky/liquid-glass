@@ -1,0 +1,4 @@
+interface:
+  display_name: "液态玻璃 · Liquid Glass"
+  short_description: "用一段调试台 CSS 为控件加上柔和内弧、色散、环境映色和跟手高光"
+  default_prompt: "使用 $liquid-glass 把粘贴的 CSS 方案用到我指定的控件，补齐光学层、动态映色和按压反馈，保留原有布局与交互，验证明暗背景和小屏。"
