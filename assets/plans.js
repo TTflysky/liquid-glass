@@ -3,10 +3,10 @@
 
 // Only the studio loads this module. No storage access in the production components.
 function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) {
-  const key='liquid-glass.plans.v1',limit=120,maxLength=28;
+  const key='liquid-glass.plans.v1';
+  const {limit,maxLength,bgNames,empty,clean,folded,validName,bad,normalize,decode}=glassLibrarySchema(checkRecipe);
   const dialog=$('plan-dialog'),form=$('plan-form'),manager=$('plan-manager');
   const name=$('plan-name'),list=$('plan-list'),alert=$('plan-alert');
-  const bgNames={skin:'肤色',dark:'深色',light:'浅色',prism:'彩光',plain:'纯色',photo:'本地图片'};
   const swatches={
     skin:'linear-gradient(140deg,#ffd8b7,#b95e55 64%,#ffc6a1)',
     light:'linear-gradient(145deg,#adcefa,#f7ecdf 52%,#80b8dc)',
@@ -20,40 +20,13 @@ function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) 
     if(text)el.textContent=text;
     return el;
   };
-  const empty=()=>({version:1,active:null,plans:[]});
-  const clean=s=>typeof s==='string'?s.trim().replace(/\s+/gu,' ').normalize('NFC'):'';
-  const folded=s=>clean(s).toLowerCase();
   const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
   const genId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');
-  const validName=s=>s.length>0&&s.length<=maxLength&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(s);
-  const validInt=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
-  const bad=()=>{throw Error('Invalid glass plan');};
-  const normalize=entry=>{
-    if(!entry||!validName(clean(entry.name)))bad();
-    const {bg,plain,brightness,drift}=entry.scene||{};
-    const recipe=checkRecipe(entry.recipe);
-    if(!Object.hasOwn(bgNames,bg)||typeof bg!=='string'||typeof plain!=='string'||!/^#[a-f\d]{6}$/i.test(plain)||
-      !validInt(brightness,55,135)||!validInt(drift,-100,100)||
-      (['skin','light','dark'].includes(bg)&&recipe.tone!==bg))bad();
-    return {name:clean(entry.name),recipe,scene:{bg,plain,brightness,drift}};
-  };
-  function decode(raw) {
-    if(raw===null)return empty();
-    const data=JSON.parse(raw);
-    if(data?.version!==1||!Array.isArray(data.plans)||data.plans.length>limit)bad();
-    const ids=new Set(),names=new Set();
-    const plans=data.plans.map(entry=>{
-      const plan=normalize(entry),id=entry.id;
-      if(typeof id!=='string'||!/^[a-f0-9]{24}$/.test(id)||ids.has(id)||names.has(folded(plan.name)))bad();
-      ids.add(id);names.add(folded(plan.name));
-      return {...plan,id};
-    });
-    if(data.active!==null&&!ids.has(data.active))bad();
-    return {version:1,active:data.active,plans};
-  }
+  let sync=()=>{},linked=[],canConnect=false;
   let library=empty(),saved=null,session='',mode='',editing=null,fromManager=false;
   let selection=null,dirty=false,selectedButton=null,buttonById=new Map();
   const find=id=>library.plans.find(plan=>plan.id===id);
+  const pickById=id=>find(id)||linked.find(plan=>plan.id===id);
   const inUse=(plans,title,ignore)=>plans.some(plan=>plan.id!==ignore&&folded(plan.name)===folded(title));
   const notify=text=>{
     if(dialog.open)alert.textContent=text;
@@ -90,6 +63,7 @@ function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) 
       }
     }
     library=next;
+    sync();
     return true;
   }
   function refreshFromStorage(text) {
@@ -130,6 +104,10 @@ function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) 
   function switchTo(item,quiet=false) {
     if(!quiet&&dialog.open)closeDialog();
     const note=select(item,quiet);
+    if(item.linked){
+      message(note||'已预览网页方案「'+item.name+'」。新建方案可另存到桌面。');
+      return;
+    }
     if(!quiet&&library.active!==item.id&&!write({...library,active:item.id}))return;
     if(note)message(note);
     else if(!quiet)message('已切换到「'+item.name+'」');
@@ -144,7 +122,7 @@ function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) 
   }
   if(window.ResizeObserver)new ResizeObserver(revealSelection).observe(list);
   function showSelection(force=false) {
-    const {id,recipe,scene}=current(),item=find(id);
+    const {id,recipe,scene}=current(),item=pickById(id);
     const next=item?.id??null,changed=!!item&&(!same(recipe,item.recipe)||!same(scene,item.scene));
     if(!force&&next===selection&&changed===dirty)return;
     selection=next;dirty=changed;
@@ -154,7 +132,7 @@ function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) 
       selectedButton.title=selectedButton.textContent;
     }
     selectedButton=buttonById.get(selection);
-    $('update-plan').hidden=!dirty;
+    $('update-plan').hidden=!dirty||!!item?.linked;
     if(selectedButton) {
       selectedButton.setAttribute('aria-pressed','true');
       selectedButton.toggleAttribute('data-dirty',dirty);
@@ -166,8 +144,9 @@ function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) 
   function renderList() {
     const fragment=document.createDocumentFragment();
     buttonById=new Map();
-    for(const item of library.plans) {
-      const button=create('button');
+    for(const item of [...library.plans,...linked]) {
+      const button=create('button',item.linked?'from-web':'');
+      if(item.linked)button.setAttribute('aria-label','预览网页方案「'+item.name+'」');
       button.type='button';button.title=item.name;
       button.setAttribute('aria-pressed','false');
       button.append(badge(item),create('span','plan-label',item.name));
@@ -175,7 +154,8 @@ function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) 
       buttonById.set(item.id,button);fragment.append(button);
     }
     list.replaceChildren(fragment);
-    $('plan-empty').hidden=library.plans.length>0;
+    $('plan-empty').hidden=canConnect||buttonById.size>0;
+    $('connect-existing').hidden=!canConnect||buttonById.size>0;
     $('new-plan').title=session?session+localOnly:'保存当前材质和背景';
     showSelection(true);
   }
@@ -207,19 +187,23 @@ function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) 
     editing=null;mode='manage';
     const count=library.plans.length,rows=$('saved-plans');
     rows.replaceChildren();
-    for(const item of library.plans) {
+    for(const item of [...library.plans,...linked]) {
+      if(item===linked[0])rows.append(create('h3','linked-heading','网页版 · 点名称预览，可新建为桌面方案'));
       const row=create('div','plan-item'),pick=create('button','plan-pick');
       pick.type='button';pick.title=item.name;pick.onclick=()=>switchTo(item);
       pick.setAttribute('aria-pressed',String(item.id===selection));
       const label=create('span','plan-label',item.name);
       label.append(create('span','plan-sub',info(item)));
       pick.append(badge(item),label);
-      row.append(pick,buttonFor('rename','重命名',item,p=>edit('rename',p)),buttonFor('remove','删除',item,p=>edit('remove',p)));
+      row.append(pick);
+      if(!item.linked)row.append(buttonFor('rename','重命名',item,p=>edit('rename',p)),buttonFor('remove','删除',item,p=>edit('remove',p)));
       rows.append(row);
     }
     $('backup-plans').disabled=count===0;
-    open('我的方案'+(count?' · '+count:''),count?
-      '点击名称切换。方案保存在当前浏览器，换设备前请备份，图片需重新选择。':
+    $('backup-plans').lastChild.textContent=linked.length?'备份桌面':'备份全部';
+    const total=count+linked.length;
+    open('我的方案'+(total?' · '+total:''),total?
+      '点击名称即可切换。换设备前请备份，背景图片需重新选择。':
       '调好玻璃质感后，新建方案就能在预览区一键切换。也可以导入备份或单份配方。',true);
     ($('saved-plans').querySelector('[aria-pressed="true"]')||$('add-managed')).focus({preventScroll:true});
     const active=rows.querySelector('[aria-pressed="true"]');
@@ -255,7 +239,7 @@ function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) 
   }
   $('show-guide').onclick=()=>{
     mode='guide';
-    const sample=(find(selection)||library.plans[0])?.name||'琉璃彩光';
+    const sample=(pickById(selection)||library.plans[0]||linked[0])?.name||'琉璃彩光';
     open('调用液态玻璃技能','可以直接口述「用液态玻璃技能」，也可以在 Codex 里输入 $liquid-glass。');
     form.hidden=true;$('plan-guide').hidden=false;
     $('voice-example').textContent='用液态玻璃技能，把方案库里的「'+sample+'」应用到设置面板，保留原来的交互。';
@@ -323,6 +307,28 @@ function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) 
        !data.plans.length||data.plans.length>limit)bad();
     return data.plans.map(normalize);
   }
+  function merge(items) {
+    const plans=[...library.plans];
+    let renamed=0;
+    for(const item of items) {
+      let n=1,title=item.name;
+      const duplicate=()=>plans.some(plan=>folded(plan.name)===folded(title)&&same(plan.recipe,item.recipe)&&same(plan.scene,item.scene));
+      while(inUse(plans,title)&&!duplicate()) {
+        const suffix=' ('+(++n)+')';
+        title=item.name.slice(0,maxLength-suffix.length).replace(/[\uD800-\uDBFF]$/,'').trimEnd()+suffix;
+      }
+      if(duplicate())continue;
+      if(n>1)renamed++;
+      plans.push({...item,name:title,id:genId()});
+    }
+    const count=plans.length-library.plans.length;
+    if(plans.length>limit) { notify('合并后超过 '+limit+' 份，本次未导入。');return; }
+    if(!count) { notify('这些方案已在库中，无需重复导入。');return true; }
+    if(!write({...library,plans}))return;
+    renderList();manage();
+    notify('已导入 '+count+' 份'+(renamed?'，其中 '+renamed+' 份同名方案已自动编号':'')+'。'+(session?localOnly:''));
+    return true;
+  }
   $('library-file').onchange=async e=>{
     const file=e.target.files[0];e.target.value='';
     if(!file)return;
@@ -330,30 +336,29 @@ function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) 
       if(file.size>1024*1024)bad();
       const items=importItems(JSON.parse(await file.text()));
       if(!dialog.open||mode!=='manage')return;
-      const plans=[...library.plans];
-      let renamed=0;
-      for(const item of items) {
-        let n=1,title=item.name;
-        const duplicate=()=>plans.some(plan=>folded(plan.name)===folded(title)&&same(plan.recipe,item.recipe)&&same(plan.scene,item.scene));
-        while(inUse(plans,title)&&!duplicate()) {
-          const suffix=' ('+(++n)+')';
-          title=item.name.slice(0,maxLength-suffix.length).replace(/[\uD800-\uDBFF]$/,'').trimEnd()+suffix;
-        }
-        if(duplicate())continue;
-        if(n>1)renamed++;
-        plans.push({...item,name:title,id:genId()});
-      }
-      const count=plans.length-library.plans.length;
-      if(plans.length>limit) { notify('合并后超过 '+limit+' 份，本次未导入。');return; }
-      if(!count) { notify('这些方案已在库中，无需重复导入。');return; }
-      if(!write({...library,plans}))return;
-      renderList();manage();
-      notify('已导入 '+count+' 份'+(renamed?'，其中 '+renamed+' 份同名方案已自动编号':'')+'。'+(session?localOnly:''));
+      merge(items);
     } catch { notify('文件无效。请选择本调试台导出的方案库或配方 JSON，大小不超过 1 MB。'); }
   };
 
   const initial=find(library.active);
   if(initial)switchTo(initial,true);
   renderList();
+  sync=connectGlassSkill({$,key,decode,genId,notify,blocked:()=>!!session,merge,
+    showLinked(items) {
+      const next=items.map(plan=>({...plan,linked:true,id:'web-'+plan.id}));
+      if(canConnect&&same(next,linked))return;
+      canConnect=true;
+      linked=next;
+      renderList();
+      if(dialog.open&&mode==='manage')manage();
+    },
+    restore(data) {
+      const text=JSON.stringify(data);
+      localStorage.setItem(key,text);
+      const fresh=saved===null;
+      refreshFromStorage(text);
+      if(fresh&&data.active&&!dialog.open)switchTo(find(data.active));
+    }
+  });
   return {refresh:showSelection};
 }

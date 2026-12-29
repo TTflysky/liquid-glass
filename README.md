@@ -1,11 +1,13 @@
+<p align="center"><a href="assets/glass-1024.png"><img src="assets/glass-512.png" alt="Liquid Glass" width="86" height="86"></a></p>
+
 <h1 align="center">Liquid Glass · 液态玻璃</h1>
 
-<p align="center"><strong>拖动玻璃看光线变化，调好材质，一键复制 CSS。</strong></p>
+<p align="center"><strong>拖动玻璃看光线变化，保存材质，下一次直接说方案名。</strong></p>
 
 <p align="center">
   <a href="https://ttflysky.github.io/liquid-glass/"><strong>打开在线调试台</strong></a>　·　
-  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.1.0/liquid-glass-studio.zip">离线版</a>　·　
-  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.1.0/liquid-glass-skill.zip">下载 Skill</a>　·　
+  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.2.0/liquid-glass-studio.zip">离线版</a>　·　
+  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.2.0/liquid-glass-skill.zip">下载 Skill</a>　·　
   <a href="https://gitee.com/tang-changxu/liquid-glass/releases">Gitee 发布页</a>　·　
   <a href="README.en.md">English</a>
 </p>
@@ -21,7 +23,27 @@
 
 **Liquid Glass** 是一套可离线运行的 CSS 材质调试台和配套 Skill。把计时面板从粉色区域拖到蓝色边缘，观察左上和右下的光为什么不同。你可以单独调出弧面厚度、边缘色散与按压高光，再把同一套参数用到项目里。
 
-## 第一次使用
+## 按名称调用，保存一次就能用
+
+> 用液态玻璃技能，把「海盐柔光」方案用到设置面板，保留按钮的点击行为。
+
+**第一次安装**　下载 [Skill 压缩包](https://github.com/TTflysky/liquid-glass/releases/download/v1.2.0/liquid-glass-skill.zip)，解压到个人技能目录。确认 `~/.codex/skills/liquid-glass/SKILL.md` 存在，安装 Node.js 20 或更新版本。在技能目录中运行 `node scripts/studio.cjs`。Windows 也可双击 `scripts/start.cmd`。要创建带图标的桌面快捷方式，在该目录中用 PowerShell 运行 `.\scripts\shortcut.ps1`。
+
+1. **调好并命名**　在桌面调试台选择材质，点「新建方案」，取个容易说的名字。已有方案要点「更新」确认保存。
+2. **看一次状态**　点「管理」。绿色圆点旁显示「技能已同步」时，本机方案库已更新。改名和删除也会同步。现在可以关闭页面。
+3. **在项目里说出名字**　告诉 Codex 方案名和目标控件。想明确指定技能时输入 `$liquid-glass`。如果有同名的不同效果，再说明来自桌面版还是网页版。
+
+<p align="center"><img src="docs/media/sync.png" alt="桌面版方案管理窗口，显示本机技能同步状态和网页接入入口" width="448"></p>
+
+### 把原来网页里保存的方案接过来
+
+先在同一台电脑上打开桌面版，点「管理 → 接入网页版」。用**原来保存方案的浏览器和用户配置**打开新标签页。点「允许同步」，按浏览器提示允许本地网络访问。已存方案会一起同步，之后保存就能更新。桌面版也能预览带「网页」标记的材质。
+
+- 也可选择「通过桌面窗口同步」，使用期间保持两个窗口打开。重新载入网页后点「连接窗口」。
+- 若显示「待同步」，重新打开桌面快捷方式，在网页「管理」里点「重试」。在网页里可暂停同步。桌面版与网页版分别保存，预览网页方案后可以新建桌面副本。
+- 普通网页访客无需连接。个人方案写入本机，图片内容不会写入方案库。连接只用于保存方案。技能按名读取时会把对应的材质参数交给当前项目使用。
+
+## 只想试试材质或复制 CSS
 
 1. **打开。** 直接用[在线调试台](https://ttflysky.github.io/liquid-glass/)，或解压 `liquid-glass-studio.zip`，双击 `liquid-glass.html`。已经下载源码的话，直接打开 [assets/demo.html](assets/demo.html)。不需要安装 Node、启动服务器或配置密钥。
 2. **调材质。** 选「彩光」和「厚切水晶」，打开「色散」。拖动计时面板，观察参数区底部的四个取色块。把「分光距离」从 0 拉到 4 px，对比边缘。
@@ -31,7 +53,7 @@
 
 > $liquid-glass 把下面的方案用在设置面板和底部确认按钮上。保留原来的点击行为和布局，按钮保持胶囊形。
 
-第一次使用 Skill 时，将 `liquid-glass-skill.zip` 解压到个人技能目录。确认文件位于 `~/.codex/skills/liquid-glass/SKILL.md`，新开会话调用 `$liquid-glass`。Windows 的个人技能目录通常位于 `%USERPROFILE%\.codex\skills`。调试台本身可以独立使用。
+也可以在「管理 → 技能用法」中查看以当前方案名生成的口述示例。
 
 ## 保存多套效果，点一下切换
 
@@ -44,18 +66,14 @@
 | 换设备、浏览器或离线文件 | 「管理 → 备份全部」，在另一边点「管理 → 导入」。同名同内容会跳过，同名不同内容自动编号。 |
 | 找回上次使用的方案 | 在同一浏览器、同一站点重新打开。恢复的是上次选中的保存版本。临时改动请先保存。 |
 
-每套方案含 36 个参数、材质预设、色调、背景类型、纯色值、平移和亮度。每个方案库最多 120 份。数据只存在当前浏览器，清理站点数据、无痕窗口关闭、离线文件改路径时都可能丢失。在线版和离线版需要用备份互转。**备份包含名称和参数，本地照片始终不写入备份。** 重新打开照片方案时请再选图片。
+每套方案含 36 个参数、材质预设、色调、背景类型、纯色值、平移和亮度。每个方案库最多 120 份。未连接技能时，数据保存在当前浏览器。清理站点数据、无痕窗口关闭、离线文件改路径时都可能丢失。跨设备或转到单文件离线版时，请先备份。**备份包含名称和参数，本地照片始终不写入备份。** 重新打开照片方案时请再选图片。
 
 ### 怎么叫出液态玻璃技能
 
 可以直接口述 **“用液态玻璃技能，把设置面板做成有厚度的玻璃，保留现在的布局。”** 如果希望明确点名，输入 `$liquid-glass`。在 Codex CLI 或 IDE 扩展中也可以输入 `/skills` 查看技能列表。[OpenAI 技能调用说明](https://learn.chatgpt.com/docs/build-skills)
 
 - **偶尔使用**　点方案名 → 「复制方案」 → 粘贴 CSS 并说要改哪个控件。剪贴板只放这一份材质，不放整个方案库。
-- **同一个项目反复使用**　把「备份全部」生成的 `liquid-glass-plans.json` 放到项目里或附给对话。安装 v1.1.0 以上的 Skill 和 Node.js 后，可以按方案名调用。调试台里的「管理 → 技能用法」会显示当前方案的口述示例。
-
-> 用液态玻璃技能，把方案库里的「琉璃彩光」应用到设置面板，保留原来的交互。
-
-技能无法自动读取浏览器里未导出的方案。改动后重新备份即可。若项目也要公开，请避免把私人方案库提交到版本库。
+- **指定一份备份**　把「备份全部」生成的 <code>liquid-glass-plans.json</code> 放到目标项目或随对话提供，明确说「用这份备份里的琉璃彩光」。个人备份请留在本机，避免提交到公开仓库。
 
 ## 操作台
 

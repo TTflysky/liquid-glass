@@ -1,6 +1,7 @@
 """Build the portable studio and skill from an explicit set of project files."""
 
 import argparse
+import base64
 import hashlib
 from pathlib import Path
 import zipfile
@@ -10,13 +11,29 @@ ASSETS = ROOT / "assets"
 OUTPUT = ROOT / "build" / "release"
 SITE = ROOT / "docs" / "index.html"
 STYLES = ("liquid-glass.css", "demo.css")
-SCRIPTS = ("press-light.js", "environment-light.js", "recipe.js", "plans.js", "demo.js")
+SCRIPTS = (
+    "press-light.js",
+    "environment-light.js",
+    "recipe.js",
+    "library.js",
+    "window-link.js",
+    "sync.js",
+    "plans.js",
+    "demo.js",
+)
+ICONS = ("glass-96.png", "glass-512.png", "liquid-glass.ico")
 DOWNLOADS = ("liquid-glass.css", "press-light.js", "environment-light.js")
 SKILL_FILES = (
     "LICENSE",
     "SKILL.md",
     "agents/openai.yaml",
     "scripts/read-plan.cjs",
+    "scripts/store.cjs",
+    "scripts/studio.cjs",
+    "scripts/start.cmd",
+    "scripts/shortcut.ps1",
+    "scripts/StudioLauncher.cs",
+    *("assets/" + f for f in ICONS),
     "references/material-and-checks.md",
     "assets/demo.html",
     *("assets/" + f for f in STYLES + SCRIPTS),
@@ -35,6 +52,8 @@ def replace_once(text, fragment, replacement):
 
 def bundle():
     html = content(ASSETS / "demo.html")
+    icon = base64.b64encode((ASSETS / "glass-96.png").read_bytes()).decode("ascii")
+    html = html.replace('"glass-96.png"', '"data:image/png;base64,' + icon + '"')
     for name in STYLES:
         css = content(ASSETS / name)
         if "</style" in css.lower():
@@ -109,7 +128,11 @@ def main():
     skill = archive(
         "liquid-glass-skill.zip",
         {
-            "liquid-glass/" + path: content(ROOT / path).encode("utf-8")
+            "liquid-glass/" + path: (
+                (ROOT / path).read_bytes()
+                if path.endswith((".png", ".ico"))
+                else content(ROOT / path).encode("utf-8")
+            )
             for path in SKILL_FILES
         },
     )

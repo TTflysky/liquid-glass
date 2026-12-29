@@ -1,11 +1,13 @@
+<p align="center"><a href="assets/glass-1024.png"><img src="assets/glass-512.png" alt="Liquid Glass" width="86" height="86"></a></p>
+
 <h1 align="center">Liquid Glass</h1>
 
-<p align="center"><strong>Drag across a color boundary. Tune the rim. Copy a single CSS plan.</strong></p>
+<p align="center"><strong>Tune the rim, save your material and reuse it by name.</strong></p>
 
 <p align="center">
   <a href="https://ttflysky.github.io/liquid-glass/"><strong>Launch studio</strong></a> ·
-  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.1.0/liquid-glass-studio.zip">Offline studio</a> ·
-  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.1.0/liquid-glass-skill.zip">Codex skill</a> ·
+  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.2.0/liquid-glass-studio.zip">Offline studio</a> ·
+  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.2.0/liquid-glass-skill.zip">Codex skill</a> ·
   <a href="https://gitee.com/tang-changxu/liquid-glass/releases">Gitee releases</a> ·
   <a href="README.md">中文</a>
 </p>
@@ -16,7 +18,19 @@ A small CSS material studio with 36 parameters, four presets and a companion ski
 
 [Full walkthrough](https://ttflysky.github.io/liquid-glass/media/demo.mp4) · [Desktop screenshot](docs/media/studio.png) · [Mobile layout](docs/media/mobile.png) · [Maintainer handoff in Chinese](HANDOFF.md)
 
-## Try it
+## Save once and ask for the material by name
+
+> $liquid-glass Apply the “Sea Mist” plan to the settings panel and preserve the button behavior.
+
+1. Extract the [skill ZIP](https://github.com/TTflysky/liquid-glass/releases/download/v1.2.0/liquid-glass-skill.zip) so that `~/.codex/skills/liquid-glass/SKILL.md` exists. For local sync, install Node.js 20+ and run `node scripts/studio.cjs` from that folder. On Windows, double-click `scripts/start.cmd` or run `.\scripts\shortcut.ps1` in PowerShell to create a desktop shortcut.
+2. In the desktop studio choose **新建方案** (new plan) or **更新** (update). Open **管理** (manage). When it shows **技能已同步**, the plan is available by name even with the studio closed. Renaming and deletion also sync.
+3. To connect previous plans, choose **管理 → 接入网页版** in the desktop studio. In the original browser profile choose **允许同步** and approve the browser’s local network prompt. For a window-only session, choose **通过桌面窗口同步** and keep both windows open. Reconnect after reloading. If sync is pending, open the desktop shortcut and choose **重试** in the web studio.
+
+<p align="center"><img src="docs/media/sync.png" width="448" alt="Desktop library showing successful local skill sync"></p>
+
+The public site only connects after you opt in. The local studio can preview a linked web plan and save a separate copy. If two sources have different materials with the same name, tell the skill which source to use. The selected design values are available to your project. Private libraries and background photos stay out of the published packages.
+
+## Try the studio or copy a CSS plan
 
 1. [Open the studio](https://ttflysky.github.io/liquid-glass/) or unzip `liquid-glass-studio.zip` and open `liquid-glass.html`. From a clone, open `assets/demo.html`. No build step or API key is required.
 2. Choose **彩光** (spectrum), **厚切水晶** (thick crystal) and **色散** (dispersion). Drag the timer over the blue ribbon. Four swatches below the sliders follow its corners.
@@ -26,7 +40,7 @@ A small CSS material studio with 36 parameters, four presets and a companion ski
 
 > $liquid-glass Apply the following material to the settings panel and confirm button. Keep the layout, button shape and click handlers intact.
 
-Install the companion skill by extracting `liquid-glass-skill.zip` into your personal skills directory. Check that `~/.codex/skills/liquid-glass/SKILL.md` exists. Start a new session to use `$liquid-glass`. The skill supplies the base stylesheet, optical layers and optional runtime hooks. The CSS plan carries the 36 settings and a color snapshot. Images, paths, scripts and JSON stay out of the clipboard.
+The skill supplies the base stylesheet, optical layers and optional runtime hooks. The CSS plan carries the 36 settings and a color snapshot. Images, paths, scripts and JSON stay out of the clipboard.
 
 ## Keep a material library
 
@@ -35,11 +49,9 @@ Install the companion skill by extracting `liquid-glass-skill.zip` into your per
 The strip under the preview holds your saved plans. Scroll it horizontally or open [管理 (manage)](docs/media/library.png). A dot marks unsaved edits. Choose **更新** to replace the selected plan after confirmation, or **新建方案** to keep both. Reloading restores the last selected saved version. Save edits before closing.
 
 - Each plan stores all 36 material values, preset, tone, background mode, solid color, brightness and offset. Pick local photos again after a reload. No images, file names or paths enter the backup.
-- Up to 120 plans stay in the current browser profile for the current site. Clearing site data, closing a private window or moving a local HTML file can lose access. For a different device or an offline copy, use **管理 → 备份全部** (back up all), then **管理 → 导入** (import). Duplicate entries are skipped. Conflicting names get a numeric suffix.
+- Each library stores up to 120 plans. Unpaired web plans stay in this browser profile. Clearing site data, closing a private window or moving a local HTML file can lose access. For a different device or an offline copy, use **管理 → 备份全部** (back up all), then **管理 → 导入** (import). Duplicate entries are skipped. Conflicting names get a numeric suffix.
 - Ask for “the liquid glass skill” or type `$liquid-glass`. In the Codex CLI and IDE extension, `/skills` also opens the skill list. [OpenAI invocation guide](https://learn.chatgpt.com/docs/build-skills)
-- For a one-off request, paste the copied CSS. To reuse a material by name, put the exported `liquid-glass-plans.json` in the target project or attach it to your request. The v1.1.0 skill uses Node.js to read the named material locally. Open **管理 → 技能用法** for a spoken example. Refresh your backup after changes. Unexported plans remain inside the browser. Keep personal backups out of public commits.
-
-> $liquid-glass Apply “琉璃彩光” from the project plan library to the settings panel. Keep its layout and behavior.
+- For a one-off request, paste the copied CSS. To use a specific backup, provide <code>liquid-glass-plans.json</code> and name the plan inside it. Keep personal backups out of public commits.
 
 ## Studio
 

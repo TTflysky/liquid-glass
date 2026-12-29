@@ -8,19 +8,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <title>液态玻璃 · CSS 材质调试台</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" href="glass-96.png">
   <link rel="stylesheet" href="liquid-glass.css">
   <link rel="stylesheet" href="demo.css">
   <script defer src="press-light.js"></script>
   <script defer src="environment-light.js"></script>
   <script defer src="recipe.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="window-link.js"></script>
+  <script defer src="sync.js"></script>
   <script defer src="plans.js"></script>
   <script defer src="demo.js"></script>
 </head>
 <body>
   <header class="toolbar">
     <div class="brand">
-      <span class="logo" aria-hidden="true"></span><h1>液态玻璃</h1>
+      <img class="logo" src="glass-96.png" width="36" height="36" alt=""><h1>液态玻璃</h1>
       <span class="subtitle">CSS 材质调试台</span>
     </div>
     <div class="actions">
@@ -99,8 +102,9 @@
           <button type="button" id="new-plan" class="quiet plan-accent" title="保存当前材质和背景" aria-haspopup="dialog"><i data-icon="add"></i><span>新建方案</span></button>
           <div id="plan-list" aria-label="已存方案" role="group"></div>
           <span id="plan-empty">保存后，点名称即可切换</span>
+          <button class="quiet" type="button" id="connect-existing" hidden>接入已有网页方案</button>
           <button type="button" id="update-plan" class="quiet plan-accent" title="更新已选方案" aria-haspopup="dialog" hidden>更新</button>
-          <button type="button" id="manage-plans" class="quiet" aria-haspopup="dialog" aria-label="管理我的方案" title="管理、导入与备份"><i data-icon="folder"></i>管理</button>
+          <button type="button" id="manage-plans" class="quiet" aria-haspopup="dialog" aria-label="管理我的方案" title="管理、导入与备份"><i data-icon="folder"></i>管理<span id="sync-dot" hidden></span></button>
         </div>
       </div>
     </section>
@@ -163,6 +167,15 @@
     </div>
     <p id="plan-hint"></p>
     <div id="plan-manager" hidden>
+      <section id="skill-sync" aria-label="本机技能同步">
+        <div class="sync-line">
+          <strong id="sync-label" role="status">仅存浏览器</strong>
+          <button type="button" class="quiet" id="sync-action">如何连接</button>
+        </div>
+        <p id="sync-help">连接本机技能后，保存方案就能直接按名称调用。</p>
+        <button type="button" class="quiet" id="sync-window" hidden>通过桌面窗口同步</button>
+        <button type="button" class="quiet" id="sync-pause" hidden>暂停同步</button>
+      </section>
       <div id="saved-plans"></div>
       <div class="plan-foot">
         <button type="button" class="quiet" id="import-plans" title="从备份或配方导入"><i data-icon="upload"></i>导入</button>
@@ -175,8 +188,11 @@
       <h3>用刚调好的效果</h3>
       <p>点方案名，再点右上角「复制方案」。把 CSS 粘到对话里，告诉 Codex 要改哪个控件。</p>
       <h3>以后直接说方案名</h3>
-      <p>在「管理」中点「备份全部」，把 <code>liquid-glass-plans.json</code> 放进目标项目。更新方案后重新备份。</p>
+      <p>用桌面快捷方式打开调试台，新建或更新方案。看到「技能已同步」后，关掉页面也能按名调用。</p>
       <blockquote id="voice-example"></blockquote>
+      <h3>接入已有的网页方案</h3>
+      <p>在桌面版点「管理 → 接入网页版」。用原来的浏览器打开，选择「允许同步」并确认本地网络权限。也可选「通过桌面窗口同步」，保留新开的窗口。网页只能同步自己的方案。</p>
+      <p>其他设备可在「管理」里备份全部。单文件离线页只保存在浏览器里。</p>
       <div class="plan-foot">
         <button type="button" class="primary" id="guide-back">返回我的方案</button>
       </div>

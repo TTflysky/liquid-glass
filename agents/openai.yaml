@@ -1,6 +1,9 @@
 interface:
   display_name: "液态玻璃 · Liquid Glass"
-  short_description: "按描述、已存方案名或一段 CSS，给控件加液态玻璃、色散、映色与跟手高光"
-  default_prompt: "使用 $liquid-glass 液态玻璃技能为指定控件制作玻璃效果。优先沿用我粘贴的 CSS 或点名的项目方案，保留布局与点击行为，验证明暗背景和小屏。"
+  icon_small: "./assets/glass-96.png"
+  icon_large: "./assets/glass-512.png"
+  brand_color: "#4477FF"
+  short_description: "按本机方案名、描述或一段 CSS，为控件加上液态玻璃、色散和环境映色"
+  default_prompt: "使用 $liquid-glass 液态玻璃技能为指定控件制作玻璃效果。优先沿用我粘贴的 CSS，点名时读取本机同步方案或我指定的备份，保留布局与点击行为，验证明暗背景和小屏。"
 policy:
   allow_implicit_invocation: true

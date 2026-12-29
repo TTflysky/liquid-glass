@@ -1,4 +1,4 @@
-"""Record only the bundled offline demo. All frames are browser captures."""
+"""Capture the offline demo and an isolated, temporary local skill session."""
 
 from pathlib import Path
 import json
@@ -6,6 +6,7 @@ import math
 import os
 import shutil
 import subprocess
+import tempfile
 from playwright.sync_api import sync_playwright
 
 repo = Path(__file__).resolve().parents[1]
@@ -129,6 +130,48 @@ def shot_stills():
 
 
 counter = 0
+
+
+def synced_example():
+    # Never photograph an installed library. Stop if the fixed port is occupied.
+    with tempfile.TemporaryDirectory(dir=temp) as directory:
+        service = subprocess.Popen(
+            ["node", repo / "scripts/studio.cjs", "--no-open"],
+            env=dict(os.environ, LIQUID_GLASS_HOME=directory),
+            stdout=subprocess.PIPE,
+        )
+        try:
+            address = "http://127.0.0.1:47219/"
+            if address.encode() not in service.stdout.readline():
+                raise RuntimeError("Close the local studio before recording.")
+            tab = browser.new_page(
+                viewport={"width": 1420, "height": 920},
+                device_scale_factor=2,
+                locale="zh-CN",
+                reduced_motion="reduce",
+            )
+            tab.goto(address)
+            tab.locator("#skill-sync[data-sync=ready]").wait_for(state="attached")
+            for index, (bg, material, name) in enumerate(
+                [
+                    ("skin", "soft", "暖肤柔光"),
+                    ("dark", "frost", "极夜云雾"),
+                    ("light", "clear", "海盐柔光"),
+                    ("prism", "crystal", "琉璃彩光"),
+                ]
+            ):
+                tab.locator(f"button[data-bg={bg}]").click()
+                tab.select_option("#material", material)
+                keep(tab, name)
+                tab.locator("#sync-label").filter(
+                    has_text=f"· {index + 1} 份"
+                ).wait_for(state="attached")
+            tab.click("#manage-plans")
+            tab.locator("#plan-dialog").screenshot(path=dest / "sync.png")
+            tab.close()
+        finally:
+            service.terminate()
+            service.wait(timeout=10)
 
 
 def filename(k):
@@ -423,6 +466,7 @@ if __name__ == "__main__":
         )
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", headless=True)
+        synced_example()
         shot_stills()
         record()
         browser.close()
