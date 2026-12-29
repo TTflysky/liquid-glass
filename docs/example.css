@@ -37,10 +37,10 @@
   --lg-spot: 0.42;
   --lg-spot-size: 58px;
   /* 四角映色与文字衬底快照，动态取色时由当前背景更新 */
-  --lg-env-tl: 251 228 202;
-  --lg-env-tr: 238 168 125;
-  --lg-env-br: 254 236 208;
-  --lg-env-bl: 239 171 128;
+  --lg-env-tl: 251 229 203;
+  --lg-env-tr: 234 161 118;
+  --lg-env-br: 249 226 199;
+  --lg-env-bl: 237 168 124;
   --lg-guard-color: 255 255 255;
   --lg-guard-alpha: 0.000;
 }

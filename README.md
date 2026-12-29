@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://ttflysky.github.io/liquid-glass/"><strong>打开在线调试台</strong></a>　·　
-  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.0.0/liquid-glass-studio.zip">离线版</a>　·　
-  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.0.0/liquid-glass-skill.zip">下载 Skill</a>　·　
+  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.1.0/liquid-glass-studio.zip">离线版</a>　·　
+  <a href="https://github.com/TTflysky/liquid-glass/releases/download/v1.1.0/liquid-glass-skill.zip">下载 Skill</a>　·　
   <a href="https://gitee.com/tang-changxu/liquid-glass/releases">Gitee 发布页</a>　·　
   <a href="README.en.md">English</a>
 </p>
@@ -13,7 +13,7 @@
 ![拖动计时面板穿过暖粉、青蓝和深紫区域，四角映色随位置改变](docs/media/drag.webp)
 
 <p align="center">
-  <a href="https://ttflysky.github.io/liquid-glass/media/demo.mp4">18 秒完整演示</a>　·　
+  <a href="https://ttflysky.github.io/liquid-glass/media/demo.mp4">完整操作演示</a>　·　
   <a href="docs/media/spectrum.png">桌面操作台</a>　·　
   <a href="docs/media/mobile.png">手机布局</a>　·　
   <a href="HANDOFF.md">开发交接</a>
@@ -25,12 +25,37 @@
 
 1. **打开。** 直接用[在线调试台](https://ttflysky.github.io/liquid-glass/)，或解压 `liquid-glass-studio.zip`，双击 `liquid-glass.html`。已经下载源码的话，直接打开 [assets/demo.html](assets/demo.html)。不需要安装 Node、启动服务器或配置密钥。
 2. **调材质。** 选「彩光」和「厚切水晶」，打开「色散」。拖动计时面板，观察参数区底部的四个取色块。把「分光距离」从 0 拉到 4 px，对比边缘。
-3. **复制。** 点右上角 **「复制方案」**。一次复制得到[纯 CSS 方案](docs/example.css)，包含 36 项材质值、色调和当前取色快照。无需再复制 HTML、环境 JS 或配方。
-4. **交给 Skill。** 在目标项目中写下需求，再粘贴刚复制的 CSS。例如
+3. **保存。** 在预览下方点 **「＋ 新建方案」**，输入名字，按回车或点「保存方案」。之后点名称就能切换。
+4. **复制。** 点右上角 **「复制方案」**。一次复制得到[纯 CSS 方案](docs/example.css)，包含 36 项材质值、色调和当前取色快照。无需再复制 HTML、环境 JS 或配方。
+5. **交给 Skill。** 在目标项目中写下需求，再粘贴刚复制的 CSS。例如
 
 > $liquid-glass 把下面的方案用在设置面板和底部确认按钮上。保留原来的点击行为和布局，按钮保持胶囊形。
 
 第一次使用 Skill 时，将 `liquid-glass-skill.zip` 解压到个人技能目录。确认文件位于 `~/.codex/skills/liquid-glass/SKILL.md`，新开会话调用 `$liquid-glass`。Windows 的个人技能目录通常位于 `%USERPROFILE%\.codex\skills`。调试台本身可以独立使用。
+
+## 保存多套效果，点一下切换
+
+![真实调试台演示从新建、命名、切换到按名称调用的步骤](docs/media/plans.webp)
+
+| 想做什么 | 在调试台里怎么操作 |
+| --- | --- |
+| 在几套材质之间来回对比 | 点背景下方的方案名。方案多时左右滑动，或点 [管理](docs/media/library.png) 查看完整列表。 |
+| 微调后保留两个版本 | 调整后，名称旁会出现小圆点。点「新建方案」另存一份，或点「更新」并确认覆盖。 |
+| 换设备、浏览器或离线文件 | 「管理 → 备份全部」，在另一边点「管理 → 导入」。同名同内容会跳过，同名不同内容自动编号。 |
+| 找回上次使用的方案 | 在同一浏览器、同一站点重新打开。恢复的是上次选中的保存版本。临时改动请先保存。 |
+
+每套方案含 36 个参数、材质预设、色调、背景类型、纯色值、平移和亮度。每个方案库最多 120 份。数据只存在当前浏览器，清理站点数据、无痕窗口关闭、离线文件改路径时都可能丢失。在线版和离线版需要用备份互转。**备份包含名称和参数，本地照片始终不写入备份。** 重新打开照片方案时请再选图片。
+
+### 怎么叫出液态玻璃技能
+
+可以直接口述 **“用液态玻璃技能，把设置面板做成有厚度的玻璃，保留现在的布局。”** 如果希望明确点名，输入 `$liquid-glass`。在 Codex CLI 或 IDE 扩展中也可以输入 `/skills` 查看技能列表。[OpenAI 技能调用说明](https://learn.chatgpt.com/docs/build-skills)
+
+- **偶尔使用**　点方案名 → 「复制方案」 → 粘贴 CSS 并说要改哪个控件。剪贴板只放这一份材质，不放整个方案库。
+- **同一个项目反复使用**　把「备份全部」生成的 `liquid-glass-plans.json` 放到项目里或附给对话。安装 v1.1.0 以上的 Skill 和 Node.js 后，可以按方案名调用。调试台里的「管理 → 技能用法」会显示当前方案的口述示例。
+
+> 用液态玻璃技能，把方案库里的「琉璃彩光」应用到设置面板，保留原来的交互。
+
+技能无法自动读取浏览器里未导出的方案。改动后重新备份即可。若项目也要公开，请避免把私人方案库提交到版本库。
 
 ## 操作台
 

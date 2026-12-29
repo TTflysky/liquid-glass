@@ -9,3 +9,5 @@ Thumbs.db
 *.local
 *.log
 .ruff_cache/
+# Browser exports may contain private project and material names.
+liquid-glass-plans*.json

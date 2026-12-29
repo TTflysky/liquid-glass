@@ -66,7 +66,7 @@ def setval(p, id, v):
 
 def select(p, key):
     p.locator('[data-bg="' + key + '"]').click()
-    p.wait_for_timeout(230)
+    p.wait_for_selector(f'.scene[data-scene="{key}"]:not([aria-busy="true"])')
 
 
 def sized(p):
@@ -232,7 +232,9 @@ with sync_playwright() as pw:
         env(p)[0],
     )
     p.locator("#photo").set_input_files(src / "docs" / "media" / "dark.png")
-    ticking(320)
+    p.wait_for_selector(
+        '.scene[data-scene="photo"]:not([aria-busy="true"]) .lg-lens', state="attached"
+    )
     check(
         "local photo",
         bgkey() == "photo"

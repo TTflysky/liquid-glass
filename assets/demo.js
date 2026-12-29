@@ -7,6 +7,12 @@
   const samples = all('[data-lg]',scene);
   const panel = samples[0];
   const svgPaths = {
+    add:'M12 5v14M5 12h14',
+    close:'m6 6 12 12M18 6 6 18',
+    folder:'M3 6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18',
+    rename:'M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z',
+    remove:'M3 6h18M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6M14 10v6',
+    upload:'M12 16V3M6 9l6-6 6 6M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
     undo:'M4 10h10a5 5 0 0 1 0 10h-4 M4 10l5.5-5.5 M4 10l5.5 5.5',
     redo:'M20 10H10a5 5 0 0 0 0 10h4 M20 10l-5.5-5.5 M20 10l-5.5 5.5',
     reset:'M3 5v5h5 M3.4 10A9 9 0 1 1 4 16',
@@ -48,67 +54,8 @@
     ['shade','阴影','接触阴影贴着外沿，离地投影决定悬浮感。'],
     ['press','按压','按住预览里的播放键，移动指针查看跟手高光。']
   ];
-  // id, label, token, units, min, max, step, help
-  const spec={
-    arc:[
-      ['cut','内弧退距','cut','px',0,12,.1,'从玻璃外沿向内量。退距越大，光带会略微变柔。'],
-      ['soft','内弧羽化','softness','px',.6,8,.1,'把光带向两边晕开，肤色底建议从 2.8 px 开始。'],
-      ['band','光带宽度','band','px',.5,12,.1,'增加弧光面积，模拟更厚的弯曲截面。'],
-      ['inner','内弧亮度','inner','%',0,100,1,'只调受光和透光部分。暖底宜用较弱的亮部。'],
-      ['depth','内弧暗部','depth','%',0,100,1,'调整弧面背光处的深浅，避免整圈泛白。'],
-      ['falloff','弧光延伸','falloff','%',10,50,1,'数值越小，反光越集中在相对的两个角。']
-    ],
-    spectrum:[
-      ['dispersion','色散强度','dispersion','%',0,100,1,'只对弧面加冷暖分色，中心文字和图标保持原色。'],
-      ['split','分光距离','split','px',0,8,.1,'调宽冷暖光的间隔。小按钮建议使用 1 到 3 px。'],
-      ['hue','光谱色相','hue','°',0,360,1,'调整冷暖分色的基准色相。'],
-      ['prismAngle','分光偏角','prism-angle','°',-180,180,1,'让色散沿主光方向偏转，改变彩边出现的位置。'],
-      ['bend','边缘折射','bend','%',0,65,1,'从不同位置取样背景，仅放大圆角边缘的景物，文字不参与。'],
-      ['ambient','环境映色','ambient','%',0,100,1,'每个控件从周围独立取色，调高后四角映色更明显。'],
-      ['sample','取色外扩','sample','px',0,72,1,'增加向控件外部的取样距离。纯色背景各处取色相同。']
-    ],
-    face:[
-      ['radius','面板圆角','radius','px',0,100,1,'外角和内弧共用同一个圆心。'],
-      ['alpha','染色浓度','alpha','%',0,100,1,'调低可以透出更多背景。文字始终独立渲染。'],
-      ['fog','背景模糊','blur','px',0,40,.5,'只模糊玻璃背后的景物，数值越高雾感越重。'],
-      ['sat','饱和度','saturation','%',0,220,1,'改变透过玻璃的背景色彩浓度。'],
-      ['contrast','对比度','contrast','%',60,160,1,'压低透过玻璃的明暗差，可以减轻文字背后的干扰。'],
-      ['guard','文字衬底','guard','%',0,100,1,'根据文字和背景的明暗，自动在文字下方补一层底色。调到 0 可关闭。'],
-      ['dye','玻璃染色','dye','rgb'],['ink','文字颜色','ink','hex']
-    ],
-    light:[
-      ['angle','光源方向','dir','°',0,360,1,'角度沿光线传播方向。135° 从左上照向右下。'],
-      ['power','高光强度','power','%',0,100,1,'同时调节外沿、内弧和面光，投影保持独立。'],
-      ['rim','外缘宽度','rim','px',0,4,.1,'控制最外侧的切边。浅色底可从 1 px 左右开始。'],
-      ['back','反向透光','back','%',0,100,1,'控制背光面的边缘亮度，弱于主光时层次更清晰。'],
-      ['fill','表面反光','fill','%',0,60,1,'调整正面的柔和反射，减少漂白感可优先降低它。'],
-      ['edgeLight','高光色','edge-light','rgb'],['glow','透射色','glow','rgb']
-    ],
-    shade:[
-      ['shadow','投影浓度','shadow','%',0,70,1,'控制离开玻璃表面的投影，不改变内弧。'],
-      ['lift','离地距离','lift','px',0,40,.5,'沿光线方向挪动投影，玻璃越高，阴影离得越远。'],
-      ['diffuse','投影柔度','diffuse','px',0,65,1,'增大投影的扩散范围，软化阴影边界。'],
-      ['contact','接触阴影','contact','%',0,60,1,'控制紧贴外沿的暗部，帮助浅色背景识别边界。'],
-      ['shadeColor','环境暗色','edge-shadow','rgb']
-    ],
-    press:[
-      ['press','按压缩小','press','%',0,12,.1,'设置按住按钮时的缩小比例。系统减少动效时不缩放。'],
-      ['spot','触点亮度','spot','%',0,100,1,'调节跟手光斑。整体高光强度也会影响亮度。'],
-      ['spotSize','光斑半径','spot-size','px',8,150,1,'改变触点附近柔光覆盖的范围。']
-    ]
-  };
-  const fields=Object.entries(spec).flatMap(([group,items])=>items.map(([id,label,token,unit,min,max,step,help])=>({
-    group,id,label,token:'--lg-'+token,unit,min,max,step,help,
-    isColor:['rgb','hex'].includes(unit),
-    pct:unit==='%' && token!=='falloff'
-  })));
-  const themes=['skin','light','dark'];
-  const presets=['soft','clear','crystal','frost'];
+  const {fields,themes,toHex,toRgb,round,toCss,checkRecipe,cssLines}=liquidGlassRecipe();
   const defaults={};
-  const toRgb=hex=>hex.slice(1).match(/../g).map(c=>parseInt(c,16)).join(' ');
-  const toHex=rgb=>'#'+rgb.trim().split(/\s+/).map(c=>Number(c).toString(16).padStart(2,'0')).join('');
-  const round=n=>Number(n.toFixed(3));
-  const toCss=(f,v)=> f.unit==='rgb'?toRgb(v):f.isColor?v:f.pct?String(round(v/100)):v+(f.unit==='°'?'deg':f.unit);
   for(const tone of themes) {
     scene.dataset.lgTone=tone;
     const read=getComputedStyle(panel);
@@ -129,7 +76,8 @@
     };
     return {...d,...configs[name]};
   }
-  const state={bg:'skin', tone:'skin', material:'soft', changes:{}, drift:0, brightness:100, plain:'#e2ae8f'};
+  let library;
+  const state={planId:null,bg:'skin', tone:'skin', material:'soft', changes:{}, drift:0, brightness:100, plain:'#e2ae8f'};
   let currentTab='arc',format='css',frame=0,photoURL='',last='',sentinel=0;
   const past=[],future=[];
   const values=()=>({...baseFor(state.tone,state.material),...state.changes});
@@ -140,18 +88,19 @@
     if(last===next)return;
     if(last)past.push(last);
     if(past.length>80)past.shift();
-    last=next; future.length=0; undoButtons();
+    last=next; future.length=0; undoButtons();library?.refresh();
   }
   function restore(stack,other) {
     if(!stack.length)return;
     other.push(last); last=stack.pop();
     Object.assign(state,JSON.parse(last));
     if(state.bg==='photo'&&!photoURL)state.bg=state.tone;
-    setView('glass'); render(true); undoButtons();
+    setView('glass'); render(true); undoButtons();library?.refresh();
   }
   $('undo').onclick=()=>restore(past,future);
   $('redo').onclick=()=>restore(future,past);
   document.addEventListener('keydown',e=>{
+    if($('plan-dialog').open)return;
     if(e.key==='Escape') {
       if(document.body.classList.contains('expanded'))expand(false);
       else if(!$('export-panel').hidden)toggleExport(false);
@@ -402,7 +351,7 @@
     if(!e.persisted) {release();if(photoURL)URL.revokeObjectURL(photoURL);clearInterval(ticker);}
   });
   const field=scene.querySelector('.field'),silk=scene.querySelector('.silk'), block=scene.querySelector('.samples');
-  let gridKey='',envFrame=0,cssMap=null,photoMap=null,lastEnv='',mapToken=0;
+  let gridKey='',envFrame=0,cssMap=null,photoMap=null,lastEnv='',mapToken=0,pendingMap=null;
   const move={x:0,y:0};
   const strip=document.createElement('div');
   strip.className='sample-colors';
@@ -439,20 +388,31 @@
       else colors=map.update(item,area,{box:boxes[i],reach,zoom,material:cfg,radius:i?9999:cfg.radius,brightness:brightness/100,cover:bg==='photo',positionX:.5-drift/200});
       if(!i)showColors(colors);
     });
+    if(!pendingMap)scene.removeAttribute('aria-busy');
   }
   function queueEnv() {
     if(!envFrame)envFrame=requestAnimationFrame(updateEnv);
   }
   // The four CSS gradient layers are our only source. Render their resolved
   // dimensions into a tiny, inert SVG once per palette/size, never during a drag.
-  async function rebuildMap() {
-    if(!themes.includes(state.bg) && state.bg!=='prism') {mapToken++;gridKey='';queueEnv();return;}
+  function rebuildMap() {
+    scene.setAttribute('aria-busy','true');
+    if(!themes.includes(state.bg) && state.bg!=='prism') {
+      mapToken++;gridKey='';pendingMap=null;cssMap=null;queueEnv();return;
+    }
     const w=silk.offsetWidth,h=silk.offsetHeight;
     const key=state.bg+'/'+w+'/'+h;
     if(!w||!h||gridKey===key){queueEnv();return;}
     gridKey=key;
     const token=++mapToken;
     cssMap=null;
+    // Drop the previous palette on the next frame, even on a slow decode.
+    queueEnv();
+    pendingMap=decodeMap(w,h,token).finally(()=>{
+      if(token===mapToken) { pendingMap=null;queueEnv(); }
+    });
+  }
+  async function decodeMap(w,h,token) {
     const q=736/Math.max(w,h),sw=Math.max(1,Math.round(w*q)),sh=Math.max(1,Math.round(h*q));
     const sized=value=>value.replace(/(-?\d*\.?\d+)px/g,(_,v)=>Number(v)*q+'px');
     const clone=node=>{
@@ -479,7 +439,6 @@
       cssMap=null;
       message('浏览器不支持渐变取样，已保留 CSS 透色和色散');
     }
-    queueEnv();
   }
   function place(x,y) {
     const xmax=Math.max(0,(scene.clientWidth-block.offsetWidth)/2-14);
@@ -574,16 +533,7 @@
     // The skill supplies layout, optics and runtime helpers. Keep its clipboard
     // payload to validated CSS values, with no URLs, images or user file names.
     const lines=planOnly?[]:['@import url("./liquid-glass.css");',''];
-    lines.push('/* $liquid-glass | v1 | data-lg-tone="'+state.tone+'" | preset='+state.material+' */',
-      '/* © TTflysky · 个人学习与贡献许可 · 商用需授权 */',
-      '.my-glass[data-lg] {');
-    for(const f of fields)if(f.id!=='radius')lines.push('  '+f.token+': '+toCss(f,data[f.id])+';');
-    lines.push('  /* 四角映色与文字衬底快照，动态取色时由当前背景更新 */');
-    for(const k of ['env-tl','env-tr','env-br','env-bl','guard-color','guard-alpha']) {
-      const token='--lg-'+k,v=panel.style.getPropertyValue(token);
-      if(v)lines.push('  '+token+': '+v+';');
-    }
-    lines.push('}', '.my-glass[data-lg="panel"] {','  --lg-radius: '+data.radius+'px;','}');
+    lines.push(...cssLines({tone:state.tone,material:state.material,values:data},token=>panel.style.getPropertyValue(token)));
     if(planOnly)return lines.join('\n');
     lines.push('button.my-glass { border: 0; padding: .9em 1.6em; font: inherit; }',
       'section.my-glass { padding: 2em; }',
@@ -630,15 +580,30 @@
     finally {box.remove();restore?.focus({preventScroll:true});}
   }
   const copyPlan=$('copy-plan');
-  let copyTimer=0;
+  let copyTimer=0,copyRequest=0;
   copyPlan.onclick=async()=>{
+    const request=++copyRequest;
+    clearTimeout(copyTimer);
+    copyPlan.removeAttribute('data-done');
+    copyPlan.lastElementChild.textContent='复制方案';
+    if(pendingMap) {
+      const before=serialize(),token=mapToken;
+      copyPlan.lastElementChild.textContent='取色中';
+      let timeout;
+      await Promise.race([pendingMap,new Promise(resolve=>{timeout=setTimeout(resolve,3500);})]);
+      clearTimeout(timeout);
+      if(copyRequest!==request)return;
+      copyPlan.lastElementChild.textContent='复制方案';
+      if(token!==mapToken||serialize()!==before) {
+        message('预览已改变，请重新复制当前方案');return;
+      }
+      if(pendingMap) { message('背景仍在取色，请稍后再试');return; }
+    }
     if(frame){cancelAnimationFrame(frame);paint();}
     if(envFrame){cancelAnimationFrame(envFrame);updateEnv();}
     const plan=cssSnippet(values(),true);
     const ok=await copyText(plan);
-    clearTimeout(copyTimer);
-    copyPlan.removeAttribute('data-done');
-    copyPlan.lastElementChild.textContent='复制方案';
+    if(copyRequest!==request)return;
     if(ok) {
       copyPlan.setAttribute('data-done','');
       copyPlan.lastElementChild.textContent='已复制';
@@ -667,23 +632,42 @@
     setTimeout(()=>URL.revokeObjectURL(url),3000);
   };
   $('load').onclick=()=>$('import').click();
+  function applyRecipe({tone,material,values:data}) {
+    const changes={},base=baseFor(tone,material);
+    for(const f of fields)if(data[f.id]!==base[f.id])changes[f.id]=data[f.id];
+    Object.assign(state,{tone,material,changes});
+  }
   $('import').onchange=async e=>{
     const file=e.target.files[0];e.target.value='';
     if(!file)return;
     try {
       if(file.size>64000)throw Error();
-      const recipe=JSON.parse(await file.text());
-      if(recipe.version!==2||!themes.includes(recipe.tone)||!presets.includes(recipe.material))throw Error();
-      const base=baseFor(recipe.tone,recipe.material), changes={};
-      for(const f of fields) {
-        const v=recipe.values[f.id];
-        if(f.isColor?(typeof v!=='string'||!/^#[a-f0-9]{6}$/i.test(v)):
-          (!Number.isFinite(v)||v<f.min||v>f.max||Math.abs((v-f.min)/f.step-Math.round((v-f.min)/f.step))>.0001))throw Error();
-        if(v!==base[f.id])changes[f.id]=v;
-      }
-      Object.assign(state,{bg:recipe.tone,tone:recipe.tone,material:recipe.material,changes});
+      applyRecipe(checkRecipe(JSON.parse(await file.text())));
+      state.bg=state.tone;
       sceneOptions(false);toggleExport(false);changed();message('已应用配方');
     } catch { $('copy-state').textContent='配方无效，请选择调试台导出的 JSON 文件。'; }
   };
+  library=createGlassLibrary({
+    $,icon,message,checkRecipe,
+    current() {
+      const {planId:id,tone,material,bg,plain,brightness,drift}=state;
+      return {id,recipe:{version:2,tone,material,values:values()},scene:{bg,plain,brightness,drift}};
+    },
+    attach(id) {
+      state.planId=id;
+      // A name change is not a material edit in the undo history.
+      last=serialize();
+    },
+    select(item,initial) {
+      ++sentinel;
+      applyRecipe(item.recipe);
+      Object.assign(state,item.scene,{planId:item.id});
+      const noPhoto=state.bg==='photo'&&!photoURL;
+      if(noPhoto)state.bg=state.tone;
+      if(!initial) { sceneOptions(false);changed(); }
+      if(noPhoto)return '已恢复材质，请重新选择本地图片。';
+      if(state.bg==='photo')return '已切换材质，沿用本页选中的图片。';
+    }
+  });
   render(true);commit();showTime();resize();
 })();

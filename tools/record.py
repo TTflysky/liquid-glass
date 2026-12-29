@@ -65,6 +65,18 @@ def save(tab, name, locator=None, folder=dest):
     print(name, destfile.stat().st_size, flush=True)
 
 
+def keep(tab, title):
+    tab.click("#new-plan")
+    tab.fill("#plan-name", title)
+    tab.click("#confirm-plan")
+    tab.wait_for_selector("#plan-dialog", state="hidden")
+
+
+def quiet(tab):
+    tab.wait_for_function("()=>!document.querySelector('#notice').textContent")
+    ready(tab)
+
+
 def shot_stills():
     tab = browserpage()
     save(tab, "studio")
@@ -83,13 +95,33 @@ def shot_stills():
     ]:
         choose(tab, scene, mat, group)
         save(tab, scene, ".scene", temp)
+        keep(
+            tab,
+            {
+                "skin": "暖肤柔光",
+                "light": "冰透",
+                "dark": "极夜云雾",
+                "prism": "琉璃彩光",
+            }[scene],
+        )
         if scene == "prism":
+            quiet(tab)
             save(tab, "spectrum")
+            tab.click("#manage-plans")
+            save(tab, "library", "#plan-dialog")
+            tab.click("#close-plans")
             tab.locator("#export").click()
             save(tab, "export", folder=temp)
     tab.close()
     mob = browserpage(390, 844)
-    choose(mob, "prism", "crystal", "spectrum")
+    for bg, preset, label in [
+        ("skin", "soft", "暖肤柔光"),
+        ("dark", "frost", "极夜"),
+        ("prism", "crystal", "琉璃彩光"),
+    ]:
+        choose(mob, bg, preset, "spectrum")
+        keep(mob, label)
+    quiet(mob)
     save(mob, "mobile", folder=temp)
     mob.close()
     print("errors", errors)
@@ -195,6 +227,10 @@ def record():
     meta["skin"] = counter
     tab.close()
     tab = browserpage()
+    choose(tab, "prism", "crystal", "spectrum")
+    keep(tab, "琉璃彩光")
+    choose(tab, "skin", "soft", "arc")
+    quiet(tab)
     tab.locator("#cut-value").fill("7")
     tab.locator("#cut-value").press("Enter")
     tab.locator("#detail").click()
@@ -210,6 +246,32 @@ def record():
     tab.locator("#detail").click()
     ready(tab)
     capture_frame(tab, 24)
+    # Demonstrate the actual save dialog, switching and the spoken example.
+    meta["plans"] = counter
+    tab.click("#new-plan")
+    ready(tab)
+    capture_frame(tab, 18)
+    for n in range(1, 5):
+        tab.fill("#plan-name", "暖肤柔光"[:n])
+        capture_frame(tab, 6)
+    capture_frame(tab, 25)
+    tab.click("#confirm-plan")
+    ready(tab)
+    capture_frame(tab, 22)
+    tab.get_by_role("button", name="琉璃彩光", exact=True).click()
+    ready(tab)
+    capture_frame(tab, 31)
+    tab.click("#manage-plans")
+    ready(tab)
+    capture_frame(tab, 21)
+    tab.click("#show-guide")
+    ready(tab)
+    assert "琉璃彩光" in tab.locator("#voice-example").inner_text()
+    capture_frame(tab, 88)
+    tab.click("#close-plans")
+    tab.get_by_role("button", name="暖肤柔光", exact=True).click()
+    ready(tab)
+    capture_frame(tab, 45)
     meta["export"] = counter
     # Use an isolated clipboard in the capture session. The app does the copy and renders its own feedback.
     tab.evaluate(
@@ -280,7 +342,7 @@ def still(name, crop, output=None):
 
 def encode():
     for name in ["skin", "light", "dark", "prism"]:
-        still(name, "crop=700:460:116:135")
+        still(name, "crop=700:460:116:111")
     for name in ["arc-legacy", "arc-glass"]:
         still(name, "crop=440:186:58:64")
     still("mobile", "crop=390:844:0:0")
@@ -292,7 +354,7 @@ def encode():
         fs,
         dest / "drag.webp",
         "-vf",
-        "trim=end_frame=144,crop=932:540:44:170,format=bgra",
+        "trim=end_frame=144,crop=932:540:44:147,format=bgra",
         "-frames:v",
         "144",
         "-vcodec",
@@ -309,6 +371,24 @@ def encode():
     meta = json.loads((temp / "frames.json").read_text())
     print("frames", meta["len"], "loop", meta["loop"], meta["skin"], meta["export"])
     assert meta["loop"] == 144
+    # Encode only changed frames for the short library walkthrough.
+    ff(
+        fs,
+        dest / "plans.webp",
+        "-vf",
+        f"trim=start_frame={meta['plans']}:end_frame={meta['export']},setpts=PTS-STARTPTS,fps=6,scale=960:-2:flags=lanczos,format=bgra",
+        "-frames:v",
+        str((meta["export"] - meta["plans"] + 3) // 4),
+        "-vcodec",
+        "libwebp_anim",
+        "-quality",
+        "88",
+        "-compression_level",
+        "4",
+        "-loop",
+        "0",
+        flags=frameopt,
+    )
     fs = str(temp / "frames" / "%04d.png")
     ff(
         fs,

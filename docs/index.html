@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="author" content="TTflysky / tang-changxu">
-  <meta name="description" content="36 个参数调出液态玻璃，一键复制 CSS 方案给 $liquid-glass。">
+  <meta name="description" content="用 36 个参数调出液态玻璃，保存多套方案，点名称切换，一键复制 CSS 给 $liquid-glass。">
   <!-- © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 https://github.com/TTflysky/liquid-glass/blob/main/LICENSE -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
@@ -575,7 +575,7 @@ h1 { line-height:1.22; white-space:nowrap; font-size:1.38rem; letter-spacing:.01
 body.expanded { max-width:none; }
 body.expanded .work { grid-template-columns:1fr; }
 body.expanded .inspector { display:none; }
-body.expanded .scene { min-height:calc(100svh - 205px); }
+body.expanded .scene { min-height:calc(100svh - 254px); }
 
 /* The old continuous inset is isolated to this comparison. */
 @media not all and (forced-colors:active) {
@@ -867,6 +867,149 @@ input[type="color"]::-moz-color-swatch { border:1px solid #ffffff35; border-radi
 #hue::-webkit-slider-thumb { box-shadow:0 0 0 1px #0006,0 1px 5px #16131980; }
 #formats button { font-size:.86rem; }
 @media(max-width:370px) { #formats button { font-size:.78rem; } }
+
+/* The two rows share a surface. Only the saved-plan strip scrolls horizontally. */
+.tray { min-width:0; border-radius:17px; background:var(--raised); box-shadow:inset 0 0 0 1px #ffffff0a; }
+.tray .scenes { padding-block:8px; background:transparent; box-shadow:none; }
+#scene-panel:not([hidden]) { padding:4px 16px 12px; }
+.collection {
+  display:flex; align-items:center; min-width:0; gap:clamp(4px,.65vw,12px);
+  position:relative; padding:7px 17px 8px; font-size:.9rem;
+}
+.collection::before { position:absolute; content:""; inset:0 16px auto; border-top:1px solid var(--line); }
+.collection .quiet { min-height:39px; gap:6px; padding:0 10px; border-radius:10px; font-size:inherit; }
+.collection .quiet i { font-size:1rem; }
+.collection .plan-accent { color:var(--accent); font-weight:580; }
+#new-plan { background:color-mix(in srgb,var(--accent) 9%,transparent); }
+#new-plan:hover { background:color-mix(in srgb,var(--accent) 16%,transparent); }
+#manage-plans { margin-left:auto; }
+#plan-list,#saved-plans { scrollbar-width:thin; overscroll-behavior:contain; }
+#plan-list {
+  display:flex; align-items:center; flex:1; min-width:0; overflow-x:auto; gap:6px;
+  scrollbar-color:#57575e transparent; padding:3px; margin-block:-3px; scroll-padding:4px;
+}
+#plan-list:empty { display:none; }
+#plan-list button {
+  display:flex; align-items:center; gap:8px; padding:0 12px 0 8px; border-radius:11px;
+  font-size:inherit; color:var(--sub); background:#ffffff06; min-height:39px; max-width:190px;
+}
+#plan-list button[aria-pressed="true"] { color:var(--fg); background:#373235; box-shadow:inset 0 0 0 1px #ffbe976e; }
+#plan-list button[data-dirty]::after { content:""; width:6px; height:6px; flex:none; background:var(--accent); border-radius:50%; }
+#plan-empty { font-size:.86rem; color:var(--muted); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; margin-left:4px; }
+.plan-label { white-space:nowrap; overflow:hidden; min-width:0; text-overflow:ellipsis; }
+.material-mark {
+  position:relative; isolation:isolate; display:block; flex:none; overflow:hidden;
+  width:24px; height:24px; border-radius:8px; background:var(--plan-bg);
+  box-shadow:inset 0 0 0 1px #ffffff24, 0 2px 3px #0002;
+}
+.material-mark::before {
+  content:""; position:absolute; inset:16%; border-radius:32%; transform:rotate(-11deg);
+  background:linear-gradient(135deg,#ffffff60, transparent 50%, #ffffff22), var(--plan-ink);
+  box-shadow:inset 1px 1px 1px #fffd, inset -.7px -.7px 1px #ffffff75, 0 2px 5px #25141f40;
+}
+#plan-dialog {
+  padding:19px 24px 22px; margin:auto; width:min(448px,calc(100vw - 28px)); max-width:100%;
+  max-height:calc(100svh - 32px); max-height:calc(100dvh - 32px); overflow-y:auto;
+  color:var(--fg); background:#212125; border:1px solid #ffffff1c;
+  border-radius:23px; box-shadow:0 30px 100px #0009, inset 0 1px 0 #ffffff08;
+}
+#plan-dialog::backdrop { background:rgb(7 7 12 / .62); }
+html:has(#plan-dialog[open]) { overflow:hidden; }
+.plan-head,.plan-foot,#plan-summary,.plan-item,.plan-pick { display:flex; align-items:center; }
+.plan-head { justify-content:space-between; }
+.plan-head h2 { font-size:1.25rem; font-weight:620; margin:0; }
+#close-plans { margin-right:-7px; }
+#show-guide { margin-left:auto; color:var(--accent); gap:5px; padding:0 6px; font-size:.88rem; }
+#plan-guide h3 { margin:18px 0 5px; font-size:1rem; font-weight:600; }
+#plan-guide p { color:var(--sub); font-size:.92rem; line-height:1.65; }
+#plan-guide code { color:var(--fg); font-size:.88rem; overflow-wrap:anywhere; }
+#voice-example { margin:14px 0 0; padding:12px 15px; color:#ffcea8; background:#17171b; border-radius:12px; font-size:.94rem; line-height:1.7; overflow-wrap:anywhere; user-select:text; }
+@media (max-width:380px) {
+  #show-guide i { display:none; }
+  #show-guide { font-size:.83rem; padding-inline:4px; }
+  .plan-head h2 { font-size:1.14rem; }
+}
+#plan-hint,#plan-alert { font-size:.92rem; line-height:1.65; margin:4px 0 17px; color:var(--sub); overflow-wrap:anywhere; }
+#plan-alert { margin:12px 0 0; color:var(--accent); }
+#plan-alert:empty { display:none; }
+#plan-summary { gap:15px; background:#17171b; padding:15px 16px; border-radius:15px; }
+#plan-summary .material-mark { width:55px; height:55px; border-radius:16px; }
+#plan-kind { font-weight:570; }
+#plan-facts,.plan-sub { display:block; font-size:.82rem; color:var(--muted); margin:3px 0 0; }
+#plan-name-row { display:grid; gap:7px; font-size:.94rem; margin-top:18px; color:var(--sub); }
+#plan-name {
+  appearance:none; font-size:max(16px,1rem); color:var(--fg); background:#131316;
+  padding:0 13px; height:45px; border:1px solid #42424a; border-radius:12px; min-width:0; width:100%;
+}
+#plan-name[aria-invalid="true"] { border-color:#ffa897; }
+.plan-foot { gap:8px; margin-top:22px; justify-content:flex-end; flex-wrap:wrap; }
+#confirm-plan[data-remove] { background:#ffb5a8; color:#421c15; }
+#plan-manager .plan-foot { justify-content:flex-start; gap:5px; }
+#plan-manager .quiet { padding:0 9px; }
+#add-managed { margin-left:auto; }
+#saved-plans { max-height:clamp(144px,42svh,400px); overflow:auto; padding:3px; margin-inline:-3px; }
+#saved-plans:empty { display:none; }
+.plan-item { gap:2px; padding:6px 5px; border-radius:14px; }
+.plan-item + .plan-item { margin-top:3px; }
+.plan-item:has([aria-pressed="true"]) { background:#ffffff08; box-shadow:inset 0 0 0 1px #ffbe9760; }
+.plan-item .icon { width:38px; min-height:40px; }
+.plan-pick { flex:1; min-width:0; gap:11px; text-align:left; padding:5px; justify-content:flex-start; border-radius:10px; }
+.plan-pick .material-mark { width:38px; height:38px; border-radius:12px; }
+.plan-pick .plan-label { display:block; }
+.plan-pick .plan-sub { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@media (hover:hover) {
+  #plan-list button:hover,.plan-item:hover { background-color:#ffffff0e; color:var(--fg); }
+  .remove-plan:hover { color:#ffb4a7 !important; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #plan-dialog[open] { animation:plan-enter 175ms var(--ease) both; }
+  @keyframes plan-enter { from { opacity:0; transform:translateY(6px) scale(.99); } to { opacity:1; transform:none; } }
+}
+@media (max-width:1170px) {
+  .collection { padding-inline:10px; gap:4px; }
+}
+@media (max-width:899px) {
+  .collection { padding:5px 8px; }
+  .tray .scenes { padding-block:5px; }
+  .collection::before { inset-inline:11px; }
+  .collection .quiet { padding:0 8px; }
+  .collection .quiet,#plan-list button { min-height:40px; }
+  #plan-list button { max-width:min(190px,60%); }
+  #plan-list button:only-child { max-width:100%; }
+  #plan-empty { font-size:.8rem; }
+  .tray { border-radius:15px; }
+  #plan-dialog { padding:14px 18px 20px; }
+  #plan-manager .quiet { padding:0 7px; font-size:.89rem; }
+  #add-managed { padding-inline:12px; }
+  #plan-dialog .icon { width:40px; }
+  body.expanded .scene { min-height:calc(100svh - 225px); }
+}
+@media (max-width:899px) and (min-height:735px) {
+  html { scroll-padding-top:calc(clamp(325px,43svh,435px) + 132px); }
+}
+@media (max-width:899px) and (max-height:734px) {
+  .preview:not(:has(#scene-panel:not([hidden]))) { position:static; }
+  html { scroll-padding-top:10px; }
+}
+@media (max-width:480px) {
+  .collection { padding-inline:6px; font-size:.88rem; }
+  .collection .quiet { gap:4px; padding:0 7px; }
+  #plan-list { gap:4px; }
+  #plan-list button { gap:5px; padding:0 8px 0 6px; max-width:min(146px,84%); }
+  #plan-list .material-mark { width:21px; height:21px; border-radius:7px; }
+  #manage-plans i { display:none; }
+}
+@media (max-width:380px) {
+  #plan-empty { white-space:normal; line-height:1.35; }
+  #plan-dialog { padding-inline:14px; }
+  #plan-manager .quiet { padding:0 6px; }
+  #plan-manager .quiet i { display:none; }
+  #add-managed { padding-inline:10px; }
+}
+@media (forced-colors:active) {
+  #plan-list button[aria-pressed="true"],.plan-item:has([aria-pressed="true"]) { outline:2px solid Highlight; outline-offset:-2px; }
+  .material-mark { border:1px solid ButtonText; }
+}
 </style>
 </head>
 <body>
@@ -927,23 +1070,33 @@ input[type="color"]::-moz-color-swatch { border:1px solid #ffffff35; border-radi
           </div>
         </div>
       </div>
-      <div id="tone" class="scenes" role="group" aria-label="预览背景">
-        <span class="caption">背景</span>
-        <button data-bg="skin" aria-pressed="true"><span></span>肤色</button>
-        <button data-bg="light" aria-pressed="false"><span></span>浅色</button>
-        <button data-bg="dark" aria-pressed="false"><span></span>深色</button>
-        <button data-bg="prism" aria-pressed="false"><span></span>彩光</button>
-        <button data-bg="plain" aria-pressed="false"><span></span>纯色</button>
-        <button data-bg="photo" aria-pressed="false" title="选择本地背景图片，仅在本页预览"><i data-icon="photo"></i>图片</button>
-        <input type="file" id="photo" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
-        <button class="icon" id="scene-tools" aria-label="调整背景" aria-expanded="false" aria-controls="scene-panel" title="调整背景"><i data-icon="tune"></i></button>
-      </div>
-      <div id="scene-panel" hidden>
-        <label id="drift-row">移动背景<input type="range" id="drift" min="-100" max="100" value="0"><output for="drift">0%</output></label>
-        <label id="brightness-row">亮度<input type="range" id="brightness" min="55" max="135" value="100"><output for="brightness">100%</output></label>
-        <label id="plain-row" hidden>背景色<input type="color" id="plain" value="#e2ae8f"><span></span></label>
-        <label id="palette-row" hidden>环境<select id="palette" aria-label="材质环境色"><option value="skin">暖肤色</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
-        <button class="quiet" id="bg-reset">还原背景</button>
+      <div class="tray">
+        <div id="tone" class="scenes" role="group" aria-label="预览背景">
+          <span class="caption">背景</span>
+          <button data-bg="skin" aria-pressed="true"><span></span>肤色</button>
+          <button data-bg="light" aria-pressed="false"><span></span>浅色</button>
+          <button data-bg="dark" aria-pressed="false"><span></span>深色</button>
+          <button data-bg="prism" aria-pressed="false"><span></span>彩光</button>
+          <button data-bg="plain" aria-pressed="false"><span></span>纯色</button>
+          <button data-bg="photo" aria-pressed="false" title="选择本地背景图片，仅在本页预览"><i data-icon="photo"></i>图片</button>
+          <input type="file" id="photo" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+          <button class="icon" id="scene-tools" aria-label="调整背景" aria-expanded="false" aria-controls="scene-panel" title="调整背景"><i data-icon="tune"></i></button>
+        </div>
+        <div id="scene-panel" hidden>
+          <label id="drift-row">移动背景<input type="range" id="drift" min="-100" max="100" value="0"><output for="drift">0%</output></label>
+          <label id="brightness-row">亮度<input type="range" id="brightness" min="55" max="135" value="100"><output for="brightness">100%</output></label>
+          <label id="plain-row" hidden>背景色<input type="color" id="plain" value="#e2ae8f"><span></span></label>
+          <label id="palette-row" hidden>环境<select id="palette" aria-label="材质环境色"><option value="skin">暖肤色</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+          <button class="quiet" id="bg-reset">还原背景</button>
+        </div>
+        <div class="collection" role="group" aria-label="我的方案">
+          <span class="caption">方案</span>
+          <button type="button" id="new-plan" class="quiet plan-accent" title="保存当前材质和背景" aria-haspopup="dialog"><i data-icon="add"></i><span>新建方案</span></button>
+          <div id="plan-list" aria-label="已存方案" role="group"></div>
+          <span id="plan-empty">保存后，点名称即可切换</span>
+          <button type="button" id="update-plan" class="quiet plan-accent" title="更新已选方案" aria-haspopup="dialog" hidden>更新</button>
+          <button type="button" id="manage-plans" class="quiet" aria-haspopup="dialog" aria-label="管理我的方案" title="管理、导入与备份"><i data-icon="folder"></i>管理</button>
+        </div>
       </div>
     </section>
     <aside class="inspector" aria-label="材质设置">
@@ -997,6 +1150,47 @@ input[type="color"]::-moz-color-swatch { border:1px solid #ffffff35; border-radi
       </div>
     </aside>
   </main>
+  <dialog id="plan-dialog" aria-labelledby="plan-title" aria-describedby="plan-hint">
+    <div class="plan-head">
+      <h2 id="plan-title">我的方案</h2>
+      <button type="button" id="show-guide" class="quiet" hidden><i data-icon="info"></i>技能用法</button>
+      <button type="button" id="close-plans" class="icon" aria-label="关闭方案窗口"><i data-icon="close"></i></button>
+    </div>
+    <p id="plan-hint"></p>
+    <div id="plan-manager" hidden>
+      <div id="saved-plans"></div>
+      <div class="plan-foot">
+        <button type="button" class="quiet" id="import-plans" title="从备份或配方导入"><i data-icon="upload"></i>导入</button>
+        <input id="library-file" type="file" accept=".json,application/json" hidden>
+        <button type="button" class="quiet" id="backup-plans"><i data-icon="download"></i>备份全部</button>
+        <button type="button" class="primary" id="add-managed">新建方案</button>
+      </div>
+    </div>
+    <div id="plan-guide" hidden>
+      <h3>用刚调好的效果</h3>
+      <p>点方案名，再点右上角「复制方案」。把 CSS 粘到对话里，告诉 Codex 要改哪个控件。</p>
+      <h3>以后直接说方案名</h3>
+      <p>在「管理」中点「备份全部」，把 <code>liquid-glass-plans.json</code> 放进目标项目。更新方案后重新备份。</p>
+      <blockquote id="voice-example"></blockquote>
+      <div class="plan-foot">
+        <button type="button" class="primary" id="guide-back">返回我的方案</button>
+      </div>
+    </div>
+    <form id="plan-form" novalidate hidden>
+      <div id="plan-summary">
+        <span class="material-mark" aria-hidden="true"></span>
+        <div><strong id="plan-kind"></strong><p id="plan-facts"></p></div>
+      </div>
+      <label id="plan-name-row">方案名称
+        <input id="plan-name" maxlength="28" spellcheck="false" autocomplete="off" placeholder="例如，晴空水晶" aria-describedby="plan-alert">
+      </label>
+      <div class="plan-foot">
+        <button type="button" class="quiet" id="cancel-plan">取消</button>
+        <button type="submit" class="primary" id="confirm-plan">保存方案</button>
+      </div>
+    </form>
+    <p id="plan-alert" role="status"></p>
+  </dialog>
   <div role="status" id="notice"></div>
 <script id="src-press-light.js">/* Liquid Glass · © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 See LICENSE. */
 /* Optional delegated press lighting. No network, dependencies or business actions. */
@@ -1259,56 +1453,11 @@ function bindLiquidEnvironment(root,image,options={}) {
   };
 }
 </script>
-<script id="src-demo.js">/* Liquid Glass · © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 See LICENSE. */
-(() => {
-  'use strict';
-  const $ = id => document.getElementById(id);
-  const all = (q, root=document) => Array.from(root.querySelectorAll(q));
-  const scene = document.querySelector('.scene');
-  const samples = all('[data-lg]',scene);
-  const panel = samples[0];
-  const svgPaths = {
-    undo:'M4 10h10a5 5 0 0 1 0 10h-4 M4 10l5.5-5.5 M4 10l5.5 5.5',
-    redo:'M20 10H10a5 5 0 0 0 0 10h4 M20 10l-5.5-5.5 M20 10l-5.5 5.5',
-    reset:'M3 5v5h5 M3.4 10A9 9 0 1 1 4 16',
-    code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
-    zoom:'M16 16l5 5 M9.75 17a7.25 7.25 0 1 1 0-14.5 7.25 7.25 0 0 1 0 14.5 M9.75 6.6v6.3m-3.15-3.15h6.3',
-    smaller:'M16 16l5 5 M9.75 17a7.25 7.25 0 1 1 0-14.5 7.25 7.25 0 0 1 0 14.5 M6.6 9.75h6.3',
-    expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
-    collapse:'M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5',
-    direction:'M12 3l6.8 17-6.8-3.8L5.2 20z',
-    center:'M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
-    timer:'M9.5 2h5m-2.5 0v3m6.3 2.1L20 5.4 M12 5a8.3 8.3 0 1 1 0 16.6A8.3 8.3 0 0 1 12 5 M12 13.3l3.4-3.5',
-    play:'M6.4 4.7a1.5 1.5 0 0 1 2.2-1.3l11.2 7.3a1.54 1.54 0 0 1 0 2.6L8.6 20.6a1.5 1.5 0 0 1-2.2-1.3z',
-    pause:'M6 4h3v16H6zM15 4h3v16h-3z',
-    photo:'M6 4h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V7q0-3 3-3z M3 17l5-5 4 4 4-5 5 5M14.5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0',
-    tune:'M3 7h3m5 0h10M3 17h10m5 0h3 M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
-    layers:'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5',
-    chevron:'M6 9l6 6 6-6',
-    info:'M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 1 0 0-19 M12 11v5m0-9v.5',
-    back:'M20 12H4m7-7-7 7 7 7',
-    copy:'M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2z M15 4V3H5Q3 3 3 5v10h1',
-    download:'M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3'
-  };
-  function icon(node,key) {
-    node.setAttribute('aria-hidden','true');
-    node.innerHTML='<svg viewBox="0 0 24 24"><path d="'+svgPaths[key]+'"/></svg>';
-  }
-  all('i[data-icon]').forEach(node=>icon(node,node.dataset.icon));
-  let timer;
-  function message(text) {
-    $('notice').textContent=text;
-    clearTimeout(timer);
-    timer=setTimeout(()=>$('notice').textContent='',2600);
-  }
-  const groups=[
-    ['arc','内弧','退距控制弧光位置，羽化控制它向两侧散开的程度。'],
-    ['spectrum','色散','拖动面板，观察四个角怎样映出周围的颜色。'],
-    ['face','表面','低浓度保留背景细节。圆角只改变面板，按钮保持胶囊形。'],
-    ['light','光照','光源转动时，高光、内弧和投影会一起转动。'],
-    ['shade','阴影','接触阴影贴着外沿，离地投影决定悬浮感。'],
-    ['press','按压','按住预览里的播放键，移动指针查看跟手高光。']
-  ];
+<script id="src-recipe.js">/* Liquid Glass · © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 See LICENSE. */
+'use strict';
+
+// Shared by the browser studio and the optional local skill helper.
+function liquidGlassRecipe() {
   // id, label, token, units, min, max, step, help
   const spec={
     arc:[
@@ -1365,11 +1514,461 @@ function bindLiquidEnvironment(root,image,options={}) {
   })));
   const themes=['skin','light','dark'];
   const presets=['soft','clear','crystal','frost'];
-  const defaults={};
   const toRgb=hex=>hex.slice(1).match(/../g).map(c=>parseInt(c,16)).join(' ');
   const toHex=rgb=>'#'+rgb.trim().split(/\s+/).map(c=>Number(c).toString(16).padStart(2,'0')).join('');
   const round=n=>Number(n.toFixed(3));
   const toCss=(f,v)=> f.unit==='rgb'?toRgb(v):f.isColor?v:f.pct?String(round(v/100)):v+(f.unit==='°'?'deg':f.unit);
+  // Use the same schema for the older recipe files and every saved snapshot.
+  function checkRecipe(recipe) {
+    if(recipe?.version!==2||!themes.includes(recipe.tone)||!presets.includes(recipe.material))throw Error();
+    const data={};
+    for(const f of fields) {
+      const v=recipe.values[f.id];
+      if(f.isColor?(typeof v!=='string'||!/^#[a-f0-9]{6}$/i.test(v)):
+        (!Number.isFinite(v)||v<f.min||v>f.max||Math.abs((v-f.min)/f.step-Math.round((v-f.min)/f.step))>.0001))throw Error();
+      data[f.id]=f.isColor?v.toLowerCase():v;
+    }
+    return {version:2,tone:recipe.tone,material:recipe.material,values:data};
+  }
+  function cssLines({tone,material,values:data},snapshot) {
+    const lines=[];
+    lines.push('/* $liquid-glass | v1 | data-lg-tone="'+tone+'" | preset='+material+' */',
+      '/* © TTflysky · 个人学习与贡献许可 · 商用需授权 */',
+      '.my-glass[data-lg] {');
+    for(const f of fields)if(f.id!=='radius')lines.push('  '+f.token+': '+toCss(f,data[f.id])+';');
+    if(snapshot) {
+      lines.push('  /* 四角映色与文字衬底快照，动态取色时由当前背景更新 */');
+      for(const k of ['env-tl','env-tr','env-br','env-bl','guard-color','guard-alpha']) {
+        const token='--lg-'+k,v=snapshot(token);
+        if(v)lines.push('  '+token+': '+v+';');
+      }
+    }
+    lines.push('}', '.my-glass[data-lg="panel"] {','  --lg-radius: '+data.radius+'px;','}');
+    return lines;
+  }
+  return {fields,themes,toHex,toRgb,round,toCss,checkRecipe,cssLines};
+}
+
+if(typeof module==='object'&&module.exports)module.exports=liquidGlassRecipe;
+</script>
+<script id="src-plans.js">/* Liquid Glass · © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 See LICENSE. */
+'use strict';
+
+// Only the studio loads this module. No storage access in the production components.
+function createGlassLibrary({$,icon,message,current,select,attach,checkRecipe}) {
+  const key='liquid-glass.plans.v1',limit=120,maxLength=28;
+  const dialog=$('plan-dialog'),form=$('plan-form'),manager=$('plan-manager');
+  const name=$('plan-name'),list=$('plan-list'),alert=$('plan-alert');
+  const bgNames={skin:'肤色',dark:'深色',light:'浅色',prism:'彩光',plain:'纯色',photo:'本地图片'};
+  const swatches={
+    skin:'linear-gradient(140deg,#ffd8b7,#b95e55 64%,#ffc6a1)',
+    light:'linear-gradient(145deg,#adcefa,#f7ecdf 52%,#80b8dc)',
+    dark:'linear-gradient(135deg,#407f89,#243551 45%,#0b132c)',
+    prism:'linear-gradient(145deg,#fd887a,#9657da 40%,#88fafc 60%,#3658b3)',
+    photo:'linear-gradient(135deg,#9297b8,#5a637b 52%,#d1bda3)'
+  };
+  const create=(tag,cls,text)=>{
+    const el=document.createElement(tag);
+    if(cls)el.className=cls;
+    if(text)el.textContent=text;
+    return el;
+  };
+  const empty=()=>({version:1,active:null,plans:[]});
+  const clean=s=>typeof s==='string'?s.trim().replace(/\s+/gu,' ').normalize('NFC'):'';
+  const folded=s=>clean(s).toLowerCase();
+  const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+  const genId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');
+  const validName=s=>s.length>0&&s.length<=maxLength&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(s);
+  const validInt=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+  const bad=()=>{throw Error('Invalid glass plan');};
+  const normalize=entry=>{
+    if(!entry||!validName(clean(entry.name)))bad();
+    const {bg,plain,brightness,drift}=entry.scene||{};
+    const recipe=checkRecipe(entry.recipe);
+    if(!Object.hasOwn(bgNames,bg)||typeof bg!=='string'||typeof plain!=='string'||!/^#[a-f\d]{6}$/i.test(plain)||
+      !validInt(brightness,55,135)||!validInt(drift,-100,100)||
+      (['skin','light','dark'].includes(bg)&&recipe.tone!==bg))bad();
+    return {name:clean(entry.name),recipe,scene:{bg,plain,brightness,drift}};
+  };
+  function decode(raw) {
+    if(raw===null)return empty();
+    const data=JSON.parse(raw);
+    if(data?.version!==1||!Array.isArray(data.plans)||data.plans.length>limit)bad();
+    const ids=new Set(),names=new Set();
+    const plans=data.plans.map(entry=>{
+      const plan=normalize(entry),id=entry.id;
+      if(typeof id!=='string'||!/^[a-f0-9]{24}$/.test(id)||ids.has(id)||names.has(folded(plan.name)))bad();
+      ids.add(id);names.add(folded(plan.name));
+      return {...plan,id};
+    });
+    if(data.active!==null&&!ids.has(data.active))bad();
+    return {version:1,active:data.active,plans};
+  }
+  let library=empty(),saved=null,session='',mode='',editing=null,fromManager=false;
+  let selection=null,dirty=false,selectedButton=null,buttonById=new Map();
+  const find=id=>library.plans.find(plan=>plan.id===id);
+  const inUse=(plans,title,ignore)=>plans.some(plan=>plan.id!==ignore&&folded(plan.name)===folded(title));
+  const notify=text=>{
+    if(dialog.open)alert.textContent=text;
+    else message(text);
+  };
+  const localOnly='仅本次页面有效，请在关闭前备份。';
+  try {
+    saved=localStorage.getItem(key);
+    library=decode(saved);
+  } catch {
+    session=saved===null?'浏览器限制了本地存储。':'原方案库无法读取，已保留原始数据。';
+    message(session+localOnly);
+  }
+
+  // Never let an old tab overwrite newer changes or corrupt data in storage.
+  function write(next) {
+    if(!session) {
+      try {
+        const latest=localStorage.getItem(key);
+        if(latest!==saved) {
+          refreshFromStorage(latest);
+          notify('方案库已在其他页面更改，请确认后重试。');
+          return false;
+        }
+        const text=JSON.stringify(next);
+        localStorage.setItem(key,text);
+        saved=text;
+      } catch {
+        if(saved!==null) {
+          notify('无法写入本地存储。已保留原方案，请先备份或检查浏览器空间。');
+          return false;
+        }
+        session='当前无法写入本地存储。';
+      }
+    }
+    library=next;
+    return true;
+  }
+  function refreshFromStorage(text) {
+    if(session||text===saved)return;
+    try { library=decode(text);saved=text; }
+    catch { notify('其他页面写入的记录无效，已保留当前方案。');return; }
+    renderList();
+    if(!dialog.open||manager.hidden)return;
+    manage();
+    notify('已同步其他页面的方案，预览保持不变。');
+  }
+  window.addEventListener('storage',e=>{
+    if(!session&&(e.key===key||e.key===null)) {
+      try { refreshFromStorage(localStorage.getItem(key)); } catch {}
+    }
+  });
+  function mark(el,item) {
+    const {bg,plain}=item.scene,v=item.recipe.values;
+    el.style.setProperty('--plan-bg',bg==='plain'?plain:swatches[bg]);
+    el.style.setProperty('--plan-ink',v.dye+Math.round(Math.min(1,.15+v.alpha/100)*255).toString(16).padStart(2,'0'));
+    return el;
+  }
+  const preset=recipe=>$('material').querySelector('[value="'+recipe.material+'"]').textContent;
+  const info=item=>bgNames[item.scene.bg]+' · '+preset(item.recipe);
+  const badge=item=>mark(create('span','material-mark'),item);
+  let returnFocus=null;
+  function launch(trigger,action) {
+    $(trigger).onclick=e=>{returnFocus=e.currentTarget;action();};
+  }
+  function closeDialog() {
+    dialog.close();
+    // Some touch browsers don't focus a button on tap. Restore the keyboard
+    // origin explicitly, even when updating a plan has hidden the trigger.
+    const target=returnFocus?.isConnected&&!returnFocus.hidden?returnFocus:(selectedButton||$('new-plan'));
+    target.focus({preventScroll:true});
+    returnFocus=null;
+  }
+  function switchTo(item,quiet=false) {
+    if(!quiet&&dialog.open)closeDialog();
+    const note=select(item,quiet);
+    if(!quiet&&library.active!==item.id&&!write({...library,active:item.id}))return;
+    if(note)message(note);
+    else if(!quiet)message('已切换到「'+item.name+'」');
+  }
+  function revealSelection() {
+    if(!selectedButton)return;
+    // Resizing or showing the Update action narrows the scrollport. Move only
+    // the strip, without disturbing the preview, slider focus or page scroll.
+    const rect=selectedButton.getBoundingClientRect(),bounds=list.getBoundingClientRect();
+    if(rect.left<bounds.left+3)list.scrollLeft-=bounds.left-rect.left+3;
+    else if(rect.right>bounds.right-3)list.scrollLeft+=rect.right-bounds.right+3;
+  }
+  if(window.ResizeObserver)new ResizeObserver(revealSelection).observe(list);
+  function showSelection(force=false) {
+    const {id,recipe,scene}=current(),item=find(id);
+    const next=item?.id??null,changed=!!item&&(!same(recipe,item.recipe)||!same(scene,item.scene));
+    if(!force&&next===selection&&changed===dirty)return;
+    selection=next;dirty=changed;
+    if(selectedButton) {
+      selectedButton.setAttribute('aria-pressed','false');
+      selectedButton.removeAttribute('data-dirty');
+      selectedButton.title=selectedButton.textContent;
+    }
+    selectedButton=buttonById.get(selection);
+    $('update-plan').hidden=!dirty;
+    if(selectedButton) {
+      selectedButton.setAttribute('aria-pressed','true');
+      selectedButton.toggleAttribute('data-dirty',dirty);
+      selectedButton.title=item.name+(dirty?' · 已修改，点击恢复已存版本':'');
+      $('update-plan').setAttribute('aria-label','更新方案「'+item.name+'」');
+      revealSelection();
+    }
+  }
+  function renderList() {
+    const fragment=document.createDocumentFragment();
+    buttonById=new Map();
+    for(const item of library.plans) {
+      const button=create('button');
+      button.type='button';button.title=item.name;
+      button.setAttribute('aria-pressed','false');
+      button.append(badge(item),create('span','plan-label',item.name));
+      button.onclick=()=>switchTo(item);
+      buttonById.set(item.id,button);fragment.append(button);
+    }
+    list.replaceChildren(fragment);
+    $('plan-empty').hidden=library.plans.length>0;
+    $('new-plan').title=session?session+localOnly:'保存当前材质和背景';
+    showSelection(true);
+  }
+  // Wheel on desktop, touch scroll on mobile. Keep vertical scrolling at either end.
+  list.addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+    const before=list.scrollLeft;
+    list.scrollLeft+=e.deltaY*(e.deltaMode===1?18:1);
+    if(list.scrollLeft!==before)e.preventDefault();
+  },{passive:false});
+  function open(title,hint,showManager=false) {
+    manager.hidden=!showManager;form.hidden=showManager;
+    $('show-guide').hidden=!showManager;$('plan-guide').hidden=true;
+    $('plan-title').textContent=title;
+    $('plan-hint').textContent=hint;
+    name.removeAttribute('aria-invalid');
+    alert.textContent=session?session+localOnly:'';
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
+  }
+  const buttonFor=(key,verb,item,action)=>{
+    const button=create('button','icon '+key+'-plan');
+    button.type='button';button.title=verb;button.setAttribute('aria-label',verb+'「'+item.name+'」');
+    const i=create('i');icon(i,key);button.append(i);
+    button.onclick=()=>action(item);
+    return button;
+  };
+  function manage() {
+    editing=null;mode='manage';
+    const count=library.plans.length,rows=$('saved-plans');
+    rows.replaceChildren();
+    for(const item of library.plans) {
+      const row=create('div','plan-item'),pick=create('button','plan-pick');
+      pick.type='button';pick.title=item.name;pick.onclick=()=>switchTo(item);
+      pick.setAttribute('aria-pressed',String(item.id===selection));
+      const label=create('span','plan-label',item.name);
+      label.append(create('span','plan-sub',info(item)));
+      pick.append(badge(item),label);
+      row.append(pick,buttonFor('rename','重命名',item,p=>edit('rename',p)),buttonFor('remove','删除',item,p=>edit('remove',p)));
+      rows.append(row);
+    }
+    $('backup-plans').disabled=count===0;
+    open('我的方案'+(count?' · '+count:''),count?
+      '点击名称切换。方案保存在当前浏览器，换设备前请备份，图片需重新选择。':
+      '调好玻璃质感后，新建方案就能在预览区一键切换。也可以导入备份或单份配方。',true);
+    ($('saved-plans').querySelector('[aria-pressed="true"]')||$('add-managed')).focus({preventScroll:true});
+    const active=rows.querySelector('[aria-pressed="true"]');
+    if(active)rows.scrollTop=Math.max(0,active.getBoundingClientRect().top-rows.getBoundingClientRect().top+rows.scrollTop-16);
+  }
+  function edit(action,item=null) {
+    fromManager=dialog.open&&mode==='manage';
+    mode=action;editing=item;
+    const fresh=action==='create',rename=action==='rename',remove=action==='remove';
+    const snapshot=remove||rename?item:current();
+    const askName=fresh||rename;
+    let n=1;
+    while(inUse(library.plans,'方案 '+n))n++;
+    name.value=fresh?'方案 '+n:item.name;
+    $('plan-name-row').hidden=!askName;
+    $('plan-summary').hidden=rename;
+    $('plan-kind').textContent=info(snapshot);
+    const v=snapshot.recipe.values;
+    $('plan-facts').textContent='圆角 '+v.radius+' px · 模糊 '+v.fog+' px · 映色 '+v.ambient+'%';
+    mark($('plan-summary').firstElementChild,snapshot);
+    const submit=$('confirm-plan');
+    submit.textContent={create:'保存方案',update:'确认更新',rename:'保存名称',remove:'确认删除'}[action];
+    submit.toggleAttribute('data-remove',remove);
+    const label='「'+name.value+'」';
+    const title={create:'新建方案',rename:'重命名方案',update:'更新方案',remove:'删除方案'}[action];
+    let hint=fresh?'保存当前材质和背景，下次打开时恢复上次选中的方案。':
+      rename?'给方案取个容易记住的名字。':remove?'删除'+label+'后无法恢复，当前预览会保留。':
+      '用当前材质和背景覆盖'+label+'。想保留两版，可以取消后点「新建方案」。';
+    if(!rename&&!remove&&snapshot.scene.bg==='photo')hint+='只记住图片模式，不保存图片。';
+    open(title,hint);
+    if(askName) { name.focus();name.select(); }
+    else (remove?$('cancel-plan'):submit).focus();
+  }
+  $('show-guide').onclick=()=>{
+    mode='guide';
+    const sample=(find(selection)||library.plans[0])?.name||'琉璃彩光';
+    open('调用液态玻璃技能','可以直接口述「用液态玻璃技能」，也可以在 Codex 里输入 $liquid-glass。');
+    form.hidden=true;$('plan-guide').hidden=false;
+    $('voice-example').textContent='用液态玻璃技能，把方案库里的「'+sample+'」应用到设置面板，保留原来的交互。';
+    $('guide-back').focus({preventScroll:true});
+  };
+  $('guide-back').onclick=manage;
+  function cancel() {
+    if(mode==='guide'||(fromManager&&mode!=='manage'))manage();
+    else closeDialog();
+  }
+  launch('new-plan',()=>edit('create'));
+  $('add-managed').onclick=()=>edit('create');
+  launch('manage-plans',manage);
+  launch('update-plan',()=>{if(find(selection))edit('update',find(selection));});
+  $('close-plans').onclick=()=>closeDialog();
+  $('cancel-plan').onclick=cancel;
+  dialog.oncancel=e=>{e.preventDefault();cancel();};
+  name.oninput=()=>{name.removeAttribute('aria-invalid');alert.textContent=session?session+localOnly:'';};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(!dialog.open||manager.hidden===false)return;
+    const fresh=mode==='create',remove=mode==='remove',rename=mode==='rename';
+    const title=clean(name.value);
+    if(!fresh&&find(editing.id)!==editing) {
+      manage();notify('该方案已在其他页面更新，请重新选择。');return;
+    }
+    if(fresh&&library.plans.length>=limit) {notify('最多保存 '+limit+' 份，请备份后再整理。');return;}
+    if((fresh||rename)&&(!validName(title)||inUse(library.plans,title,editing?.id))) {
+      name.setAttribute('aria-invalid','true');
+      notify(validName(title)?'已有同名方案，请换个名字。':'请填写有效的方案名称。');
+      name.focus();name.select();return;
+    }
+    const id=fresh?genId():editing.id;
+    const {recipe,scene}=current();
+    const next=rename?{...editing,name:title}:{id,name:title,recipe,scene};
+    const plans=fresh?[next,...library.plans]:remove?library.plans.filter(p=>p.id!==id):
+      library.plans.map(p=>p.id===id?next:p);
+    let active=library.active;
+    if(remove&&id===active)active=null;
+    if(fresh||mode==='update')active=id;
+    if(!write({version:1,active,plans}))return;
+    if(fresh||mode==='update')attach(id);
+    if(remove&&id===selection)attach(null);
+    renderList();
+    const verb={create:'已保存',rename:'已重命名为',remove:'已删除',update:'已更新'}[mode];
+    if(fromManager&&!fresh)manage();
+    else closeDialog();
+    notify(verb+'「'+title+'」'+(session?'。'+localOnly:''));
+  };
+
+  $('backup-plans').onclick=()=>{
+    const data={format:'liquid-glass-plans',version:1,plans:library.plans.map(({name,recipe,scene})=>({name,recipe,scene}))};
+    const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json;charset=utf-8'});
+    const a=create('a');a.download='liquid-glass-plans.json';a.href=URL.createObjectURL(blob);
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+    notify('已生成 '+data.plans.length+' 份方案的备份，不含本地图片。');
+  };
+  $('import-plans').onclick=()=>$('library-file').click();
+  function importItems(data) {
+    if(data?.version===2) {
+      const recipe=checkRecipe(data);
+      return [{name:'导入 · '+preset(recipe),recipe,scene:{bg:recipe.tone,plain:'#e2ae8f',brightness:100,drift:0}}];
+    }
+    if(data?.format!=='liquid-glass-plans'||data.version!==1||!Array.isArray(data.plans)||
+       !data.plans.length||data.plans.length>limit)bad();
+    return data.plans.map(normalize);
+  }
+  $('library-file').onchange=async e=>{
+    const file=e.target.files[0];e.target.value='';
+    if(!file)return;
+    try {
+      if(file.size>1024*1024)bad();
+      const items=importItems(JSON.parse(await file.text()));
+      if(!dialog.open||mode!=='manage')return;
+      const plans=[...library.plans];
+      let renamed=0;
+      for(const item of items) {
+        let n=1,title=item.name;
+        const duplicate=()=>plans.some(plan=>folded(plan.name)===folded(title)&&same(plan.recipe,item.recipe)&&same(plan.scene,item.scene));
+        while(inUse(plans,title)&&!duplicate()) {
+          const suffix=' ('+(++n)+')';
+          title=item.name.slice(0,maxLength-suffix.length).replace(/[\uD800-\uDBFF]$/,'').trimEnd()+suffix;
+        }
+        if(duplicate())continue;
+        if(n>1)renamed++;
+        plans.push({...item,name:title,id:genId()});
+      }
+      const count=plans.length-library.plans.length;
+      if(plans.length>limit) { notify('合并后超过 '+limit+' 份，本次未导入。');return; }
+      if(!count) { notify('这些方案已在库中，无需重复导入。');return; }
+      if(!write({...library,plans}))return;
+      renderList();manage();
+      notify('已导入 '+count+' 份'+(renamed?'，其中 '+renamed+' 份同名方案已自动编号':'')+'。'+(session?localOnly:''));
+    } catch { notify('文件无效。请选择本调试台导出的方案库或配方 JSON，大小不超过 1 MB。'); }
+  };
+
+  const initial=find(library.active);
+  if(initial)switchTo(initial,true);
+  renderList();
+  return {refresh:showSelection};
+}
+</script>
+<script id="src-demo.js">/* Liquid Glass · © 2026 TTflysky / tang-changxu · 个人学习与贡献许可，商用须事先取得书面授权。 See LICENSE. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const all = (q, root=document) => Array.from(root.querySelectorAll(q));
+  const scene = document.querySelector('.scene');
+  const samples = all('[data-lg]',scene);
+  const panel = samples[0];
+  const svgPaths = {
+    add:'M12 5v14M5 12h14',
+    close:'m6 6 12 12M18 6 6 18',
+    folder:'M3 6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18',
+    rename:'M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z',
+    remove:'M3 6h18M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6M14 10v6',
+    upload:'M12 16V3M6 9l6-6 6 6M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
+    undo:'M4 10h10a5 5 0 0 1 0 10h-4 M4 10l5.5-5.5 M4 10l5.5 5.5',
+    redo:'M20 10H10a5 5 0 0 0 0 10h4 M20 10l-5.5-5.5 M20 10l-5.5 5.5',
+    reset:'M3 5v5h5 M3.4 10A9 9 0 1 1 4 16',
+    code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+    zoom:'M16 16l5 5 M9.75 17a7.25 7.25 0 1 1 0-14.5 7.25 7.25 0 0 1 0 14.5 M9.75 6.6v6.3m-3.15-3.15h6.3',
+    smaller:'M16 16l5 5 M9.75 17a7.25 7.25 0 1 1 0-14.5 7.25 7.25 0 0 1 0 14.5 M6.6 9.75h6.3',
+    expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+    collapse:'M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5',
+    direction:'M12 3l6.8 17-6.8-3.8L5.2 20z',
+    center:'M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+    timer:'M9.5 2h5m-2.5 0v3m6.3 2.1L20 5.4 M12 5a8.3 8.3 0 1 1 0 16.6A8.3 8.3 0 0 1 12 5 M12 13.3l3.4-3.5',
+    play:'M6.4 4.7a1.5 1.5 0 0 1 2.2-1.3l11.2 7.3a1.54 1.54 0 0 1 0 2.6L8.6 20.6a1.5 1.5 0 0 1-2.2-1.3z',
+    pause:'M6 4h3v16H6zM15 4h3v16h-3z',
+    photo:'M6 4h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V7q0-3 3-3z M3 17l5-5 4 4 4-5 5 5M14.5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0',
+    tune:'M3 7h3m5 0h10M3 17h10m5 0h3 M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+    layers:'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5',
+    chevron:'M6 9l6 6 6-6',
+    info:'M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 1 0 0-19 M12 11v5m0-9v.5',
+    back:'M20 12H4m7-7-7 7 7 7',
+    copy:'M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2z M15 4V3H5Q3 3 3 5v10h1',
+    download:'M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3'
+  };
+  function icon(node,key) {
+    node.setAttribute('aria-hidden','true');
+    node.innerHTML='<svg viewBox="0 0 24 24"><path d="'+svgPaths[key]+'"/></svg>';
+  }
+  all('i[data-icon]').forEach(node=>icon(node,node.dataset.icon));
+  let timer;
+  function message(text) {
+    $('notice').textContent=text;
+    clearTimeout(timer);
+    timer=setTimeout(()=>$('notice').textContent='',2600);
+  }
+  const groups=[
+    ['arc','内弧','退距控制弧光位置，羽化控制它向两侧散开的程度。'],
+    ['spectrum','色散','拖动面板，观察四个角怎样映出周围的颜色。'],
+    ['face','表面','低浓度保留背景细节。圆角只改变面板，按钮保持胶囊形。'],
+    ['light','光照','光源转动时，高光、内弧和投影会一起转动。'],
+    ['shade','阴影','接触阴影贴着外沿，离地投影决定悬浮感。'],
+    ['press','按压','按住预览里的播放键，移动指针查看跟手高光。']
+  ];
+  const {fields,themes,toHex,toRgb,round,toCss,checkRecipe,cssLines}=liquidGlassRecipe();
+  const defaults={};
   for(const tone of themes) {
     scene.dataset.lgTone=tone;
     const read=getComputedStyle(panel);
@@ -1390,7 +1989,8 @@ function bindLiquidEnvironment(root,image,options={}) {
     };
     return {...d,...configs[name]};
   }
-  const state={bg:'skin', tone:'skin', material:'soft', changes:{}, drift:0, brightness:100, plain:'#e2ae8f'};
+  let library;
+  const state={planId:null,bg:'skin', tone:'skin', material:'soft', changes:{}, drift:0, brightness:100, plain:'#e2ae8f'};
   let currentTab='arc',format='css',frame=0,photoURL='',last='',sentinel=0;
   const past=[],future=[];
   const values=()=>({...baseFor(state.tone,state.material),...state.changes});
@@ -1401,18 +2001,19 @@ function bindLiquidEnvironment(root,image,options={}) {
     if(last===next)return;
     if(last)past.push(last);
     if(past.length>80)past.shift();
-    last=next; future.length=0; undoButtons();
+    last=next; future.length=0; undoButtons();library?.refresh();
   }
   function restore(stack,other) {
     if(!stack.length)return;
     other.push(last); last=stack.pop();
     Object.assign(state,JSON.parse(last));
     if(state.bg==='photo'&&!photoURL)state.bg=state.tone;
-    setView('glass'); render(true); undoButtons();
+    setView('glass'); render(true); undoButtons();library?.refresh();
   }
   $('undo').onclick=()=>restore(past,future);
   $('redo').onclick=()=>restore(future,past);
   document.addEventListener('keydown',e=>{
+    if($('plan-dialog').open)return;
     if(e.key==='Escape') {
       if(document.body.classList.contains('expanded'))expand(false);
       else if(!$('export-panel').hidden)toggleExport(false);
@@ -1663,7 +2264,7 @@ function bindLiquidEnvironment(root,image,options={}) {
     if(!e.persisted) {release();if(photoURL)URL.revokeObjectURL(photoURL);clearInterval(ticker);}
   });
   const field=scene.querySelector('.field'),silk=scene.querySelector('.silk'), block=scene.querySelector('.samples');
-  let gridKey='',envFrame=0,cssMap=null,photoMap=null,lastEnv='',mapToken=0;
+  let gridKey='',envFrame=0,cssMap=null,photoMap=null,lastEnv='',mapToken=0,pendingMap=null;
   const move={x:0,y:0};
   const strip=document.createElement('div');
   strip.className='sample-colors';
@@ -1700,20 +2301,31 @@ function bindLiquidEnvironment(root,image,options={}) {
       else colors=map.update(item,area,{box:boxes[i],reach,zoom,material:cfg,radius:i?9999:cfg.radius,brightness:brightness/100,cover:bg==='photo',positionX:.5-drift/200});
       if(!i)showColors(colors);
     });
+    if(!pendingMap)scene.removeAttribute('aria-busy');
   }
   function queueEnv() {
     if(!envFrame)envFrame=requestAnimationFrame(updateEnv);
   }
   // The four CSS gradient layers are our only source. Render their resolved
   // dimensions into a tiny, inert SVG once per palette/size, never during a drag.
-  async function rebuildMap() {
-    if(!themes.includes(state.bg) && state.bg!=='prism') {mapToken++;gridKey='';queueEnv();return;}
+  function rebuildMap() {
+    scene.setAttribute('aria-busy','true');
+    if(!themes.includes(state.bg) && state.bg!=='prism') {
+      mapToken++;gridKey='';pendingMap=null;cssMap=null;queueEnv();return;
+    }
     const w=silk.offsetWidth,h=silk.offsetHeight;
     const key=state.bg+'/'+w+'/'+h;
     if(!w||!h||gridKey===key){queueEnv();return;}
     gridKey=key;
     const token=++mapToken;
     cssMap=null;
+    // Drop the previous palette on the next frame, even on a slow decode.
+    queueEnv();
+    pendingMap=decodeMap(w,h,token).finally(()=>{
+      if(token===mapToken) { pendingMap=null;queueEnv(); }
+    });
+  }
+  async function decodeMap(w,h,token) {
     const q=736/Math.max(w,h),sw=Math.max(1,Math.round(w*q)),sh=Math.max(1,Math.round(h*q));
     const sized=value=>value.replace(/(-?\d*\.?\d+)px/g,(_,v)=>Number(v)*q+'px');
     const clone=node=>{
@@ -1740,7 +2352,6 @@ function bindLiquidEnvironment(root,image,options={}) {
       cssMap=null;
       message('浏览器不支持渐变取样，已保留 CSS 透色和色散');
     }
-    queueEnv();
   }
   function place(x,y) {
     const xmax=Math.max(0,(scene.clientWidth-block.offsetWidth)/2-14);
@@ -1835,16 +2446,7 @@ function bindLiquidEnvironment(root,image,options={}) {
     // The skill supplies layout, optics and runtime helpers. Keep its clipboard
     // payload to validated CSS values, with no URLs, images or user file names.
     const lines=planOnly?[]:['@import url("./liquid-glass.css");',''];
-    lines.push('/* $liquid-glass | v1 | data-lg-tone="'+state.tone+'" | preset='+state.material+' */',
-      '/* © TTflysky · 个人学习与贡献许可 · 商用需授权 */',
-      '.my-glass[data-lg] {');
-    for(const f of fields)if(f.id!=='radius')lines.push('  '+f.token+': '+toCss(f,data[f.id])+';');
-    lines.push('  /* 四角映色与文字衬底快照，动态取色时由当前背景更新 */');
-    for(const k of ['env-tl','env-tr','env-br','env-bl','guard-color','guard-alpha']) {
-      const token='--lg-'+k,v=panel.style.getPropertyValue(token);
-      if(v)lines.push('  '+token+': '+v+';');
-    }
-    lines.push('}', '.my-glass[data-lg="panel"] {','  --lg-radius: '+data.radius+'px;','}');
+    lines.push(...cssLines({tone:state.tone,material:state.material,values:data},token=>panel.style.getPropertyValue(token)));
     if(planOnly)return lines.join('\n');
     lines.push('button.my-glass { border: 0; padding: .9em 1.6em; font: inherit; }',
       'section.my-glass { padding: 2em; }',
@@ -1891,15 +2493,30 @@ function bindLiquidEnvironment(root,image,options={}) {
     finally {box.remove();restore?.focus({preventScroll:true});}
   }
   const copyPlan=$('copy-plan');
-  let copyTimer=0;
+  let copyTimer=0,copyRequest=0;
   copyPlan.onclick=async()=>{
+    const request=++copyRequest;
+    clearTimeout(copyTimer);
+    copyPlan.removeAttribute('data-done');
+    copyPlan.lastElementChild.textContent='复制方案';
+    if(pendingMap) {
+      const before=serialize(),token=mapToken;
+      copyPlan.lastElementChild.textContent='取色中';
+      let timeout;
+      await Promise.race([pendingMap,new Promise(resolve=>{timeout=setTimeout(resolve,3500);})]);
+      clearTimeout(timeout);
+      if(copyRequest!==request)return;
+      copyPlan.lastElementChild.textContent='复制方案';
+      if(token!==mapToken||serialize()!==before) {
+        message('预览已改变，请重新复制当前方案');return;
+      }
+      if(pendingMap) { message('背景仍在取色，请稍后再试');return; }
+    }
     if(frame){cancelAnimationFrame(frame);paint();}
     if(envFrame){cancelAnimationFrame(envFrame);updateEnv();}
     const plan=cssSnippet(values(),true);
     const ok=await copyText(plan);
-    clearTimeout(copyTimer);
-    copyPlan.removeAttribute('data-done');
-    copyPlan.lastElementChild.textContent='复制方案';
+    if(copyRequest!==request)return;
     if(ok) {
       copyPlan.setAttribute('data-done','');
       copyPlan.lastElementChild.textContent='已复制';
@@ -1928,24 +2545,43 @@ function bindLiquidEnvironment(root,image,options={}) {
     setTimeout(()=>URL.revokeObjectURL(url),3000);
   };
   $('load').onclick=()=>$('import').click();
+  function applyRecipe({tone,material,values:data}) {
+    const changes={},base=baseFor(tone,material);
+    for(const f of fields)if(data[f.id]!==base[f.id])changes[f.id]=data[f.id];
+    Object.assign(state,{tone,material,changes});
+  }
   $('import').onchange=async e=>{
     const file=e.target.files[0];e.target.value='';
     if(!file)return;
     try {
       if(file.size>64000)throw Error();
-      const recipe=JSON.parse(await file.text());
-      if(recipe.version!==2||!themes.includes(recipe.tone)||!presets.includes(recipe.material))throw Error();
-      const base=baseFor(recipe.tone,recipe.material), changes={};
-      for(const f of fields) {
-        const v=recipe.values[f.id];
-        if(f.isColor?(typeof v!=='string'||!/^#[a-f0-9]{6}$/i.test(v)):
-          (!Number.isFinite(v)||v<f.min||v>f.max||Math.abs((v-f.min)/f.step-Math.round((v-f.min)/f.step))>.0001))throw Error();
-        if(v!==base[f.id])changes[f.id]=v;
-      }
-      Object.assign(state,{bg:recipe.tone,tone:recipe.tone,material:recipe.material,changes});
+      applyRecipe(checkRecipe(JSON.parse(await file.text())));
+      state.bg=state.tone;
       sceneOptions(false);toggleExport(false);changed();message('已应用配方');
     } catch { $('copy-state').textContent='配方无效，请选择调试台导出的 JSON 文件。'; }
   };
+  library=createGlassLibrary({
+    $,icon,message,checkRecipe,
+    current() {
+      const {planId:id,tone,material,bg,plain,brightness,drift}=state;
+      return {id,recipe:{version:2,tone,material,values:values()},scene:{bg,plain,brightness,drift}};
+    },
+    attach(id) {
+      state.planId=id;
+      // A name change is not a material edit in the undo history.
+      last=serialize();
+    },
+    select(item,initial) {
+      ++sentinel;
+      applyRecipe(item.recipe);
+      Object.assign(state,item.scene,{planId:item.id});
+      const noPhoto=state.bg==='photo'&&!photoURL;
+      if(noPhoto)state.bg=state.tone;
+      if(!initial) { sceneOptions(false);changed(); }
+      if(noPhoto)return '已恢复材质，请重新选择本地图片。';
+      if(state.bg==='photo')return '已切换材质，沿用本页选中的图片。';
+    }
+  });
   render(true);commit();showTime();resize();
 })();
 </script>

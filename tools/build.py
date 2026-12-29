@@ -10,12 +10,13 @@ ASSETS = ROOT / "assets"
 OUTPUT = ROOT / "build" / "release"
 SITE = ROOT / "docs" / "index.html"
 STYLES = ("liquid-glass.css", "demo.css")
-SCRIPTS = ("press-light.js", "environment-light.js", "demo.js")
+SCRIPTS = ("press-light.js", "environment-light.js", "recipe.js", "plans.js", "demo.js")
 DOWNLOADS = ("liquid-glass.css", "press-light.js", "environment-light.js")
 SKILL_FILES = (
     "LICENSE",
     "SKILL.md",
     "agents/openai.yaml",
+    "scripts/read-plan.cjs",
     "references/material-and-checks.md",
     "assets/demo.html",
     *("assets/" + f for f in STYLES + SCRIPTS),
